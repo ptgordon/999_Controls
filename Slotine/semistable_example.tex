@@ -3,15 +3,19 @@
 \usepackage{amsmath,amssymb}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 
-\title{Nonlinear Control Notes: $\dot{x} + x^2 = u$}
+\title{Nonlinear Control Notes: Scalar Examples}
 \author{}
 \date{}
 
 \begin{document}
 \maketitle
 
-\section*{The system}
+\section{An unstable example: $\dot{x} + x^2 = u$}
+
+\subsection*{The system}
 With $u = 0$, the system is
 \begin{equation}
   \dot{x} = -x^2 .
@@ -19,7 +23,7 @@ With $u = 0$, the system is
 \end{equation}
 The only equilibrium is $x = 0$, since that is the only point where $\dot{x} = 0$.
 
-\section*{Sign of $\dot{x}$}
+\subsection*{Sign of $\dot{x}$}
 Because $x^2 \ge 0$, \eqref{eq:sys} gives
 \begin{equation}
   \dot{x} = -x^2 \le 0 \quad \text{for all } x .
@@ -44,9 +48,9 @@ So $x$ can only decrease or stay where it is, wherever it starts:
 
 Trajectories approach the equilibrium from the right and leave it on the left. This is a \textbf{semi-stable} equilibrium. It is \emph{not} stable, because the smallest negative disturbance sends the state away for good.
 
-\section*{Finite escape time}
+\subsection*{Finite escape time}
 
-\subsection*{Solving the equation}
+\subsubsection*{Solving the equation}
 If $x_0 = 0$, the solution is simply $x(t) = 0$. Otherwise $x(t) \ne 0$ (a trajectory cannot reach the equilibrium in finite time, by uniqueness of solutions), so we may divide \eqref{eq:sys} by $x^2$ and separate variables:
 \begin{equation}
   \frac{dx}{dt} = -x^2
@@ -82,7 +86,7 @@ and inverting gives the solution
 \end{equation}
 which matches \eqref{eq:sys}.
 
-\subsection*{Positive initial condition}
+\subsubsection*{Positive initial condition}
 If $x_0 > 0$, the denominator $1 + x_0 t \ge 1$ for all $t \ge 0$, so the solution exists for all time and
 \begin{equation}
   x(t) = \frac{x_0}{1 + x_0 t} \sim \frac{1}{t} \to 0 \quad \text{as } t \to \infty .
@@ -90,7 +94,7 @@ If $x_0 > 0$, the denominator $1 + x_0 t \ge 1$ for all $t \ge 0$, so the soluti
 \end{equation}
 The decay is slow, like $1/t$, not exponential.
 
-\subsection*{Negative initial condition}
+\subsubsection*{Negative initial condition}
 If $x_0 < 0$, write $x_0 = -|x_0|$. Then \eqref{eq:sol} becomes
 \begin{equation}
   x(t) = \frac{-|x_0|}{1 - |x_0|\, t} .
@@ -124,7 +128,7 @@ Equation \eqref{eq:tstar} also shows that starting further from the equilibrium 
 \end{tabular}
 \end{center}
 
-\subsection*{Comparison with a linear system}
+\subsubsection*{Comparison with a linear system}
 An unstable linear system such as $\dot{x} = x$ has solution
 \begin{equation}
   x(t) = x_0 e^{t},
@@ -132,7 +136,7 @@ An unstable linear system such as $\dot{x} = x$ has solution
 \end{equation}
 which grows without bound but is finite at every $t$. Linear systems cannot have finite escape time. The difference is that in \eqref{eq:sys} the growth rate $|\dot{x}| = x^2$ grows faster than $|x|$, so the further $x$ runs away, the faster it runs.
 
-\section*{Why linearization doesn't help}
+\subsection*{Why linearization doesn't help}
 Linearizing \eqref{eq:sys} about the equilibrium gives
 \begin{equation}
   \left.\frac{\partial}{\partial x}\left(-x^2\right)\right|_{x=0} = 0
@@ -142,7 +146,7 @@ Linearizing \eqref{eq:sys} about the equilibrium gives
 \end{equation}
 This linear model has a pole at the origin, which says nothing about stability (the inconclusive case of Lyapunov's indirect method). The behaviour comes entirely from the $x^2$ term, which is exactly the part linearization throws away. Genuinely nonlinear tools such as Lyapunov functions or phase-plane arguments are needed instead.
 
-\section*{Summary}
+\subsection*{Summary}
 The equilibrium $x = 0$ attracts from one side and repels from the other. On the repelling side the state reaches infinity in finite time \eqref{eq:tstar}, and linear analysis cannot detect any of this.
 
 This is also why a controller $u(x)$ has to deal with the $x^2$ term directly. For example,
@@ -151,5 +155,138 @@ This is also why a controller $u(x)$ has to deal with the $x^2$ term directly. F
   \label{eq:ctrl}
 \end{equation}
 cancels the nonlinearity and gives exponential convergence. A linear gain alone does not remove the blow-up for sufficiently negative $x$.
+
+\clearpage
+\section{A stable example: $\dot{x} + x|x| = u$}
+
+\subsection*{The system}
+The system is
+\begin{equation}
+  \dot{x} = u - x|x| ,
+  \label{eq:abs}
+\end{equation}
+driven by a step that is on for five seconds:
+\begin{equation}
+  u(t) =
+  \begin{cases}
+    1, & 0 \le t \le 5, \\
+    0, & \text{otherwise},
+  \end{cases}
+  \qquad x(0) = 0 .
+  \label{eq:step}
+\end{equation}
+
+\subsection*{Why it is stable}
+The term $x|x|$ has the same sign as $x$, so with $u = 0$ it always pushes $x$ back toward $0$:
+\begin{equation}
+  \dot{x} = -x|x| =
+  \begin{cases}
+    -x^2 < 0, & x > 0, \\
+    +x^2 > 0, & x < 0 .
+  \end{cases}
+  \label{eq:abs_sign}
+\end{equation}
+The previous system \eqref{eq:sys} pushed $x$ downward on both sides, which is why it escaped on the negative side. The absolute value fixes that. With the Lyapunov function $V = \tfrac{1}{2}x^2$,
+\begin{equation}
+  \dot{V} = x\dot{x} = -x^2|x| = -|x|^3 < 0 \quad \text{for } x \ne 0 ,
+  \label{eq:lyap}
+\end{equation}
+so $x = 0$ is globally asymptotically stable.
+
+\subsection*{Rise: $0 \le t \le 5$, $u = 1$}
+Starting from $x(0) = 0$ with $u = 1$, $\dot{x} > 0$ and $x$ stays in $[0, 1)$, so $|x| = x$ and
+\begin{equation}
+  \dot{x} = 1 - x^2 .
+  \label{eq:rise}
+\end{equation}
+Separating variables and integrating,
+\begin{equation}
+  \int_0^{x(t)} \frac{d\xi}{1 - \xi^2} = \int_0^t d\tau
+  \quad\Longrightarrow\quad
+  \tanh^{-1} x(t) = t
+  \quad\Longrightarrow\quad
+  \boxed{\,x(t) = \tanh t\,}
+  \label{eq:tanh}
+\end{equation}
+At the start, $x \approx 0$ and $\dot{x} \approx 1$, so $x$ climbs at full speed. Near the target $x = 1$, linearize $f(x) = 1 - x|x|$:
+\begin{equation}
+  f'(1) = -2|x|\big|_{x=1} = -2
+  \quad\Longrightarrow\quad
+  \dot{\delta x} \approx -2\,\delta x, \qquad \delta x = x - 1 .
+  \label{eq:lin_top}
+\end{equation}
+The approach to $1$ is therefore \textbf{exponential} with time constant $1/2$; indeed $\tanh t \approx 1 - 2e^{-2t}$ for large $t$. By $t = 5$, $x(5) = \tanh 5 \approx 0.9999$.
+
+\subsection*{Fall: $t > 5$, $u = 0$}
+Now $x > 0$ and $u = 0$, so \eqref{eq:abs} becomes
+\begin{equation}
+  \dot{x} = -x^2 ,
+  \label{eq:fall}
+\end{equation}
+which is the converging half of the first example. With $\tau = t - 5$ and $x_5 = x(5)$, the solution \eqref{eq:sol} gives
+\begin{equation}
+  x(t) = \frac{x_5}{1 + x_5 \tau} \approx \frac{1}{1 + \tau} .
+  \label{eq:fall_sol}
+\end{equation}
+At the start, $x \approx 1$ and $\dot{x} \approx -1$, so the fall begins exactly as fast as the rise began. But near the target $x = 0$,
+\begin{equation}
+  \left.\frac{\partial}{\partial x}\bigl(-x|x|\bigr)\right|_{x=0} = -2|x|\big|_{x=0} = 0
+  \quad\Longrightarrow\quad
+  \dot{\delta x} = 0 .
+  \label{eq:lin_bottom}
+\end{equation}
+Nothing pulls $x$ in linearly. The pull is $-x^2$, which shrinks quadratically as $x$ gets small, so the decay is \textbf{algebraic} (like $1/\tau$), not exponential.
+
+\subsection*{The response}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=7cm,
+  xlabel={$t$ (s)}, ylabel={$x(t)$},
+  xmin=0, xmax=20, ymin=0, ymax=1.15,
+  grid=major, grid style={gray!25},
+  legend pos=north east, legend cell align=left,
+  samples=200,
+]
+  % input
+  \addplot[gray, thin, const plot] coordinates {(0,1) (5,1) (5,0) (20,0)};
+  \addlegendentry{$u(t)$}
+  % nonlinear response
+  \addplot[blue, very thick, domain=0:5] {tanh(x)};
+  \addlegendentry{$\dot{x} = u - x|x|$}
+  \addplot[blue, very thick, domain=5:20, forget plot] {0.99991/(1 + 0.99991*(x-5))};
+  % linear comparison
+  \addplot[red, thick, dashed, domain=0:5] {1 - exp(-x)};
+  \addlegendentry{$\dot{x} = u - x$ (linear)}
+  \addplot[red, thick, dashed, domain=5:20, forget plot] {(1 - exp(-5))*exp(-(x-5))};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+The rise snaps into place, while the fall leaves a long tail. Inverting \eqref{eq:tanh} and \eqref{eq:fall_sol} gives the time to reach each level:
+\begin{center}
+\begin{tabular}{l|c|c}
+  Level & Rise from $0$: $t = \tanh^{-1} x$ & Fall from $1$: $\tau = 1/x - 1$ \\ \hline
+  halfway ($0.5$) & $0.55$ s & $1$ s \\
+  within $10\%$ ($0.9$ rising, $0.1$ falling) & $1.47$ s & $9$ s \\
+  within $1\%$ ($0.99$ rising, $0.01$ falling) & $2.65$ s & $99$ s
+\end{tabular}
+\end{center}
+
+\subsection*{Comparison with a linear system}
+For $\dot{x} = u - x$, the same step gives
+\begin{equation}
+  x(t) =
+  \begin{cases}
+    1 - e^{-t}, & 0 \le t \le 5, \\
+    (1 - e^{-5})\, e^{-(t-5)}, & t > 5 ,
+  \end{cases}
+  \label{eq:lin_step}
+\end{equation}
+and the rise and fall are mirror images (the dashed curve above). A linear system has the same stiffness everywhere. Here the local stiffness $2|x|$ depends on where the state is: it is $2$ at the top of the step \eqref{eq:lin_top} and $0$ at the bottom \eqref{eq:lin_bottom}, so the two halves cannot match.
+
+\subsection*{Summary}
+The asymmetry is a direct consequence of nonlinearity. The response depends on the operating point the state is settling toward, not only on the input, so superposition does not hold: the fall is not simply the rise flipped over.
 
 \end{document}
