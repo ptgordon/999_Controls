@@ -379,11 +379,15 @@ The only equilibrium point is at the origin, since Eqn~\eqref{eq:1.1-factor} can
 
 \problem{1.2}{Direction field}
 \prompt{Plot the direction field (a) on $x \in [-30, 30]$, $y \in [-30, 30]$; (b) on $x \in [-3, 3]$, $y \in [-3, 3]$.}
-\answer{}
+\matlabcode{hw_02_1_2.m}
+\answerfigure{figures/hw_02_1_2-fig1.pdf}{Direction field on $x \in [-30, 30]$, $y \in [-30, 30]$. Arrows are normalized to equal length; the red dot is the equilibrium point.\label{fig:1.2a}}
+\answerfigure{figures/hw_02_1_2-fig2.pdf}{Direction field on $x \in [-3, 3]$, $y \in [-3, 3]$. Arrows are normalized to equal length; the red dot is the equilibrium point.\label{fig:1.2b}}
 
 \problem{1.3}{Limit cycles}
 \prompt{Identify any limit cycles. State the stability of each limit cycle identified.}
-\answer{}
+\answer{
+There is a limit cycle at $x^2 + y^2 = 1$. It is stable.
+}
 
 \problem{1.4a}{Phase portraits}
 \prompt{Using an ODE solver (e.g.\ \texttt{ode23}), plot one or several phase portraits showing each limit cycle, with at least one initial condition inside and one outside each limit cycle.}
