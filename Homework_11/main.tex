@@ -432,15 +432,26 @@ Region I sets accuracy (high gain gives low error), Region II sets speed and dam
 
 \subpart{A.3}
 \prompt{Does increasing $k_p$ from $k_p = 1.0$ (case 1) to $k_p = 3.75$ (case 2) change the cross-over frequency?}
-\answer{}
+\answer{The crossover frequency shifts from about 3 rad/s to about 8 rad/s.}
 
 \subpart{A.4}
 \prompt{(Essay) Looking at the magnitude curves in the System Plots for cases 1 and 2, how does increasing $k_p$ modify the cross-over frequency?}
-\answer{}
+\answer{Raising $k_p$ shifts the magnitude curve up, pushing crossover higher.}
 
 \subpart{A.5}
 \prompt{(Essay) Looking at the numerical data for cases 1 and 2, how does increasing $k_p$ modify the speed metric $t_r$?}
-\answer{}
+\begingroup\setlength{\tabcolsep}{3pt}% copy of Table~\ref{tab:hw11-cases} for reference
+\begin{answertable}{|l|c|c|c|c|c|c|c|c|c|}{Characteristics for five compensators (repeated from Table~\ref{tab:hw11-cases}).}
+  \hline
+  Compensator & $\omega_c$ & PM & CL BW & SS Err \% & Track Err \% & Dist Err \% & PO & $t_s$ & $t_r$ \\ \hline\hline
+  1: Unity feedback & 2.97  & 97.56 & 6.34  & 33.3 & 33.4 & 66.7 & 6.0  & 1.00 & 0.338 \\ \hline
+  2: Elevated gain  & 8.45  & 48.69 & 13.91 & 11.8 & 11.8 & 23.5 & 25.8 & 0.83 & 0.144 \\ \hline
+  3: Phase-lead     & 14.16 & 94.45 & 26.21 & 25.0 & 25.0 & 49.9 & 0    & 0.13 & 0.083 \\ \hline
+  4: Phase-lag      & 7.54  & 37.72 & 12.08 & 0.8  & 1.1  & 2.2  & 32.6 & 1.31 & 0.162 \\ \hline
+  5: Lead-lag       & 11.81 & 90.85 & 12.39 & 2.0  & 2.6  & 5.2  & 0.0  & 1.26 & 0.432 \\ \hline
+\end{answertable}
+\endgroup
+\answer{Increasing $k_p$ decreases $t_r$ from 0.338 s to 0.144 s, making the system about 2.3 times faster. This is consistent with the higher crossover frequency.}
 
 \subpart{A.6}
 \prompt{Does increasing $k_p$ change the phase margin?}
