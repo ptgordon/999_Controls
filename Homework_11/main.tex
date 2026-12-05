@@ -1,0 +1,632 @@
+%==============================================================================
+%  Homework template  --  999 Controls
+%
+%  To reuse for the next assignment:
+%    1. copy this folder,  2. edit the METADATA block below,
+%    3. edit the SOLUTIONS section,  4. run  `make`.
+%
+%  Build:  make          (regenerates code output, then builds main.pdf)
+%          make clean    (removes build artifacts)
+%==============================================================================
+\documentclass[11pt,letterpaper]{article}
+
+%------------------------------- METADATA -------------------------------------
+\newcommand{\hwcourse}{EE 999 --- Introduction to Control Systems}
+\newcommand{\hwcourseshort}{EE 999}  % running head, keep it short
+\newcommand{\hwtitle}{Homework 11}
+\newcommand{\hwauthor}{Patrick Gordon}
+\newcommand{\hwdate}{\today}
+\newcommand{\hwdue}{Due Wednesday, December 9, 2026}
+%------------------------------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{cancel}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[american]{circuitikz}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{inconsolata}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{needspace}  % keep headings with the content below them
+\usepackage[hidelinks]{hyperref}
+
+%--- page furniture -----------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\hwauthor}
+\chead{\hwtitle}
+\rhead{\hwcourseshort}
+\cfoot{\thepage}
+
+%--- listing styles -----------------------------------------------------------
+\definecolor{codebg}{HTML}{F7F7F4}
+\definecolor{outbg}{HTML}{FCFCFC}
+\definecolor{rule}{HTML}{C8C8C0}
+\definecolor{kw}{HTML}{1C4FA1}
+\definecolor{cmt}{HTML}{6A7A5A}
+\definecolor{str}{HTML}{A0522D}
+
+\lstdefinestyle{mcode}{
+  language=Octave,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{kw}\bfseries,
+  commentstyle=\color{cmt}\itshape,
+  stringstyle=\color{str},
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{rule},
+  framesep=6pt,
+  numbers=left,
+  numberstyle=\ttfamily\scriptsize\color{gray},
+  numbersep=8pt,
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  upquote=true,
+}
+
+\lstdefinestyle{moutput}{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{outbg},
+  frame=single,
+  rulecolor=\color{rule},
+  framesep=6pt,
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  upquote=true,
+  % MATLAB prints empty results as "0×1 empty double column vector"; listings
+  % cannot read the UTF-8 multiplication sign without this mapping.
+  literate={×}{{$\times$}}1,
+}
+
+%--- structure helpers --------------------------------------------------------
+% \problem{1.1b}{Optional title}
+\newcommand{\problem}[2]{%
+  \Needspace{1.8in}%
+  \bigskip
+  \noindent{\large\bfseries Problem #1}%
+  \ifx\relax#2\relax\else\ {\large --- #2}\fi
+  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}\nobreak
+}
+
+% \caplabel{Code}{hw_02_A.m}
+\newcommand{\caplabel}[2]{%
+  \Needspace{1in}%
+  \par\nobreak\vspace{6pt}\nobreak
+  \noindent{\small\bfseries #1}\ {\small\ttfamily \detokenize{#2}}%
+  \par\nobreak\vspace{2pt}\nobreak
+}
+
+% \matlabcode{hw_02_A.m}  -- source listing pulled straight from the .m file
+\newcommand{\matlabcode}[1]{%
+  \caplabel{Code:}{#1}%
+  \lstinputlisting[style=mcode]{#1}%
+}
+
+% \codeoutput{output/hw_02_A.txt} -- console output captured by the Makefile
+\newcommand{\codeoutput}[1]{%
+  \caplabel{Output:}{#1}%
+  \IfFileExists{#1}{\lstinputlisting[style=moutput]{#1}}{\missing{#1}{run \texttt{make} to generate it}}%
+}
+
+% \answerfigure[width]{figures/foo.pdf}{Caption}  -- placeholder if not exported
+% yet. Any format graphicx reads works: pdf, png, jpg.
+% A script that plots is exported by the Makefile to figures/<script>.pdf, so
+% \answerfigure{figures/hw_02_F.pdf}{...} is how a plotted answer is included.
+% The optional argument is the printed width, default the full text width.
+% Give a scan or screenshot a smaller one so it is not blown up past its own
+% resolution:  \answerfigure[0.8\linewidth]{figures/some_scan.png}{...}
+\newcommand{\answerfigure}[3][\linewidth]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{\includegraphics[width=#1]{#2}}{\missing{#2}{export it, see README}}
+    \caption{#3}
+  \end{figure}%
+}
+
+% \splane{G_1(s)}  -- an empty s-plane grid to sketch poles (x) and zeros (o)
+% on by hand. One unit per square, Re from -10 to 3 and Im from -4 to 4.
+% \splane[5]{G_2(s)} instead centres the origin, both axes running -5 to 5.
+\newcommand{\splane}[2][]{%
+  \ifx\relax#1\relax
+    \def\spxmin{-10}\def\spxmax{3}\def\spymax{4}\def\spxlabels{-10,-8,...,2}\def\spylabels{-4,-2,2,4}\def\spscale{1}%
+  \else
+    \def\spxmin{-#1}\def\spxmax{#1}\def\spymax{#1}\def\spxlabels{-#1,...,-1,1,2,...,#1}\def\spylabels{-#1,...,-1,1,2,...,#1}\def\spscale{0.85}%
+  \fi
+  \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=\spscale]
+      \draw[gray!30, thin] (\spxmin,-\spymax) grid (\spxmax,\spymax);
+      \draw[->, thick] (\spxmin-0.3,0) -- (\spxmax+0.4,0) node[right] {$\mathrm{Re}$};
+      \draw[->, thick] (0,-\spymax-0.3) -- (0,\spymax+0.4) node[above] {$\mathrm{Im}$};
+      \foreach \x in \spxlabels
+        \node[below, font=\scriptsize, fill=white, inner sep=1pt] at (\x,-0.05) {$\x$};
+      \foreach \y in \spylabels
+        \node[left, font=\scriptsize, fill=white, inner sep=1pt] at (-0.05,\y) {$\y j$};
+    \end{tikzpicture}
+    \caption{Pole-zero sketch of $#2$.}
+  \end{figure}%
+}
+
+% \splanewindow{xmin}{xmax}{ymax}{xstep}{ystep}{scale}{Caption}  -- \splane
+% with the window chosen per problem, for poles that fall outside the default.
+% Re runs xmin..xmax, Im runs -ymax..ymax, axis labels every xstep / ystep, and
+% a fine half-unit grid under the unit grid. scale is cm per unit, and the full
+% caption is given since the window is usually showing something specific.
+%   \splanewindow{-7}{1}{12}{1}{2}{0.6}{Closed-loop poles as $k_d$ varies.}
+\newcommand{\splanewindow}[7]{%
+  \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=#6]
+      \draw[gray!15, very thin, step=0.5] (#1,-#3) grid (#2,#3);
+      \draw[gray!40, thin] (#1,-#3) grid (#2,#3);
+      \draw[->, thick] (#1-0.3,0) -- (#2+0.4,0) node[right] {$\mathrm{Re}$};
+      \draw[->, thick] (0,-#3-0.3) -- (0,#3+0.4) node[above] {$\mathrm{Im}$};
+      \pgfmathtruncatemacro{\spxa}{#1}\pgfmathtruncatemacro{\spxb}{#1+#4}%
+      \foreach \x in {\spxa,\spxb,...,#2}
+        {\ifnum\x=0\else\node[below, font=\scriptsize, fill=white, inner sep=1pt] at (\x,-0.05) {$\x$};\fi}
+      \pgfmathtruncatemacro{\spya}{-#3}\pgfmathtruncatemacro{\spyb}{-#3+#5}%
+      \foreach \y in {\spya,\spyb,...,#3}
+        {\ifnum\y=0\else\node[left, font=\scriptsize, fill=white, inner sep=1pt] at (-0.05,\y) {$\y j$};\fi}
+    \end{tikzpicture}
+    \caption{#7}
+  \end{figure}%
+}
+
+%--- tables -------------------------------------------------------------------
+% Centred paragraph column, so a description column wraps instead of running
+% off the page:  \begin{tabular}{|c|P{0.5\linewidth}|}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+
+% \begin{symboltable}{Signal}{Caption}  -- the symbol / units / description
+% table used to define the variables of a problem. The first argument is the
+% heading of the left column (Signal, Parameter, State, ...); leave the second
+% empty for no caption.
+%
+%   \begin{symboltable}{Signal}{}
+%     \sym{x(t)}{m}{Position of tire center}
+%     \sym{r(t)}{m}{Road height (depends on $v_{car}(t)$)}
+%   \end{symboltable}
+%
+% \sym puts its first argument in math mode and brackets the units, so write
+% \sym{x(t)}{m}{...}, not \sym{$x(t)$}{[m]}{...}. Anything already math -- a
+% subscript, a fraction -- goes in the description as usual: $\frac{1}{4}$.
+%
+% The optional argument is the width of the description column, for a table
+% whose descriptions are much longer or much shorter than average:
+%   \begin{symboltable}[0.35\linewidth]{Parameter}{}
+\newcommand{\sym}[3]{$#1$ & [#2] & #3 \\ \hline}
+\newenvironment{symboltable}[3][0.45\linewidth]{%
+  \def\symtabcap{#3}%
+  \begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{|c|c|P{#1}|}
+  \hline
+  #2 & Units & Description \\ \hline\hline
+}{%
+  \end{tabular}
+  \ifx\symtabcap\empty\else\caption{\symtabcap}\fi
+  \end{table}%
+}
+
+% \begin{answertable}{|c|c|c|}{Caption} -- any other table. Same placement and
+% captioning as \answerfigure, but you write the rows yourself:
+%
+%   \begin{answertable}{|c|P{0.5\linewidth}|}{Pole locations.}
+%     \hline
+%     Pole & Behaviour \\ \hline\hline
+%     $s=-2$ & decays in half a second \\ \hline
+%   \end{answertable}
+\newenvironment{answertable}[2]{%
+  \def\anstabcap{#2}%
+  \begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{#1}
+}{%
+  \end{tabular}
+  \ifx\anstabcap\empty\else\caption{\anstabcap}\fi
+  \end{table}%
+}
+
+% \begin{termtable}{4}{Caption} -- collect like powers of $s$ when multiplying
+% out a characteristic polynomial (or any other expansion). The argument is the
+% highest power; the columns and the $s^4 \dots s^0$ header are generated from
+% it, so changing the degree is a one-character edit. Leave the second argument
+% empty for no caption.
+%
+% Cells are already in math mode: write m_1m_2, not $m_1m_2$. One row per factor
+% you multiplied out, one column per power; leave a cell empty where that factor
+% contributes nothing to that power. Rows end with \\, like any tabular.
+%
+%   \begin{termtable}{4}{Terms of the characteristic polynomial.}
+%     m_1m_2 & m_1b & m_1k_s       & bk_s       & k_s(k_s+k_w) \\
+%            & m_2b & m_2(k_s+k_w) & b(k_s+k_w) &              \\
+%            &      & -b^2         & -bk_s      & -k_s^2
+%   \end{termtable}
+%
+% M is a centred column that is always in math mode. It uses \( \) rather than
+% $ $ so that an empty cell stays empty -- a bare $$ would start display math.
+\newcolumntype{M}{>{\(}c<{\)}}
+\makeatletter
+\newcount\tt@i
+\newcommand{\tt@cols}{}
+\newcommand{\tt@head}{}
+\newcommand{\tt@build}[1]{%
+  \def\tt@cols{}\def\tt@head{}%
+  \tt@i=#1\relax
+  \@whilenum\tt@i>\m@ne\do{%
+    \edef\tt@cols{\tt@cols M}%
+    \ifx\tt@head\@empty
+      \edef\tt@head{s^{\the\tt@i}}%
+    \else
+      \edef\tt@head{\tt@head & s^{\the\tt@i}}%
+    \fi
+    \advance\tt@i\m@ne
+  }%
+}
+\newenvironment{termtable}[2]{%
+  \def\tt@cap{#2}%
+  \tt@build{#1}%
+  \begin{table}[H]%
+  \centering
+  \setlength{\tabcolsep}{12pt}%
+  \renewcommand{\arraystretch}{1.3}%
+  \edef\@tempa{\noexpand\begin{tabular}{\tt@cols}}\@tempa
+  \tt@head \\ \hline
+}{%
+  \end{tabular}
+  \ifx\tt@cap\@empty\else\caption{\tt@cap}\fi
+  \end{table}%
+}
+\makeatother
+
+% wideproblem environment -- a problem on its own landscape page, centred.
+% Use for diagrams much wider than they are tall, where a portrait page would
+% shrink the labels below readable size:
+%   \begin{wideproblem}{1.1b}{Title}
+%     \answerfigure{figures/x.pdf}{Caption}
+%   \end{wideproblem}
+\newenvironment{wideproblem}[2]{%
+  \begin{landscape}%
+    \problem{#1}{#2}%
+    \vspace*{\fill}%
+}{%
+    \vspace*{\fill}%
+  \end{landscape}%
+}
+
+% \prompt{What special property does b*d have?} -- restate the question
+\newcommand{\prompt}[1]{%
+  \noindent\textit{#1}\par\vspace{6pt}%
+}
+
+% \subpart{D.1} -- bold label for a numbered sub-part of a problem
+\newcommand{\subpart}[1]{%
+  \Needspace{1.8in}%
+  \noindent\textbf{#1}\par\vspace{4pt}%
+}
+
+% \answer{...}  -- written answer. Leave the body empty for a visible
+% placeholder box; fill it in and the box is replaced by the prose.
+\newcommand{\answer}[1]{%
+  \ifx\relax#1\relax\todo{write the answer here}\else#1\fi
+  \par\vspace{4pt}%
+}
+
+\newcommand{\todo}[1]{%
+  \fbox{\parbox{0.9\linewidth}{\centering\vspace{10pt}\rmfamily\itshape\small
+    #1\vspace{10pt}}}%
+}
+
+\newcommand{\missing}[2]{%
+  \fbox{\parbox{0.9\linewidth}{\centering\vspace{10pt}\ttfamily\small
+    missing: \detokenize{#1}\\[4pt]\rmfamily\itshape #2\vspace{10pt}}}%
+}
+
+
+%==============================================================================
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \hwtitle}\\[4pt]
+  {\large \hwcourse}\\[8pt]
+  {\hwauthor} \quad\textbullet\quad {\hwdate}\\[4pt]
+  {\small\itshape \hwdue}
+\end{center}
+\vspace{6pt}\hrule
+
+%------------------------------------------------------------------------------
+%  SOLUTIONS
+%------------------------------------------------------------------------------
+
+\problem{Setup}{Frequency-Domain Analysis and Design}
+\noindent The plant is
+\begin{align}
+  G_p(s) = \frac{24}{s^2 + 8s + 12}. \label{eq:hw11-plant}
+\end{align}
+Region I sets accuracy (high gain gives low error), Region II sets speed and damping (speed in proportion to $\omega_c$, damping in proportion to phase margin), and Region III sets sensor-noise immunity (low gain).
+\answerfigure[0.8\linewidth]{figures/fig_hw11_plant_bode.png}{Bode plot of $G_p(s)$ with qualitative regions shown.\label{fig:hw11-plant}}
+
+\begingroup\setlength{\tabcolsep}{3pt}% ten columns: tighten to fit the text width
+\begin{answertable}{|l|c|c|c|c|c|c|c|c|c|}{Characteristics for five compensators. Tracking and disturbance error measured at $\omega_t = \omega_d = 0.1$ rad/s.\label{tab:hw11-cases}}
+  \hline
+  Compensator & $\omega_c$ & PM & CL BW & SS Err \% & Track Err \% & Dist Err \% & PO & $t_s$ & $t_r$ \\ \hline\hline
+  1: Unity feedback & 2.97  & 97.56 & 6.34  & 33.3 & 33.4 & 66.7 & 6.0  & 1.00 & 0.338 \\ \hline
+  2: Elevated gain  & 8.45  & 48.69 & 13.91 & 11.8 & 11.8 & 23.5 & 25.8 & 0.83 & 0.144 \\ \hline
+  3: Phase-lead     & 14.16 & 94.45 & 26.21 & 25.0 & 25.0 & 49.9 & 0    & 0.13 & 0.083 \\ \hline
+  4: Phase-lag      & 7.54  & 37.72 & 12.08 & 0.8  & 1.1  & 2.2  & 32.6 & 1.31 & 0.162 \\ \hline
+  5: Lead-lag       & 11.81 & 90.85 & 12.39 & 2.0  & 2.6  & 5.2  & 0.0  & 1.26 & 0.432 \\ \hline
+\end{answertable}
+\endgroup
+
+\noindent The dynamic compensators are
+\begin{align}
+  G_{c,Lead}(s)    &= K_{cLead}\,\frac{\tau_{Lead}s + 1}{\alpha_{Lead}\tau_{Lead}s + 1}, \qquad \alpha_{Lead} = 0.05,\ \tau_{Lead} = 0.4472,\ K_{cLead} = 1.5 \label{eq:hw11-lead}\\
+  G_{c,Lag}(s)     &= K_{cLag}\,\frac{\tau_{Lag}s + 1}{\alpha_{Lag}\tau_{Lag}s + 1}, \qquad \alpha_{Lag} = 20,\ \tau_{Lag} = 0.4472,\ K_{cLag} = 60 \label{eq:hw11-lag}\\
+  G_{c,LeadLag}(s) &= K_{cLeadLag}\,\frac{\tau_{Lead}s + 1}{\alpha_{Lead}\tau_{Lead}s + 1}\,\frac{\tau_{Lag}s + 1}{\alpha_{Lag}\tau_{Lag}s + 1}, \qquad K_{cLeadLag} = 25 \label{eq:hw11-leadlag}
+\end{align}
+
+\clearpage
+\problem{Case 1}{P-type Control, $k_p = 1.0$}
+\answerfigure{figures/fig_hw11_case1.png}{Case 1: root locus, compensator Bode, system Bode with margins, step response.\label{fig:hw11-case1}}
+
+\clearpage
+\problem{Case 2}{P-type Control, $k_p = 3.75$}
+\answerfigure{figures/fig_hw11_case2.png}{Case 2: root locus, compensator Bode, system Bode with margins, step response.\label{fig:hw11-case2}}
+
+\clearpage
+\problem{Case 3}{Phase Lead}
+\answerfigure{figures/fig_hw11_case3.png}{Case 3: root locus, compensator Bode, system Bode with margins, step response.\label{fig:hw11-case3}}
+
+\clearpage
+\problem{Case 4}{Phase Lag}
+\answerfigure{figures/fig_hw11_case4.png}{Case 4: root locus, compensator Bode, system Bode with margins, step response.\label{fig:hw11-case4}}
+
+\clearpage
+\problem{Case 5}{Lead-Lag}
+\answerfigure{figures/fig_hw11_case5.png}{Case 5: root locus, compensator Bode, system Bode with margins, step response.\label{fig:hw11-case5}}
+\answerfigure[0.6\linewidth]{figures/fig_hw11_case5_blowup.png}{Case 5 root locus blowup, showing the two compensator zeros.\label{fig:hw11-case5-blowup}}
+
+%------------------------------------------------------------------------------
+\clearpage
+\problem{A}{Proportional Gain: Cases 1 and 2}
+\prompt{A multiplicative gain raises or lowers the gain curve of the Bode plot, but does not modify the phase curve. Consider the plots for cases 1 and 2.}
+
+\subpart{A.1}
+\prompt{What is different about the compensator frequency-response plots?}
+\answer{}
+
+\subpart{A.2.a}
+\prompt{Considering the System Plots (with margins shown), what is the difference in the magnitude curves of the two cases?}
+\answer{}
+
+\subpart{A.2.b}
+\prompt{What is the difference in the phase curves of the two cases?}
+\answer{}
+
+\subpart{A.3}
+\prompt{Does increasing $k_p$ from $k_p = 1.0$ (case 1) to $k_p = 3.75$ (case 2) change the cross-over frequency?}
+\answer{}
+
+\subpart{A.4}
+\prompt{(Essay) Looking at the magnitude curves in the System Plots for cases 1 and 2, how does increasing $k_p$ modify the cross-over frequency?}
+\answer{}
+
+\subpart{A.5}
+\prompt{(Essay) Looking at the numerical data for cases 1 and 2, how does increasing $k_p$ modify the speed metric $t_r$?}
+\answer{}
+
+\subpart{A.6}
+\prompt{Does increasing $k_p$ change the phase margin?}
+\answer{}
+
+\subpart{A.7}
+\prompt{(Essay) Looking at the phase curves in the System Plots, how does increasing $k_p$ modify the phase margin?}
+\answer{}
+
+\subpart{A.8}
+\prompt{(Essay) Looking at the numerical data for cases 1 and 2, how does increasing $k_p$ modify the damping metric percent overshoot?}
+\answer{}
+
+%------------------------------------------------------------------------------
+\clearpage
+\problem{B}{Phase-Lead Compensator: Case 3}
+
+\subpart{B.1}
+\prompt{Considering the Phase-Lead Compensator Bode plot, is the phase-lead compensator a high-pass or low-pass filter, or neither?}
+\answer{}
+
+\subpart{B.2}
+\prompt{Is the phase-lead compensator of case 3 correctly tuned (does cross-over occur near the peak of the compensator phase curve)?}
+\answer{}
+
+\noindent\textbf{Region I}
+\subpart{B.3}
+\prompt{Accuracy: relative to case 2, does the phase-lead compensator increase the low-frequency gain?}
+\answer{}
+
+\subpart{B.4}
+\prompt{Considering the tabulated data, relative to case 2, does the phase-lead compensator improve accuracy (steady-state, tracking or disturbance error)?}
+\answer{}
+
+\noindent\textbf{Region II}
+\subpart{B.5}
+\prompt{Speed: relative to case 2, does the phase-lead compensator increase the cross-over frequency?}
+\answer{}
+
+\subpart{B.6}
+\prompt{Relative to case 2, does the phase-lead compensator make the system faster in either $t_s$ or $t_r$?}
+\answer{}
+
+\subpart{B.7}
+\prompt{Damping: relative to case 2, does the phase-lead compensator improve the damping?}
+\answer{}
+
+\noindent\textbf{Region III}
+\subpart{B.8}
+\prompt{Does the phase-lead compensator improve or damage sensor noise suppression?}
+\answer{}
+
+%------------------------------------------------------------------------------
+\clearpage
+\problem{C}{Phase-Lag Compensator: Case 4}
+
+\subpart{C.1}
+\prompt{Considering the Phase-Lag Compensator Bode plot, is the phase-lag compensator a high-pass or low-pass filter, or neither?}
+\answer{}
+
+\subpart{C.2}
+\prompt{Is the phase-lag compensator of case 4 correctly tuned (is the negative phase angle at cross-over relatively small)?}
+\answer{}
+
+\subpart{C.3}
+\prompt{How many degrees does the phase-lag compensator cut off from the phase margin (relative to case 2)?}
+\answer{}
+
+\noindent\textbf{Region I}
+\subpart{C.4}
+\prompt{Accuracy: relative to case 2, does the phase-lag compensator increase the low-frequency gain (yes / no)?}
+\answer{}
+
+\subpart{C.5}
+\prompt{Reading from the case 2 and case 4 Compensator Bode Plots, in the low-frequency range where the phase-lag gain is flat, by how many dB is the low-frequency gain changed, relative to case 2?}
+\answer{}
+
+\subpart{C.6}
+\prompt{Is this change in low-frequency gain something that can be read off easily from the root-locus plot?}
+\answer{}
+
+\subpart{C.7}
+\prompt{Considering the tabulated data, relative to case 2, does the phase-lag compensator improve accuracy (steady-state, tracking or disturbance error)?}
+\answer{}
+
+\noindent\textbf{Region II}
+\subpart{C.8}
+\prompt{Speed: relative to case 2, does the phase-lag compensator increase the cross-over frequency?}
+\answer{}
+
+\subpart{C.9}
+\prompt{Relative to case 2, does the phase-lag compensator make the system faster in either $t_s$ or $t_r$?}
+\answer{}
+
+\subpart{C.10}
+\prompt{Damping: relative to case 2, does the phase-lag compensator improve the damping?}
+\answer{}
+
+%------------------------------------------------------------------------------
+\clearpage
+\problem{D}{Lead-Lag Compensator: Case 5}
+\prompt{Working upward in speed: the lag-segment pole at $s = -0.112$, two coincident zeros at $s = -2.236$, and the lead-segment pole at $s = -44.7$.}
+
+\subpart{D.1}
+\prompt{Considering the Lead-Lag Compensator Bode plot, is the lead-lag compensator a high-pass or low-pass filter, or neither?}
+\answer{}
+
+\subpart{D.2}
+\prompt{Does the lead-lag compensator increase low-frequency gain?}
+\answer{}
+
+\subpart{D.3}
+\prompt{Does the lead-lag compensator improve the phase margin?}
+\answer{}
+
+\subpart{D.4}
+\prompt{Is the lead-lag compensator of case 5 correctly tuned (peak of positive phase at cross-over)?}
+\answer{}
+
+\subpart{D.5}
+\prompt{How many degrees does the lead-lag compensator add to the phase margin (based on the Compensator Bode plot, at $\omega_{cLeadLag}$)?}
+\answer{}
+
+\noindent\textbf{Region I}
+\subpart{D.6}
+\prompt{Accuracy: relative to case 2, does the lead-lag compensator increase the low-frequency gain (yes / no)?}
+\answer{}
+
+\subpart{D.7}
+\prompt{Reading from the case 2 and case 5 Compensator Bode Plots, in the low-frequency range where the lead-lag gain is flat, by how many dB is the low-frequency gain changed, relative to case 2?}
+\answer{}
+
+\subpart{D.8}
+\prompt{Is this change in low-frequency gain something that can be read off easily from the root-locus plot?}
+\answer{}
+
+\subpart{D.9}
+\prompt{Considering the tabulated data, relative to case 2, does the lead-lag compensator improve accuracy (steady-state, tracking or disturbance error)?}
+\answer{}
+
+\subpart{D.10}
+\prompt{Considering the tabulated data, relative to case 4, does adding the phase-lead component to the compensator improve accuracy?}
+\answer{}
+
+\noindent\textbf{Region II}
+\subpart{D.11}
+\prompt{Speed: relative to case 2, does the lead-lag compensator increase the cross-over frequency?}
+\answer{}
+
+\subpart{D.12}
+\prompt{Relative to case 2, does the lead-lag compensator make the system faster in either $t_s$ or $t_r$?}
+\answer{}
+
+\subpart{D.13}
+\prompt{Damping: relative to case 2, does the lead-lag compensator improve the damping?}
+\answer{}
+
+%------------------------------------------------------------------------------
+\clearpage
+\problem{E}{Comparing All Compensators}
+
+\subpart{E.1}
+\prompt{Do the dynamic compensators (cases 3, 4 and 5) improve performance over the elevated-gain compensator (case 2)?}
+\answer{}
+
+\subpart{E.2}
+\prompt{Relative to elevated gain, which of the dynamic compensators do nothing for accuracy, but do improve damping?}
+\answer{}
+
+\subpart{E.3}
+\prompt{Relative to elevated gain, which of the dynamic compensators improve accuracy, but do nothing for damping?}
+\answer{}
+
+\subpart{E.4}
+\prompt{Relative to elevated gain, which of the dynamic compensators improve both accuracy and damping?}
+\answer{}
+
+\subpart{E.5}
+\prompt{Which compensator gives the fastest rise time?}
+\answer{}
+
+\subpart{E.6}
+\prompt{Which compensator gives the lowest steady-state error?}
+\answer{}
+
+\subpart{E.7}
+\prompt{Considering the dynamic compensators and the System Bode plots, which compensators have the lowest sensitivity to 60 Hz sensor noise (377 rad/s; extrapolate the plots by half a decade)?}
+\answer{}
+
+\subpart{E.8}
+\prompt{Considering the dynamic compensators, which compensators have the greatest sensitivity to 60 Hz sensor noise?}
+\answer{}
+
+\subpart{E.9}
+\prompt{(Essay) Considering the dynamic compensators as low- and high-pass filters, comment on how each impacts sensitivity to 60 Hz sensor noise.}
+\answer{}
+
+\subpart{E.10}
+\prompt{Which compensator can meet these requirements: steady-state error $\le 3\%$, tracking error at $\omega_t = 0.1$ rad/s $\le 10\%$, percent overshoot $\le 5\%$?}
+\answer{}
+
+
+\end{document}
