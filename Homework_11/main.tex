@@ -402,42 +402,32 @@ Region I sets accuracy (high gain gives low error), Region II sets speed and dam
 %------------------------------------------------------------------------------
 \clearpage
 \problem{A}{Proportional Gain: Cases 1 and 2}
-\prompt{A multiplicative gain raises or lowers the gain curve of the Bode plot, but does not modify the phase curve. Consider the plots for cases 1 and 2.}
 
 \subpart{A.1}
-\prompt{What is different about the compensator frequency-response plots?}
 \answer{The compensator Bode Plot shows a magnitude of 11.5 dB at all frequencies for case 2, as opposed to 0 dB at all frequencies for case 1. The phase remains unchanged and sits at a constant 0 degrees across all frequencies.}
 
 \subpart{A.2.a}
-\prompt{Considering the System Plots (with margins shown), what is the difference in the magnitude curves of the two cases?}
 \answer{The magnitude curve maintains its same shape, but is shifted up by about 12 dB across all frequencies.}
 
 \subpart{A.2.b}
-\prompt{What is the difference in the phase curves of the two cases?}
 \answer{The phase curve is unchanged.}
 
 \subpart{A.3}
-\prompt{Does increasing $k_p$ from $k_p = 1.0$ (case 1) to $k_p = 3.75$ (case 2) change the cross-over frequency?}
 \answer{The crossover frequency shifts from about 3 rad/s to about 8 rad/s.}
 
 \subpart{A.4}
-\prompt{(Essay) Looking at the magnitude curves in the System Plots for cases 1 and 2, how does increasing $k_p$ modify the cross-over frequency?}
 \answer{Raising $k_p$ shifts the magnitude curve up, pushing crossover higher.}
 
 \subpart{A.5}
-\prompt{(Essay) Looking at the numerical data for cases 1 and 2, how does increasing $k_p$ modify the speed metric $t_r$?}
 \answer{Increasing $k_p$ decreases $t_r$ from 0.338 s to 0.144 s, making the system about 2.3 times faster. This is consistent with the higher crossover frequency.}
 
 \subpart{A.6}
-\prompt{Does increasing $k_p$ change the phase margin?}
 \answer{Yes, the phase margin decreases from 97.6$^\circ$ to 48.7$^\circ$.}
 
 \subpart{A.7}
-\prompt{(Essay) Looking at the phase curves in the System Plots, how does increasing $k_p$ modify the phase margin?}
 \answer{Increasing $k_p$ increases the gain, so in this example it moves the crossover frequency to the right, which has the effect of lowering the phase margin. The phase curve is unchanged, but it is lower at the new crossover frequency.}
 
 \subpart{A.8}
-\prompt{(Essay) Looking at the numerical data for cases 1 and 2, how does increasing $k_p$ modify the damping metric percent overshoot?}
 \answer{Increasing $k_p$ increases percent overshoot from 6\% to 25.8\%.}
 
 %------------------------------------------------------------------------------
@@ -445,38 +435,30 @@ Region I sets accuracy (high gain gives low error), Region II sets speed and dam
 \problem{B}{Phase-Lead Compensator: Case 3}
 
 \subpart{B.1}
-\prompt{Considering the Phase-Lead Compensator Bode plot, is the phase-lead compensator a high-pass or low-pass filter, or neither?}
 \answer{The compensator plot shows that it is a high-pass filter.}
 
 \subpart{B.2}
-\prompt{Is the phase-lead compensator of case 3 correctly tuned (does cross-over occur near the peak of the compensator phase curve)?}
 \answer{By the criteria given (cross-over occurring near the peak of the compensator phase curve), the compensator seems reasonably tuned.}
 
 \noindent\textbf{Region I}
 \subpart{B.3}
-\prompt{Accuracy: relative to case 2, does the phase-lead compensator increase the low-frequency gain?}
 \answer{No, it decreases the low-frequency gain.}
 
 \subpart{B.4}
-\prompt{Considering the tabulated data, relative to case 2, does the phase-lead compensator improve accuracy (steady-state, tracking or disturbance error)?}
 \answer{No, phase-lead makes all three errors significantly worse.}
 
 \noindent\textbf{Region II}
 \subpart{B.5}
-\prompt{Speed: relative to case 2, does the phase-lead compensator increase the cross-over frequency?}
 \answer{Yes, the crossover frequency increases.}
 
 \subpart{B.6}
-\prompt{Relative to case 2, does the phase-lead compensator make the system faster in either $t_s$ or $t_r$?}
 \answer{Yes, phase-lead makes it faster in both $t_s$ and $t_r$.}
 
 \subpart{B.7}
-\prompt{Damping: relative to case 2, does the phase-lead compensator improve the damping?}
 \answer{Yes, phase-lead improves the damping.}
 
 \noindent\textbf{Region III}
 \subpart{B.8}
-\prompt{Does the phase-lead compensator improve or damage sensor noise suppression?}
 \answer{Phase-lead damages sensor noise suppression relative to case 2.}
 
 %------------------------------------------------------------------------------
@@ -484,104 +466,80 @@ Region I sets accuracy (high gain gives low error), Region II sets speed and dam
 \problem{C}{Phase-Lag Compensator: Case 4}
 
 \subpart{C.1}
-\prompt{Considering the Phase-Lag Compensator Bode plot, is the phase-lag compensator a high-pass or low-pass filter, or neither?}
 \answer{Phase-lag is a low-pass filter.}
 
 \subpart{C.2}
-\prompt{Is the phase-lag compensator of case 4 correctly tuned (is the negative phase angle at cross-over relatively small)?}
 \answer{Yes, the negative phase at crossover is relatively small.}
 
 \subpart{C.3}
-\prompt{How many degrees does the phase-lag compensator cut off from the phase margin (relative to case 2)?}
 \answer{The phase-lag compensator cuts off 11$^\circ$ from the phase margin.}
 
 \noindent\textbf{Region I}
 \subpart{C.4}
-\prompt{Accuracy: relative to case 2, does the phase-lag compensator increase the low-frequency gain (yes / no)?}
 \answer{Yes, phase-lag increases the low-frequency gain.}
 
 \subpart{C.5}
-\prompt{Reading from the case 2 and case 4 Compensator Bode Plots, in the low-frequency range where the phase-lag gain is flat, by how many dB is the low-frequency gain changed, relative to case 2?}
 \answer{The low-frequency gain increases by about 24 dB.}
 
 \subpart{C.6}
-\prompt{Is this change in low-frequency gain something that can be read off easily from the root-locus plot?}
 \answer{No, the gain change can't be read off the root locus easily.}
 
 \subpart{C.7}
-\prompt{Considering the tabulated data, relative to case 2, does the phase-lag compensator improve accuracy (steady-state, tracking or disturbance error)?}
 \answer{Yes, phase-lag improves all three errors significantly.}
 
 \noindent\textbf{Region II}
 \subpart{C.8}
-\prompt{Speed: relative to case 2, does the phase-lag compensator increase the cross-over frequency?}
 \answer{No, the crossover frequency decreases slightly.}
 
 \subpart{C.9}
-\prompt{Relative to case 2, does the phase-lag compensator make the system faster in either $t_s$ or $t_r$?}
 \answer{No, phase-lag makes it slower in both $t_s$ and $t_r$.}
 
 \subpart{C.10}
-\prompt{Damping: relative to case 2, does the phase-lag compensator improve the damping?}
 \answer{No, phase-lag increases the percent overshoot.}
 
 %------------------------------------------------------------------------------
 \clearpage
 \problem{D}{Lead-Lag Compensator: Case 5}
-\prompt{Working upward in speed: the lag-segment pole at $s = -0.112$, two coincident zeros at $s = -2.236$, and the lead-segment pole at $s = -44.7$.}
 
 \subpart{D.1}
-\prompt{Considering the Lead-Lag Compensator Bode plot, is the lead-lag compensator a high-pass or low-pass filter, or neither?}
 \answer{Lead-lag is a band-stop filter.}
 
 \subpart{D.2}
-\prompt{Does the lead-lag compensator increase low-frequency gain?}
 \answer{Yes, lead-lag increases the low-frequency gain.}
 
 \subpart{D.3}
-\prompt{Does the lead-lag compensator improve the phase margin?}
 \answer{Yes, lead-lag improves the phase margin.}
 
 \subpart{D.4}
-\prompt{Is the lead-lag compensator of case 5 correctly tuned (peak of positive phase at cross-over)?}
 \answer{Yes, lead-lag is correctly tuned.}
 
 \subpart{D.5}
-\prompt{How many degrees does the lead-lag compensator add to the phase margin (based on the Compensator Bode plot, at $\omega_{cLeadLag}$)?}
 \answer{Lead-lag adds about 50$^\circ$ to the phase margin.}
 
 \noindent\textbf{Region I}
 \subpart{D.6}
-\prompt{Accuracy: relative to case 2, does the lead-lag compensator increase the low-frequency gain (yes / no)?}
 \answer{Yes, lead-lag increases the low-frequency gain, relative to case 2.}
 
 \subpart{D.7}
-\prompt{Reading from the case 2 and case 5 Compensator Bode Plots, in the low-frequency range where the lead-lag gain is flat, by how many dB is the low-frequency gain changed, relative to case 2?}
 \answer{The low-frequency gain increases by about 17 dB.}
 
 \subpart{D.8}
-\prompt{Is this change in low-frequency gain something that can be read off easily from the root-locus plot?}
 \answer{No, the gain change can't be read off the root locus easily.}
 
 \subpart{D.9}
-\prompt{Considering the tabulated data, relative to case 2, does the lead-lag compensator improve accuracy (steady-state, tracking or disturbance error)?}
 \answer{Yes, lead-lag improves all three errors significantly, relative to case 2.}
 
 \subpart{D.10}
-\prompt{Considering the tabulated data, relative to case 4, does adding the phase-lead component to the compensator improve accuracy?}
 \answer{Lead-lag is less accurate relative to phase-lag, but not by as wide a margin as the other three compensators.}
 
 \noindent\textbf{Region II}
 \subpart{D.11}
-\prompt{Speed: relative to case 2, does the lead-lag compensator increase the cross-over frequency?}
 \answer{Yes, lead-lag increases the crossover frequency.}
 
 \subpart{D.12}
-\prompt{Relative to case 2, does the lead-lag compensator make the system faster in either $t_s$ or $t_r$?}
 \answer{No, lead-lag makes it slower in both $t_s$ and $t_r$, relative to case 2.}
 
 \subpart{D.13}
-\prompt{Damping: relative to case 2, does the lead-lag compensator improve the damping?}
 \answer{Yes, in fact the overshoot is eliminated.}
 
 %------------------------------------------------------------------------------
@@ -589,43 +547,33 @@ Region I sets accuracy (high gain gives low error), Region II sets speed and dam
 \problem{E}{Comparing All Compensators}
 
 \subpart{E.1}
-\prompt{Do the dynamic compensators (cases 3, 4 and 5) improve performance over the elevated-gain compensator (case 2)?}
 \answer{That depends on how performance is evaluated. Case 3 is faster and better damped than case 2, but less accurate. The opposite is true for case 4. Case 5 is more accurate and better damped, but slower.}
 
 \subpart{E.2}
-\prompt{Relative to elevated gain, which of the dynamic compensators do nothing for accuracy, but do improve damping?}
 \answer{Case 3 harms accuracy but improves damping.}
 
 \subpart{E.3}
-\prompt{Relative to elevated gain, which of the dynamic compensators improve accuracy, but do nothing for damping?}
 \answer{Case 4 improves accuracy but harms damping.}
 
 \subpart{E.4}
-\prompt{Relative to elevated gain, which of the dynamic compensators improve both accuracy and damping?}
 \answer{Case 5 improves both accuracy and damping.}
 
 \subpart{E.5}
-\prompt{Which compensator gives the fastest rise time?}
 \answer{Case 3 gives the fastest rise time.}
 
 \subpart{E.6}
-\prompt{Which compensator gives the lowest steady-state error?}
 \answer{Case 4 gives the lowest steady-state error.}
 
 \subpart{E.7}
-\prompt{Considering the dynamic compensators and the System Bode plots, which compensators have the lowest sensitivity to 60 Hz sensor noise (377 rad/s; extrapolate the plots by half a decade)?}
 \answer{Case 4 has the lowest sensitivity to 60 Hz noise.}
 
 \subpart{E.8}
-\prompt{Considering the dynamic compensators, which compensators have the greatest sensitivity to 60 Hz sensor noise?}
 \answer{Cases 3 and 5 are both relatively sensitive at 60 Hz by extrapolation.}
 
 \subpart{E.9}
-\prompt{(Essay) Considering the dynamic compensators as low- and high-pass filters, comment on how each impacts sensitivity to 60 Hz sensor noise.}
 \answer{The phase-lead compensator amplifies signals at 60 Hz, whereas the phase-lag compensator effectively attenuates at that frequency. The lead-lag attenuates signals at a particular frequency, but by 60 Hz the attenuation effects have disappeared and the compensator is amplifying the signal.}
 
 \subpart{E.10}
-\prompt{Which compensator can meet these requirements: steady-state error $\le 3\%$, tracking error at $\omega_t = 0.1$ rad/s $\le 10\%$, percent overshoot $\le 5\%$?}
 \answer{Case 5 is the only compensator that meets all three requirements.}
 
 
