@@ -590,43 +590,43 @@ Region I sets accuracy (high gain gives low error), Region II sets speed and dam
 
 \subpart{E.1}
 \prompt{Do the dynamic compensators (cases 3, 4 and 5) improve performance over the elevated-gain compensator (case 2)?}
-\answer{}
+\answer{That depends on how performance is evaluated. Case 3 is faster and better damped than case 2, but less accurate. The opposite is true for case 4. Case 5 is more accurate and better damped, but slower.}
 
 \subpart{E.2}
 \prompt{Relative to elevated gain, which of the dynamic compensators do nothing for accuracy, but do improve damping?}
-\answer{}
+\answer{Case 3 harms accuracy but improves damping.}
 
 \subpart{E.3}
 \prompt{Relative to elevated gain, which of the dynamic compensators improve accuracy, but do nothing for damping?}
-\answer{}
+\answer{Case 4 improves accuracy but harms damping.}
 
 \subpart{E.4}
 \prompt{Relative to elevated gain, which of the dynamic compensators improve both accuracy and damping?}
-\answer{}
+\answer{Case 5 improves both accuracy and damping.}
 
 \subpart{E.5}
 \prompt{Which compensator gives the fastest rise time?}
-\answer{}
+\answer{Case 3 gives the fastest rise time.}
 
 \subpart{E.6}
 \prompt{Which compensator gives the lowest steady-state error?}
-\answer{}
+\answer{Case 4 gives the lowest steady-state error.}
 
 \subpart{E.7}
 \prompt{Considering the dynamic compensators and the System Bode plots, which compensators have the lowest sensitivity to 60 Hz sensor noise (377 rad/s; extrapolate the plots by half a decade)?}
-\answer{}
+\answer{Case 4 has the lowest sensitivity to 60 Hz noise.}
 
 \subpart{E.8}
 \prompt{Considering the dynamic compensators, which compensators have the greatest sensitivity to 60 Hz sensor noise?}
-\answer{}
+\answer{Cases 3 and 5 are both relatively sensitive at 60 Hz by extrapolation.}
 
 \subpart{E.9}
 \prompt{(Essay) Considering the dynamic compensators as low- and high-pass filters, comment on how each impacts sensitivity to 60 Hz sensor noise.}
-\answer{}
+\answer{The phase-lead compensator amplifies signals at 60 Hz, whereas the phase-lag compensator effectively attenuates at that frequency. The lead-lag attenuates signals at a particular frequency, but by 60 Hz the attenuation effects have disappeared and the compensator is amplifying the signal.}
 
 \subpart{E.10}
 \prompt{Which compensator can meet these requirements: steady-state error $\le 3\%$, tracking error at $\omega_t = 0.1$ rad/s $\le 10\%$, percent overshoot $\le 5\%$?}
-\answer{}
+\answer{Case 5 is the only compensator that meets all three requirements.}
 
 
 \end{document}
