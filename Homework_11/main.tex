@@ -443,7 +443,6 @@ Region I sets accuracy (high gain gives low error), Region II sets speed and dam
 %------------------------------------------------------------------------------
 \clearpage
 \problem{B}{Phase-Lead Compensator: Case 3}
-\answerfigure{figures/fig_hw11_case3.png}{Case 3 (phase lead): root locus, compensator Bode, system Bode with margins, step response.\label{fig:hw11-B-case3}}
 
 \subpart{B.1}
 \prompt{Considering the Phase-Lead Compensator Bode plot, is the phase-lead compensator a high-pass or low-pass filter, or neither?}
@@ -460,17 +459,6 @@ Region I sets accuracy (high gain gives low error), Region II sets speed and dam
 
 \subpart{B.4}
 \prompt{Considering the tabulated data, relative to case 2, does the phase-lead compensator improve accuracy (steady-state, tracking or disturbance error)?}
-\begingroup\setlength{\tabcolsep}{3pt}% copy of Table~\ref{tab:hw11-cases} for reference
-\begin{answertable}{|l|c|c|c|c|c|c|c|c|c|}{Characteristics for five compensators (repeated from Table~\ref{tab:hw11-cases}).}
-  \hline
-  Compensator & $\omega_c$ & PM & CL BW & SS Err \% & Track Err \% & Dist Err \% & PO & $t_s$ & $t_r$ \\ \hline\hline
-  1: Unity feedback & 2.97  & 97.56 & 6.34  & 33.3 & 33.4 & 66.7 & 6.0  & 1.00 & 0.338 \\ \hline
-  2: Elevated gain  & 8.45  & 48.69 & 13.91 & 11.8 & 11.8 & 23.5 & 25.8 & 0.83 & 0.144 \\ \hline
-  3: Phase-lead     & 14.16 & 94.45 & 26.21 & 25.0 & 25.0 & 49.9 & 0    & 0.13 & 0.083 \\ \hline
-  4: Phase-lag      & 7.54  & 37.72 & 12.08 & 0.8  & 1.1  & 2.2  & 32.6 & 1.31 & 0.162 \\ \hline
-  5: Lead-lag       & 11.81 & 90.85 & 12.39 & 2.0  & 2.6  & 5.2  & 0.0  & 1.26 & 0.432 \\ \hline
-\end{answertable}
-\endgroup
 \answer{No, phase-lead makes all three errors significantly worse.}
 
 \noindent\textbf{Region II}
