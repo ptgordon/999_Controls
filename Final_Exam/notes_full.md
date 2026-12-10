@@ -82,6 +82,7 @@ $$\frac{\omega_n^2}{s^2 + 2\rho\omega_n s + \omega_n^2},\qquad \alpha = \rho\ome
 | Toward $j\omega$ axis | less damping; on it = sustained oscillation; RHP = unstable |
 
 - P-Z map does **not** show $K_{DC}$ or $K_{rlg}$
+- S-plane units: real axis s⁻¹, imaginary axis rad/s
 
 ### Stability
 - Stable ⇔ all poles strictly LHP. Non-repeated poles on $j\omega$ = marginal; repeated on $j\omega$ ($1/s^2$) = unstable
@@ -174,7 +175,9 @@ $$\frac{\omega_n^2}{s^2 + 2\rho\omega_n s + \omega_n^2},\qquad \alpha = \rho\ome
 ### Setup
 - Char. eq: $a(s) + K_{rlg}\,b(s) = 0$, $G_L(s) = b(s)/a(s)$; $n$ poles, $m$ zeros
 - **Angle condition**: $\sum\angle(\text{zeros}\to s) - \sum\angle(\text{poles}\to s) = 180° + 360°(l-1)$
-- Every point on the locus obeys it; every rule below falls out of it
+- **Magnitude condition**: $K_{rlg} = 1/|G_L(s_0)| = \dfrac{\prod|\text{poles}\to s_0|}{\prod|\text{zeros}\to s_0|}$ (sets the gain at a point on the locus)
+- Every point on the locus obeys the angle condition; every rule below falls out of it
+- **Derivation**: $1 + K_{rlg}G_L(s) = 0$ → $G_L(s) = -1/K_{rlg}$; $-1 = 1\angle(180°+360°(l-1))$ → $|G_L(s)| = 1/K_{rlg}$ (magnitude) and $\angle G_L(s) = 180°+360°(l-1)$ (angle)
 
 ### Rules (§3.4, p. 9-29)
 1. $n$ branches start at the poles; $m$ end at the zeros
@@ -185,6 +188,8 @@ $$\frac{\omega_n^2}{s^2 + 2\rho\omega_n s + \omega_n^2},\qquad \alpha = \rho\ome
    - Angles $\phi = \dfrac{180° + 360°(l-1)}{n-m}$, $l = 1\ldots n-m$
 4. Departure / arrival angles at complex poles / zeros (below)
 5. $q$ branches meeting at a point are spaced $\dfrac{180° + 360°(l-1)}{q}$; $q=2$ → break in/out at $\pm 90°$
+- $j\omega$ crossing: Routh or substitute $s=j\omega$
+- **Conditional stability**: ≥3 poles at origin + LHP zeros (e.g. $K_c\frac{(s+3)(s+4)}{s^3}$) → unstable for small $K$, stable for large. Char. eq. $s^3+Ks^2+7Ks+12K$: Routh $7K^2>12K$ → stable for $K>12/7$, crosses at $\omega=\sqrt{12}$
 
 ### Rule 4 — departure / arrival
 - Idea: stand just next to pole $p_k$. Every other angle ≈ its angle to $p_k$ (fixed), so the only free angle is the step direction. Choose it to satisfy the angle condition.

@@ -53,6 +53,7 @@ $\delta \to 1$, $1^+\to\frac1s$, $t\to\frac1{s^2}$, $e^{-\alpha t}\to\frac{1}{s+
 ### Notation
 $p = -\alpha\pm j\omega$, $\omega_n = \sqrt{\alpha^2+\omega^2}$, $\rho = \alpha/\omega_n$ (cos of angle from −real axis); $s^2+2\rho\omega_ns+\omega_n^2$
 - Monic $s^2+a_1s+a_0$: $\omega_n=\sqrt{a_0}$, $\alpha = a_1/2$, $\rho = a_1/2\omega_n$; real pole: $\tau = 1/\alpha$
+- S-plane units: real axis s⁻¹, imaginary axis rad/s
 - Left → faster decay; up → faster oscillation, less damping; radial out → same shape, faster
 - ρ = 0 undamped; 0–1 underdamped; 1 critical; >1 overdamped; <0 unstable
 
@@ -105,6 +106,7 @@ $\rho = \sqrt{\frac{\ln^2(PO/100)}{\pi^2+\ln^2(PO/100)}}$
 
 ### Setup
 $a(s)+K_{rlg}b(s)=0$, $G_L = b/a$, $n$ poles, $m$ zeros. **Angle**: $\sum\angle\text{zeros} - \sum\angle\text{poles} = 180°+360°(l-1)$. **Magnitude**: $K_{rlg} = \frac{\prod|\text{poles}\to s_0|}{\prod|\text{zeros}\to s_0|}$
+- **Derivation**: $1 + K_{rlg}G_L(s) = 0$ → $G_L(s) = -1/K_{rlg}$; $-1 = 1\angle(180°+360°(l-1))$ → $|G_L(s)| = 1/K_{rlg}$ (magnitude) and $\angle G_L(s) = 180°+360°(l-1)$ (angle)
 
 ### Rules
 1. $n$ branches start at poles, $m$ end at zeros
@@ -113,6 +115,7 @@ $a(s)+K_{rlg}b(s)=0$, $G_L = b/a$, $n$ poles, $m$ zeros. **Angle**: $\sum\angle\
 4. Departure / arrival (below)
 5. $q$ branches meeting spaced $\frac{180°+360°(l-1)}{q}$; break in/out at ±90°
 - $j\omega$ crossing: Routh or substitute $s=j\omega$
+- **Conditional stability**: ≥3 poles at origin + LHP zeros (e.g. $K_c\frac{(s+3)(s+4)}{s^3}$) → unstable for small $K$, stable for large. Char. eq. $s^3+Ks^2+7Ks+12K$: Routh $7K^2>12K$ → stable for $K>12/7$, crosses at $\omega=\sqrt{12}$
 
 ### Rule 4
 - **Departure**: $\phi_{dep} = \sum\psi_{zeros} - \sum\phi_{other\ poles} - 180°$
