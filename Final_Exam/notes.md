@@ -109,11 +109,13 @@ $a(s)+K_{rlg}b(s)=0$, $G_L = b/a$, $n$ poles, $m$ zeros. **Angle**: $\sum\angle\
 - **Derivation**: $1 + K_{rlg}G_L(s) = 0$ → $G_L(s) = -1/K_{rlg}$; $-1 = 1\angle(180°+360°(l-1))$ → $|G_L(s)| = 1/K_{rlg}$ (magnitude) and $\angle G_L(s) = 180°+360°(l-1)$ (angle)
 
 ### Rules
-1. $n$ branches start at poles, $m$ end at zeros
+1. $n$ branches start at the **open-loop** poles (poles of $G_L$, $K=0$); $m$ end at its zeros ($K\to\infty$). Closed-loop poles are points on the locus at the actual $K_{rlg}$ (not the start points)
 2. Real axis: left of an **odd** number of real poles + zeros; symmetric about real axis
 3. $n-m$ asymptotes: $\alpha_c = \frac{\sum p - \sum z}{n-m}$, $\phi = \frac{180°+360°(l-1)}{n-m}$
 4. Departure / arrival (below)
 5. $q$ branches meeting spaced $\frac{180°+360°(l-1)}{q}$; break in/out at ±90°
+- **Break in/out**: solve $\frac{d}{ds}\left[\frac{a(s)}{b(s)}\right] = 0$, keep roots on the real-axis locus
+- **Circle**: 2 real poles + 1 real zero → circle centred on the zero, radius $\sqrt{|z-p_1||z-p_2|}$ = distance zero → break point (1.8: $\sqrt{5\cdot3.25} = 4.03$)
 - $j\omega$ crossing: Routh or substitute $s=j\omega$
 - **Conditional stability**: ≥3 poles at origin + LHP zeros (e.g. $K_c\frac{(s+3)(s+4)}{s^3}$) → unstable for small $K$, stable for large. Char. eq. $s^3+Ks^2+7Ks+12K$: Routh $7K^2>12K$ → stable for $K>12/7$, crosses at $\omega=\sqrt{12}$
 

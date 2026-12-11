@@ -180,7 +180,7 @@ $$\frac{\omega_n^2}{s^2 + 2\rho\omega_n s + \omega_n^2},\qquad \alpha = \rho\ome
 - **Derivation**: $1 + K_{rlg}G_L(s) = 0$ → $G_L(s) = -1/K_{rlg}$; $-1 = 1\angle(180°+360°(l-1))$ → $|G_L(s)| = 1/K_{rlg}$ (magnitude) and $\angle G_L(s) = 180°+360°(l-1)$ (angle)
 
 ### Rules (§3.4, p. 9-29)
-1. $n$ branches start at the poles; $m$ end at the zeros
+1. $n$ branches start at the **open-loop** poles (poles of $G_L$, $K=0$); $m$ end at its zeros ($K\to\infty$). Closed-loop poles are points on the locus at the actual $K_{rlg}$ (not the start points)
 2. Real axis is on the locus **left of an odd number** of real poles + zeros
    - 2.a Symmetric about the real axis (conjugate pairs)
 3. $n-m$ branches go to $\infty$ along asymptotes
@@ -188,6 +188,8 @@ $$\frac{\omega_n^2}{s^2 + 2\rho\omega_n s + \omega_n^2},\qquad \alpha = \rho\ome
    - Angles $\phi = \dfrac{180° + 360°(l-1)}{n-m}$, $l = 1\ldots n-m$
 4. Departure / arrival angles at complex poles / zeros (below)
 5. $q$ branches meeting at a point are spaced $\dfrac{180° + 360°(l-1)}{q}$; $q=2$ → break in/out at $\pm 90°$
+- **Break in/out**: solve $\frac{d}{ds}\left[\frac{a(s)}{b(s)}\right] = 0$, keep roots on the real-axis locus
+- **Circle**: 2 real poles + 1 real zero → circle centred on the zero, radius $\sqrt{|z-p_1||z-p_2|}$ = distance zero → break point (1.8: $\sqrt{5\cdot3.25} = 4.03$)
 - $j\omega$ crossing: Routh or substitute $s=j\omega$
 - **Conditional stability**: ≥3 poles at origin + LHP zeros (e.g. $K_c\frac{(s+3)(s+4)}{s^3}$) → unstable for small $K$, stable for large. Char. eq. $s^3+Ks^2+7Ks+12K$: Routh $7K^2>12K$ → stable for $K>12/7$, crosses at $\omega=\sqrt{12}$
 
