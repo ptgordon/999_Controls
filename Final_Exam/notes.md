@@ -51,7 +51,7 @@ $\delta \to 1$, $1^+\to\frac1s$, $t\to\frac1{s^2}$, $e^{-\alpha t}\to\frac{1}{s+
 ## SHEET 1 BACK — Poles ↔ response
 
 ### Notation
-$p = -\alpha\pm j\omega$, $\omega_n = \sqrt{\alpha^2+\omega^2}$, $\rho = \alpha/\omega_n$ (cos of angle from −real axis); $s^2+2\rho\omega_ns+\omega_n^2$
+$p = -\alpha\pm j\omega$, $\omega_n = \sqrt{\alpha^2+\omega^2}$, $\rho = \alpha/\omega_n = \sin\theta$ ($\theta$ from $j\omega$ axis) $=\cos$(angle from −real axis); ρ = 0.7 → 44.4° / 45.6°; $s^2+2\rho\omega_ns+\omega_n^2$
 - Monic $s^2+a_1s+a_0$: $\omega_n=\sqrt{a_0}$, $\alpha = a_1/2$, $\rho = a_1/2\omega_n$; real pole: $\tau = 1/\alpha$
 - S-plane units: real axis s⁻¹, imaginary axis rad/s
 - Left → faster decay; up → faster oscillation, less damping; radial out → same shape, faster

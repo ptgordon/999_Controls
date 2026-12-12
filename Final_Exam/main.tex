@@ -487,21 +487,89 @@ closed-loop poles fall on the root locus plot.}
 \prompt{On the S-plane of figure 3, sketch and label the boundaries formed by
 the specifications: (i) $T_s < 1.0$ s; (ii) $\rho > 0.7$; (iii) $T_r < 0.5$ s.}
 \answerfigure[0.45\linewidth]{figures/fig3_splane.png}{S-plane (exam figure 3).}
-\answer{}
+\answer{
+    \begin{align}
+        T_s = \frac{4}{\alpha} \label{eq:2.1a-ts}
+    \end{align}
+    \begin{align}
+        \frac{4}{\alpha} &< 1 \label{eq:2.1a-ts-spec}\\
+        \alpha &> 4 \label{eq:2.1a-alpha}
+    \end{align}
+    $\rho > 0.7$ gives a wedge at $45.6^\circ$.
+    \begin{align}
+        T_r = \frac{1.8}{\omega_n} &< 0.5 \label{eq:2.1a-tr-spec}\\
+        \omega_n &> 3.6 \label{eq:2.1a-wn}
+    \end{align}
+}
+% \specplane[shading]{caption}: S-plane of exam figure 3 (Re -12..1, Im -8..8)
+% with the three spec boundaries of Problem 2.1. The optional argument is drawn
+% first, under the grid and boundaries, e.g. a \fill of the allowed region.
+% Wrap it in braces, [{...}], when it contains square brackets.
+\newcommand{\specplane}[2][]{%
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.5]
+    #1
+    \draw[gray!30, thin] (-12,-8) grid (1,8);
+    \draw[->, thick] (-12.3,0) -- (1.6,0) node[right] {$\mathrm{Re}\ [\mathrm{s}^{-1}]$};
+    \draw[->, thick] (0,-8.3) -- (0,8.6) node[above] {$\mathrm{Im}\ [\mathrm{s}^{-1}]$};
+    \foreach \x in {-12,-10,...,-2}
+      \node[below, font=\scriptsize, fill=white, inner sep=1pt] at (\x,-0.1) {$\x$};
+    \foreach \y in {-8,-6,...,-2,2,4,...,8}
+      \node[right, font=\scriptsize, fill=white, inner sep=1pt] at (0.1,\y) {$\y j$};
+    \begin{scope}
+      \clip (-12,-8) rectangle (1,8);
+      % (i) T_s < 1 s: alpha > 4, vertical line at Re = -4
+      \draw[very thick, blue, dashed] (-4,-8) -- (-4,8);
+      % (ii) rho > 0.7: rays at 45.6 deg from the negative real axis
+      \draw[very thick, red!70!black, dashed] (0,0) -- (-7.842,8);
+      \draw[very thick, red!70!black, dashed] (0,0) -- (-7.842,-8);
+      % (iii) T_r < 0.5 s: omega_n > 3.6, circle about the origin
+      \draw[very thick, green!50!black, dashed] (0,0) circle (3.6);
+    \end{scope}
+    \draw[red!70!black, thin] (-1.6,0) arc[start angle=180, end angle=134.4, radius=1.6];
+    \node[red!70!black, font=\scriptsize] at (-2.3,0.75) {$45.6^\circ$};
+    \node[blue, font=\small, fill=white, inner sep=1pt, anchor=south] at (-4,-7.6) {(i) $\alpha = 4$};
+    \node[red!70!black, font=\small, fill=white, inner sep=1pt, anchor=east] at (-7.9,7.2) {(ii) $\rho = 0.7$};
+    \node[green!50!black, font=\small, fill=white, inner sep=1pt] at (-2.5,-3.9) {(iii) $\omega_n = 3.6$};
+  \end{tikzpicture}
+  \caption{#2}
+\end{figure}%
+}
+\specplane{Spec boundaries on the S-plane: (i) $T_s = 1.0$ s, (ii) $\rho = 0.7$, (iii) $T_r = 0.5$ s.}
 
 \problem{2.1(b)}{Allowed region}
 \prompt{Indicate in figure 3 the region of possible pole locations which will
 simultaneously satisfy the three specifications above.}
 \answer{}
+% Allowed: left of Re = -4 and inside the rho = 0.7 wedge (|Im| < 1.0202 |Re|).
+% The omega_n = 3.6 circle lies right of Re = -4, so it never binds.
+\specplane[{%
+  \fill[yellow!45] (-4,-4.081) -- (-4,4.081) -- (-7.842,8) -- (-12,8)
+    -- (-12,-8) -- (-7.842,-8) -- cycle;
+  \node[font=\small\bfseries, fill=yellow!45, inner sep=1pt] at (-9.5,2.5) {allowed};
+}]{Allowed region (shaded): left of $\alpha = 4$ and inside the $\rho = 0.7$ wedge.}
 
 \problem{2.1(c)}{A pole pair that meets the specifications}
 \prompt{Select and indicate with $\Delta$ symbols a complex pole pair which
 satisfies the three specifications above.}
 \answer{}
+% -6 +/- 3j: alpha = 6 > 4, rho = 6/sqrt(45) = 0.894 > 0.7, omega_n = 6.71 > 3.6.
+\specplane[{%
+  \fill[yellow!45] (-4,-4.081) -- (-4,4.081) -- (-7.842,8) -- (-12,8)
+    -- (-12,-8) -- (-7.842,-8) -- cycle;
+  \foreach \y in {3,-3}
+    \draw[thick, magenta!80!black, fill=magenta!35]
+      (-6,\y+0.45) -- (-6.4,\y-0.3) -- (-5.6,\y-0.3) -- cycle;
+  \node[font=\small, fill=white, inner sep=1pt, anchor=east] at (-6.6,3) {$-6 + 3j$};
+  \node[font=\small, fill=white, inner sep=1pt, anchor=east] at (-6.6,-3) {$-6 - 3j$};
+}]{Pole pair $s = -6 \pm 3j$ ($\Delta$) inside the allowed region.}
 
 \problem{2.1(d)}{Units of the S-plane}
 \prompt{What are the physical units of the X and Y axes of the S-plane?}
-\answer{}
+\answer{
+    X is 1/s and Y is rad/s.
+}
 
 \problem{2.2}{Root loci from pole-zero maps}
 \prompt{For each of the three pole-zero maps below: (a) sketch in the
@@ -512,11 +580,60 @@ asymptotes, and the centroid of the asymptotes.}
 
 \problem{2.2, map 1}{Poles at $-1$, $-3$}
 \answerfigure[0.55\linewidth]{figures/fig4_pz1.png}{Pole-zero map 1 (exam figure 4).}
-\answer{}
+\answer{
+    There is a line on the real axis between the poles; they break out at
+    $90^\circ$ and go straight up and down. The two asymptotes are in the center
+    of the poles. The asymptotes are at $-2$.
+
+    2 branches, 2 asymptotes, centroid at $-2$.
+}
+% Locus: real axis -3..-1, break-out at -2, then straight up/down Re = -2.
+% Asymptotes: n - m = 2, centroid (-1-3)/2 = -2, at +/-90 deg (on the locus).
+{\renewcommand{\splanecontent}{%
+  \draw[rl] (-1,0) -- (-2,0);
+  \draw[rl] (-3,0) -- (-2,0);
+  \draw[rl] (-2,0) -- (-2,4.2);
+  \draw[rl] (-2,0) -- (-2,-4.2);
+  \draw[thick, orange, dashed] (-2,-4.3) -- (-2,4.3);
+  \fill[orange] (-2,0) circle (0.08);
+  \node[orange!80!black, font=\small, fill=white, inner sep=1pt, anchor=west] at (-1.85,2.6) {asymptotes, $\pm 90^\circ$};
+  \node[orange!80!black, font=\small, fill=white, inner sep=1pt, anchor=east] at (-2.2,-0.5) {centroid $-2$};
+  \splpole{-1}{0}
+  \splpole{-3}{0}
+}\splane{G_L(s),\ \text{map 1}}}
 
 \problem{2.2, map 2}{Poles at $0$, $-6$, $-3 \pm 3j$; zero at $-3$}
 \answerfigure[0.55\linewidth]{figures/fig5_pz2.png}{Pole-zero map 2 (exam figure 5).}
-\answer{}
+\answer{
+    4 branches, 3 asymptotes, centroid at
+    \begin{align}
+        \alpha_c = \frac{(-3) + (-3) + (-6) - (-3)}{3} \label{eq:2.2m2-centroid}
+    \end{align}
+}
+There is a locus from the pole at the origin to the zero, from the pole at $-6$
+down the negative real axis, and then out of the poles at $-3$ along the
+asymptotes.
+
+% Asymptotes from the centroid -3 at 60, 180, 300 deg. Complex branches depart
+% at 0 deg (angle condition) and bend onto the +/-60 deg asymptotes; the points
+% are closed-loop poles from roots(a + K b) for K = 0, 30, 60, 120, 300.
+{\renewcommand{\splanecontent}{%
+  \draw[thick, orange, dashed] (-3,0) -- (1.62,8);
+  \draw[thick, orange, dashed] (-3,0) -- (1.62,-8);
+  \draw[thick, orange, dashed] (-3,0) -- (-8,0);
+  \fill[orange] (-3,0) circle (0.1);
+  \draw[rl] (0,0) -- (-3,0);
+  \draw[very thick, green!50!black, ->] (-6,0) -- (-8.3,0);
+  \draw[rl] plot[smooth] coordinates {(-3,3) (-2.18,3.13) (-1.51,3.5) (-0.77,4.29) (0.26,5.8) (1.2,7.3)};
+  \draw[rl] plot[smooth] coordinates {(-3,-3) (-2.18,-3.13) (-1.51,-3.5) (-0.77,-4.29) (0.26,-5.8) (1.2,-7.3)};
+  \node[orange!80!black, font=\small, fill=white, inner sep=1pt, anchor=west] at (2.0,7.2) {$60^\circ$};
+  \node[orange!80!black, font=\small, fill=white, inner sep=1pt] at (-3.6,-0.6) {$-3$};
+  \splpole{0}{0}
+  \splpole{-6}{0}
+  \splpole{-3}{3}
+  \splpole{-3}{-3}
+  \splzero{-3}{0}
+}\splane[8]{G_L(s),\ \text{map 2}}}
 
 \problem{2.2, map 3}{Poles at $0$, $+1$; double zero at $-3$}
 \answerfigure[0.55\linewidth]{figures/fig6_pz3.png}{Pole-zero map 3 (exam figure 6).}
