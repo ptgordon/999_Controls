@@ -144,6 +144,10 @@ $a(s)+K_{rlg}b(s)=0$, $G_L = b/a$, $n$ poles, $m$ zeros
 | Lag | $K_c\frac{s+z}{s+p}$, $|z|>|p|$ | like PI, no pole at 0 | |
 | Lead-lag | both | like PID | 5 params |
 
+- **k's → $K_c$ + zeros** (Part 9 pp. 9-42, 44, 45): $K_c$ = leading coeff. of numerator; divide it out, read the zeros
+  - PD: $k_ds+k_p = K_c(s+\alpha)$ → $K_c = k_d$, zero $-\alpha = -k_p/k_d$; back: $k_p = K_c\alpha$
+  - PI: $\frac{k_ps+k_i}{s} = K_c\frac{s+\alpha}{s}$ → $K_c = k_p$, zero $-\alpha = -k_i/k_p$; back: $k_i = K_c\alpha$
+  - PID: $K_c\frac{(s+a)(s+b)}{s}$ → $K_c = k_d$, $k_p = K_c(a+b)$, $k_i = K_c\,ab$ (zeros $-a, -b$)
 - PID double zero at $-z$: $k_p = 2k_dz$, $k_i = k_dz^2$; $k_p^2 \gtrless 4k_dk_i$ → real / complex zeros
 - Bare $(s+z)^2$ is improper → always comes with poles (PID: pole at 0)
 

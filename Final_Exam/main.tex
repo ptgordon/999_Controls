@@ -728,20 +728,73 @@ figure 7).}
 
 \problem{4.1}{Plant poles}
 \prompt{Determine the poles of the plant.}
-\answer{}
+\answer{
+    \begin{align}
+        G_p(s) = \frac{12}{(s+3)(s+4)} \label{eq:4-Gp}
+    \end{align}
+    Poles at $-3$ and $-4$.
+}
+{\renewcommand{\splanecontent}{%
+  \splpole{-3}{0}
+  \splpole{-4}{0}
+}\splane{G_p(s)}}
 
 \problem{4.1(a)}{PD control}
 \prompt{Sketch the root locus for the system with PD control, $G_c(s) = k_d s +
 k_p$ (place the controller zero to the left of the faster plant pole).}
-\answer{}
-\splane{G_c(s)G_p(s),\ \mathrm{PD}}
+\answer{
+    Controller zero at $-6$. The locus runs between the two poles, breaks out
+    between them, circles around to the left of the zero, and breaks back in;
+    one branch goes to the zero and the other goes off to $-\infty$.
+}
+% Loop: 12 k_d (s+6)/((s+3)(s+4)). Break points from
+% d/ds[(s+3)(s+4)/(s+6)] = 0: s^2 + 12s + 30 = 0, s = -6 +/- sqrt(6)
+% = -3.55 (out), -8.45 (in). Off-axis part: circle centred on the zero,
+% radius sqrt((6-3)(6-4)) = sqrt(6) = 2.449.
+{\renewcommand{\splanecontent}{%
+  \draw[rl] (-3,0) -- (-3.551,0);
+  \draw[rl] (-4,0) -- (-3.551,0);
+  \draw[rl] (-3.551,0) arc[start angle=0, end angle=180, radius=2.449];
+  \draw[rl] (-3.551,0) arc[start angle=0, end angle=-180, radius=2.449];
+  \draw[rl] (-8.449,0) -- (-6,0);
+  \draw[rl] (-8.449,0) -- (-10.2,0);
+  \splpole{-3}{0}
+  \splpole{-4}{0}
+  \splzero{-6}{0}
+}\splane{G_c(s)G_p(s),\ \mathrm{PD}}}
 
 \problem{4.1(b)}{PI control}
 \prompt{Sketch the root locus for the system with PI control, $G_c(s) =
 \frac{k_p s + k_i}{s}$ (place the controller zero to the left of the faster
 plant pole).}
-\answer{}
-\splane{G_c(s)G_p(s),\ \mathrm{PI}}
+\answer{
+    Centroid:
+    \begin{align}
+        \alpha_c = \frac{(-3) + (-4) + 6}{2} = -\frac{1}{2} \label{eq:4.1b-centroid}
+    \end{align}
+    Asymptotes at $\pm 90^\circ$.
+
+    One locus connects the slower poles ($0$ and $-3$) across the real axis,
+    breaks out toward the center, then approaches the asymptotes. The other
+    goes straight from the pole on the left ($-4$) to the zero at $-6$.
+}
+{\renewcommand{\splanecontent}{%
+  \draw[thick, orange, dashed] (-0.5,-4.3) -- (-0.5,4.3);
+  \fill[orange] (-0.5,0) circle (0.08);
+  \node[orange!80!black, font=\small, fill=white, inner sep=1pt, anchor=east] at (-0.65,2.6) {asymptotes, $\pm 90^\circ$};
+  % Branch from 0 and -3: break-out from 2s^3 + 25s^2 + 84s + 72 = 0 at
+  % s = -1.32; curve points are roots of s^3 + 7s^2 + (12+K)s + 6K for
+  % K = 2, 3, 4, 6, 10, ~15.
+  \draw[rl] (0,0) -- (-1.323,0);
+  \draw[rl] (-3,0) -- (-1.323,0);
+  \draw[rl] (-4,0) -- (-6,0);
+  \draw[rl] plot[smooth] coordinates {(-1.323,0) (-1.266,1.041) (-1.208,1.571) (-1.162,1.945) (-1.093,2.507) (-1.0,3.317) (-0.93,4.1)};
+  \draw[rl] plot[smooth] coordinates {(-1.323,0) (-1.266,-1.041) (-1.208,-1.571) (-1.162,-1.945) (-1.093,-2.507) (-1.0,-3.317) (-0.93,-4.1)};
+  \splpole{-3}{0}
+  \splpole{-4}{0}
+  \splpole{0}{0}
+  \splzero{-6}{0}
+}\splane{G_c(s)G_p(s),\ \mathrm{PI}}}
 
 \problem{4.1(c)}{PID control}
 \prompt{Sketch the root locus for the system with PID control, $G_c(s) =
