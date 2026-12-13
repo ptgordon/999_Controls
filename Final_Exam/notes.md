@@ -35,6 +35,9 @@ $\frac{Y}{U} = \frac{b_1s+b_0}{s^2+a_1s+a_0} \Rightarrow \ddot y + a_1\dot y + a
 | Accel $1/s^3$ | ∞ | ∞ | $\frac{1}{K_{Bode}}$ |
 
 - Integrator in controller → +1 type, rejects step disturbance; ×amplitude for non-unit inputs
+- $K_{Bode}$ = $K_p$ (type 0, step), $K_v$ (I, ramp), $K_a$ (II); ramp slope $A$ → $e_{ss} = A/K_v$ (HW 7, 10)
+- Non-unity sensor ($e = r - y$): $E = (1 - T_{ry})R$, then FVT; don't use $\frac{1}{1+G_L}$ (HW 7 4.6)
+- **Disturbance** ($r = 0$, $e = -y$): $e_{ss} = -\lim_{s\to0}sT_{dy}D = -T_{dy}(0)\,d_0$; set by controller DC gain ($k_p$/$K_c$, not $k_d$); integrator **in controller** → 0 (HW 10 4.29)
 
 ### Laplace
 $\delta \to 1$, $1^+\to\frac1s$, $t\to\frac1{s^2}$, $e^{-\alpha t}\to\frac{1}{s+\alpha}$, $te^{-\alpha t}\to\frac{1}{(s+\alpha)^2}$, $\sin\omega t\to\frac{\omega}{s^2+\omega^2}$, $\cos\omega t\to\frac{s}{s^2+\omega^2}$, delay $e^{-s\tau_d}$
@@ -64,6 +67,7 @@ $p = -\alpha\pm j\omega$, $\omega_n = \sqrt{\alpha^2+\omega^2}$, $\rho = \alpha/
 ### Dominant mode
 - Slowest pole with a large residue (near other poles incl. $s=0$, far from zeros)
 - Near pole-zero cancellation → invisible; ≳5–10× farther left → negligible
+- Dominant-mode formulas: approximate but give design insight; simulated step: exact but one system only. ρ (a pole property) and $e_{ss}$ (FVT) match; $t_r$, $t_s$, P.O. off ~15–30% with extra poles/zeros (HW 7 F, HW 8)
 
 ### Specs (dominant mode)
 
@@ -145,7 +149,7 @@ $a(s)+K_{rlg}b(s)=0$, $G_L = b/a$, $n$ poles, $m$ zeros
 | Lead-lag | both | like PID | 5 params |
 
 - **k's → $K_c$ + zeros** (Part 9 pp. 9-42, 44, 45): $K_c$ = leading coeff. of numerator; divide it out, read the zeros
-  - PD: $k_ds+k_p = K_c(s+\alpha)$ → $K_c = k_d$, zero $-\alpha = -k_p/k_d$; back: $k_p = K_c\alpha$
+  - PD: $k_ds+k_p = K_c(s+\alpha)$ → $K_c = k_d$, zero $-\alpha = -k_p/k_d$; back: $k_p = K_c\alpha$. Time-constant form $K_c(\tau_cs+1)$: $k_p = K_c$, $k_d = K_c\tau_c$, zero $-1/\tau_c$ (HW 10)
   - PI: $\frac{k_ps+k_i}{s} = K_c\frac{s+\alpha}{s}$ → $K_c = k_p$, zero $-\alpha = -k_i/k_p$; back: $k_i = K_c\alpha$
   - PID: $K_c\frac{(s+a)(s+b)}{s}$ → $K_c = k_d$, $k_p = K_c(a+b)$, $k_i = K_c\,ab$ (zeros $-a, -b$)
 - PID double zero at $-z$: $k_p = 2k_dz$, $k_i = k_dz^2$; $k_p^2 \gtrless 4k_dk_i$ → real / complex zeros
@@ -158,6 +162,9 @@ $a(s)+K_{rlg}b(s)=0$, $G_L = b/a$, $n$ poles, $m$ zeros
 4. Gain from magnitude condition at chosen $s_0$
 5. Verify step response + SSE; controller zeros are CL zeros → more P.O.
 - P gain ↑: faster, less SSE, less damping; unstable if $n-m\ge3$
+- **Pole placement** (2nd-order CL): pick $s_0 = -\alpha\pm j\omega$ in region → target $s^2 + 2\alpha s + \omega_n^2$; match coefficients of $a(s) + K b(s)$ to solve for $k_p, k_d$ (HW 8 B, HW 10 4.29d)
+- Sweep a gain: CL poles vs. $k$ from char. eq.; read ρ at each, pick $k$ for target ρ (HW 8 B.1, HW 9)
+- Feedback +: less SSE, rejects disturbance, can stabilize. −: sensor cost, complexity, can destabilize (HW 7)
 
 ---
 
