@@ -27,7 +27,7 @@ Full version: \texttt{notes\_full.md}. 2 sheets, both sides, handwritten; simple
 \end{center}
 
 %==========================================================
-\section*{SHEET 1 FRONT --- TFs, FVT, PFE}
+\section*{SHEET 1 FRONT --- TFs, FVT}
 
 \subsection*{Block diagrams}
 $T = \dfrac{\text{forward path}}{1+G_L}$, $G_L = K_cG_cG_pH_y$; all TFs share $1+G_L$ $\to$ same CL poles, different zeros
@@ -79,18 +79,6 @@ Accel $1/s^3$ & $\infty$ & $\infty$ & $\frac{1}{K_{Bode}}$ \\
 \item $K_{Bode}$ = $K_p$ (type 0, step), $K_v$ (I, ramp), $K_a$ (II); ramp slope $A$ $\to$ $e_{ss} = A/K_v$ (HW 7, 10)
 \item Non-unity sensor ($e = r - y$): $E = (1 - T_{ry})R$, then FVT; don't use $\frac{1}{1+G_L}$ (HW 7 4.6)
 \item \textbf{Disturbance} ($r = 0$, $e = -y$): $e_{ss} = -\lim_{s\to0}sT_{dy}D = -T_{dy}(0)\,d_0$; set by controller DC gain ($k_p$/$K_c$, not $k_d$); integrator \textbf{in controller} $\to$ 0 (HW 10 4.29)
-\end{itemize}
-
-\subsection*{Laplace}
-$\delta \to 1$, $1^+\to\frac1s$, $t\to\frac1{s^2}$, $e^{-\alpha t}\to\frac{1}{s+\alpha}$, $te^{-\alpha t}\to\frac{1}{(s+\alpha)^2}$, $\sin\omega t\to\frac{\omega}{s^2+\omega^2}$, $\cos\omega t\to\frac{s}{s^2+\omega^2}$, delay $e^{-s\tau_d}$
-
-\subsection*{PFE}
-\begin{itemize}
-\item Monic, pull out $K_{rlg}$; $Y=\sum\frac{C_i}{s-p_i}$ $\to$ $y=\sum C_ie^{p_it}$
-\item \textbf{Cover-up} $C_i = [(s-p_i)Y]_{p_i}$; \textbf{graphical} $C_i = K_{rlg}\frac{\prod|\text{zeros}\to p_i|}{\prod|\text{other poles}\to p_i|}$, angles add/subtract (atan2)
-\item Repeated: $\frac{C_1}{(s-p)^2}+\frac{C_2}{s-p}$ $\to$ $C_1te^{pt}+C_2e^{pt}$, $C_2 = \frac{d}{ds}[(s-p)^2Y]_p$
-\item Complex $-\alpha\pm j\omega$, $C=|C|\angle\phi$ (upper pole): $2|C|e^{-\alpha t}\cos(\omega t+\phi)$
-\item Checks: step pole at 0 has residue $K_{DC}$; $\sum C_i = K_{rlg}$ (rel.\ deg 1) or 0 ($\ge$2)
 \end{itemize}
 
 %==========================================================
@@ -329,6 +317,22 @@ Lead-lag & band-stop & $\uparrow$ & PM$\uparrow$ & $\uparrow$ & lead at $\omega_
 \begin{itemize}
 \item Gain ratio $1/\alpha$ (lead) or $\alpha$ (lag); $\alpha=0.05$ or 20 $\to$ 26 dB
 \item LF gain changes are easy to see on Bode, hard on root locus
+\end{itemize}
+
+%==========================================================
+\newpage
+\section*{EXTRA --- Laplace, PFE}
+
+\subsection*{Laplace}
+$\delta \to 1$, $1^+\to\frac1s$, $t\to\frac1{s^2}$, $e^{-\alpha t}\to\frac{1}{s+\alpha}$, $te^{-\alpha t}\to\frac{1}{(s+\alpha)^2}$, $\sin\omega t\to\frac{\omega}{s^2+\omega^2}$, $\cos\omega t\to\frac{s}{s^2+\omega^2}$, delay $e^{-s\tau_d}$
+
+\subsection*{PFE}
+\begin{itemize}
+\item Monic, pull out $K_{rlg}$; $Y=\sum\frac{C_i}{s-p_i}$ $\to$ $y=\sum C_ie^{p_it}$
+\item \textbf{Cover-up} $C_i = [(s-p_i)Y]_{p_i}$; \textbf{graphical} $C_i = K_{rlg}\frac{\prod|\text{zeros}\to p_i|}{\prod|\text{other poles}\to p_i|}$, angles add/subtract (atan2)
+\item Repeated: $\frac{C_1}{(s-p)^2}+\frac{C_2}{s-p}$ $\to$ $C_1te^{pt}+C_2e^{pt}$, $C_2 = \frac{d}{ds}[(s-p)^2Y]_p$
+\item Complex $-\alpha\pm j\omega$, $C=|C|\angle\phi$ (upper pole): $2|C|e^{-\alpha t}\cos(\omega t+\phi)$
+\item Checks: step pole at 0 has residue $K_{DC}$; $\sum C_i = K_{rlg}$ (rel.\ deg 1) or 0 ($\ge$2)
 \end{itemize}
 
 \end{document}

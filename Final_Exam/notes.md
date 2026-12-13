@@ -4,7 +4,7 @@ Full version: `notes_full.md`. 2 sheets, both sides, handwritten; simple calcula
 
 ---
 
-## SHEET 1 FRONT — TFs, FVT, PFE
+## SHEET 1 FRONT — TFs, FVT
 
 ### Block diagrams
 $T = \dfrac{\text{forward path}}{1+G_L}$, $G_L = K_cG_cG_pH_y$; all TFs share $1+G_L$ → same CL poles, different zeros
@@ -38,16 +38,6 @@ $\frac{Y}{U} = \frac{b_1s+b_0}{s^2+a_1s+a_0} \Rightarrow \ddot y + a_1\dot y + a
 - $K_{Bode}$ = $K_p$ (type 0, step), $K_v$ (I, ramp), $K_a$ (II); ramp slope $A$ → $e_{ss} = A/K_v$ (HW 7, 10)
 - Non-unity sensor ($e = r - y$): $E = (1 - T_{ry})R$, then FVT; don't use $\frac{1}{1+G_L}$ (HW 7 4.6)
 - **Disturbance** ($r = 0$, $e = -y$): $e_{ss} = -\lim_{s\to0}sT_{dy}D = -T_{dy}(0)\,d_0$; set by controller DC gain ($k_p$/$K_c$, not $k_d$); integrator **in controller** → 0 (HW 10 4.29)
-
-### Laplace
-$\delta \to 1$, $1^+\to\frac1s$, $t\to\frac1{s^2}$, $e^{-\alpha t}\to\frac{1}{s+\alpha}$, $te^{-\alpha t}\to\frac{1}{(s+\alpha)^2}$, $\sin\omega t\to\frac{\omega}{s^2+\omega^2}$, $\cos\omega t\to\frac{s}{s^2+\omega^2}$, delay $e^{-s\tau_d}$
-
-### PFE
-- Monic, pull out $K_{rlg}$; $Y=\sum\frac{C_i}{s-p_i}$ → $y=\sum C_ie^{p_it}$
-- **Cover-up** $C_i = [(s-p_i)Y]_{p_i}$; **graphical** $C_i = K_{rlg}\frac{\prod|\text{zeros}\to p_i|}{\prod|\text{other poles}\to p_i|}$, angles add/subtract (atan2)
-- Repeated: $\frac{C_1}{(s-p)^2}+\frac{C_2}{s-p}$ → $C_1te^{pt}+C_2e^{pt}$, $C_2 = \frac{d}{ds}[(s-p)^2Y]_p$
-- Complex $-\alpha\pm j\omega$, $C=|C|\angle\phi$ (upper pole): $2|C|e^{-\alpha t}\cos(\omega t+\phi)$
-- Checks: step pole at 0 has residue $K_{DC}$; $\sum C_i = K_{rlg}$ (rel. deg 1) or 0 (≥2)
 
 ---
 
@@ -210,3 +200,17 @@ I (low ω): accuracy, want high gain · II (near $\omega_c$): speed, PM · III (
 
 - Gain ratio $1/\alpha$ (lead) or $\alpha$ (lag); $\alpha=0.05$ or 20 → 26 dB
 - LF gain changes are easy to see on Bode, hard on root locus
+
+---
+
+## EXTRA — Laplace, PFE
+
+### Laplace
+$\delta \to 1$, $1^+\to\frac1s$, $t\to\frac1{s^2}$, $e^{-\alpha t}\to\frac{1}{s+\alpha}$, $te^{-\alpha t}\to\frac{1}{(s+\alpha)^2}$, $\sin\omega t\to\frac{\omega}{s^2+\omega^2}$, $\cos\omega t\to\frac{s}{s^2+\omega^2}$, delay $e^{-s\tau_d}$
+
+### PFE
+- Monic, pull out $K_{rlg}$; $Y=\sum\frac{C_i}{s-p_i}$ → $y=\sum C_ie^{p_it}$
+- **Cover-up** $C_i = [(s-p_i)Y]_{p_i}$; **graphical** $C_i = K_{rlg}\frac{\prod|\text{zeros}\to p_i|}{\prod|\text{other poles}\to p_i|}$, angles add/subtract (atan2)
+- Repeated: $\frac{C_1}{(s-p)^2}+\frac{C_2}{s-p}$ → $C_1te^{pt}+C_2e^{pt}$, $C_2 = \frac{d}{ds}[(s-p)^2Y]_p$
+- Complex $-\alpha\pm j\omega$, $C=|C|\angle\phi$ (upper pole): $2|C|e^{-\alpha t}\cos(\omega t+\phi)$
+- Checks: step pole at 0 has residue $K_{DC}$; $\sum C_i = K_{rlg}$ (rel. deg 1) or 0 (≥2)
