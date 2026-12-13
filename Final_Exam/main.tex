@@ -637,7 +637,24 @@ asymptotes.
 
 \problem{2.2, map 3}{Poles at $0$, $+1$; double zero at $-3$}
 \answerfigure[0.55\linewidth]{figures/fig6_pz3.png}{Pole-zero map 3 (exam figure 6).}
-\answer{}
+\answer{
+    The locus connects the two poles on the real axis, then breaks out between
+    them and circles around to meet at both zeros.
+
+    2 branches, no asymptotes, no centroid.
+}
+% G = (s+3)^2 / (s(s-1)). Break-out where d/ds[s(s-1)/(s+3)^2] = 0: 7s - 3 = 0,
+% s = 3/7. Off-axis roots of (1+K)s^2 + (6K-1)s + 9K satisfy
+% (sigma + 9/7)^2 + omega^2 = (12/7)^2: circle through 3/7 and -3.
+{\renewcommand{\splanecontent}{%
+  \draw[rl] (0,0) -- (0.4286,0);
+  \draw[rl] (1,0) -- (0.4286,0);
+  \draw[rl] (0.4286,0) arc[start angle=0, end angle=180, radius=1.7143];
+  \draw[rl] (0.4286,0) arc[start angle=0, end angle=-180, radius=1.7143];
+  \splpole{0}{0}
+  \splpole{1}{0}
+  \splzero{-3}{0}
+}\splane[4]{G_L(s),\ \text{map 3}}}
 
 %==============================================================================
 \clearpage
