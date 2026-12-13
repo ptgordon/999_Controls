@@ -664,12 +664,60 @@ asymptotes.
 \problem{3.1}{The two conditions}
 \prompt{Two mathematical conditions are essential to deriving the rules of the
 root locus. What are the two conditions?}
-\answer{}
+\answer{
+    The conditions are the magnitude and angle conditions.
+}
 
 \problem{3.2}{Derivation}
 \prompt{Derive the two conditions mathematically, starting from basic
 principles of control theory.}
-\answer{}
+\answer{
+    For a feedback loop with loop gain $K_{rlg}G_L(s)$, the closed-loop
+    transfer function is
+    \begin{align}
+        T(s) = \frac{\text{forward path}}{1 + K_{rlg}G_L(s)}
+    \end{align}
+    so the closed-loop poles are the roots of the characteristic equation
+    \begin{align}
+        1 + K_{rlg}G_L(s) = 0, \qquad G_L(s) = \frac{b(s)}{a(s)}
+        \;\Rightarrow\; a(s) + K_{rlg}\,b(s) = 0
+    \end{align}
+    Solving for $G_L$, a point $s_0$ is a closed-loop pole exactly when
+    \begin{align}
+        G_L(s_0) = -\frac{1}{K_{rlg}} \label{eq:3.2-GL}
+    \end{align}
+    $G_L(s_0)$ is a complex number. Since $-1 = 1\angle 180^\circ$, and angles
+    repeat every $360^\circ$,
+    \begin{align}
+        -\frac{1}{K_{rlg}} = \frac{1}{K_{rlg}}\angle\left(180^\circ + 360^\circ(l-1)\right),
+        \quad l \text{ an integer}
+    \end{align}
+    Two complex numbers are equal only if both their magnitudes and their
+    angles are equal, so \eqref{eq:3.2-GL} splits into two conditions.
+
+    \textbf{Magnitude condition:}
+    \begin{align}
+        |G_L(s_0)| = \frac{1}{K_{rlg}}
+        \;\Rightarrow\;
+        K_{rlg} = \frac{1}{|G_L(s_0)|}
+        = \frac{\prod|\text{poles}\to s_0|}{\prod|\text{zeros}\to s_0|}
+    \end{align}
+
+    \textbf{Angle condition:}
+    \begin{align}
+        \angle G_L(s_0) = \sum\angle(\text{zeros}\to s_0) - \sum\angle(\text{poles}\to s_0)
+        = 180^\circ + 360^\circ(l-1)
+    \end{align}
+
+    The product and sum forms follow from the monic factored form
+    $G_L(s) = \prod(s - z_i)/\prod(s - p_j)$: each factor $(s_0 - z_i)$ or
+    $(s_0 - p_j)$ is the vector from that zero or pole to $s_0$, so magnitudes
+    multiply and divide and angles add and subtract.
+
+    The angle condition decides which points $s_0$ are on the root locus,
+    because $K_{rlg} > 0$ drops out of it. The magnitude condition then gives
+    the gain $K_{rlg}$ that puts a closed-loop pole at that point.
+}
 
 %==============================================================================
 \clearpage

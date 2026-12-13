@@ -105,7 +105,9 @@ $\rho = \sqrt{\frac{\ln^2(PO/100)}{\pi^2+\ln^2(PO/100)}}$
 ## SHEET 2 FRONT — Root locus and design
 
 ### Setup
-$a(s)+K_{rlg}b(s)=0$, $G_L = b/a$, $n$ poles, $m$ zeros. **Angle**: $\sum\angle\text{zeros} - \sum\angle\text{poles} = 180°+360°(l-1)$. **Magnitude**: $K_{rlg} = \frac{\prod|\text{poles}\to s_0|}{\prod|\text{zeros}\to s_0|}$
+$a(s)+K_{rlg}b(s)=0$, $G_L = b/a$, $n$ poles, $m$ zeros
+- **ANGLE CONDITION** (which points are on the locus): $\angle G_L(s_0) = \sum\angle\text{zeros} - \sum\angle\text{poles} = 180°+360°(l-1)$
+- **MAGNITUDE CONDITION** (gain at a locus point): $K_{rlg} = \frac{1}{|G_L(s_0)|} = \frac{\prod|\text{poles}\to s_0|}{\prod|\text{zeros}\to s_0|}$
 - **Derivation**: $1 + K_{rlg}G_L(s) = 0$ → $G_L(s) = -1/K_{rlg}$; $-1 = 1\angle(180°+360°(l-1))$ → $|G_L(s)| = 1/K_{rlg}$ (magnitude) and $\angle G_L(s) = 180°+360°(l-1)$ (angle)
 
 ### Rules
