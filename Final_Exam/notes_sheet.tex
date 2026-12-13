@@ -1,0 +1,334 @@
+% LaTeX version of notes.md, for copying onto the handwritten notes sheets.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.2em}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{4pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\pagestyle{plain}
+
+\newcommand{\dg}{^\circ}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries EE 474 Final Exam --- Notes Sheet}\\[2pt]
+Full version: \texttt{notes\_full.md}. 2 sheets, both sides, handwritten; simple calculator.
+\end{center}
+
+%==========================================================
+\section*{SHEET 1 FRONT --- TFs, FVT, PFE}
+
+\subsection*{Block diagrams}
+$T = \dfrac{\text{forward path}}{1+G_L}$, $G_L = K_cG_cG_pH_y$; all TFs share $1+G_L$ $\to$ same CL poles, different zeros
+
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+TF & Num. & TF & Num. \\
+\midrule
+$T_{ry}$ & $K_cG_cG_p$ & $T_{dy}$ & $G_p$ \\
+$T_{re}$ & $1$ & $T_{de}$ & $-G_pH_y$ \\
+$T_{ru}$ & $K_cG_c$ & $T_{du}$ & $-K_cG_cG_pH_y$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item Series $G_1G_2$; parallel $G_1\pm G_2$; feedback $\frac{G}{1+GH}$; $Y = T_{ry}R + T_{dy}D$
+\item Summer moved downstream past $G$: side input $\times G$. Pick-off moved downstream: branch $\times 1/G$
+\item Stuck $\to$ name each summer output, one equation per summer, eliminate
+\item Clear fractions: $T_{ry} = \frac{K_cN_cN_pD_y}{D_cD_pD_y + K_cN_cN_pN_y}$ (poles of $H_y$ $\to$ zeros of $T_{ry}$)
+\end{itemize}
+
+\subsection*{TF $\to$ ODE}
+$\frac{Y}{U} = \frac{b_1s+b_0}{s^2+a_1s+a_0} \Rightarrow \ddot y + a_1\dot y + a_0y = b_1\dot u + b_0u$; response: $Y=GU$ $\to$ PFE
+
+\subsection*{FVT / IVT / SSE}
+\begin{itemize}
+\item \textbf{FVT}: $y_{ss} = \lim_{s\to0}sY$, only if $sY$ stable. Step $\to$ $K_{DC} = G(0)$
+\item \textbf{IVT}: $y(0^+) = \lim_{s\to\infty}sY$; step slope $\dot y(0^+)\ne0$ only if rel.\ degree 1
+\item $e_{ss} = \lim_{s\to0}s\frac{1}{1+G_L}R$. Type $N_0$ = poles of $G_L$ at 0; $K_{Bode}$ = DC gain of $s^{N_0}G_L$
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lccc}
+\toprule
+Input & Type 0 & I & II \\
+\midrule
+Step $1/s$ & $\frac{1}{1+K_{Bode}}$ & 0 & 0 \\
+Ramp $1/s^2$ & $\infty$ & $\frac{1}{K_{Bode}}$ & 0 \\
+Accel $1/s^3$ & $\infty$ & $\infty$ & $\frac{1}{K_{Bode}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item Integrator in controller $\to$ +1 type, rejects step disturbance; $\times$amplitude for non-unit inputs
+\item $K_{Bode}$ = $K_p$ (type 0, step), $K_v$ (I, ramp), $K_a$ (II); ramp slope $A$ $\to$ $e_{ss} = A/K_v$ (HW 7, 10)
+\item Non-unity sensor ($e = r - y$): $E = (1 - T_{ry})R$, then FVT; don't use $\frac{1}{1+G_L}$ (HW 7 4.6)
+\item \textbf{Disturbance} ($r = 0$, $e = -y$): $e_{ss} = -\lim_{s\to0}sT_{dy}D = -T_{dy}(0)\,d_0$; set by controller DC gain ($k_p$/$K_c$, not $k_d$); integrator \textbf{in controller} $\to$ 0 (HW 10 4.29)
+\end{itemize}
+
+\subsection*{Laplace}
+$\delta \to 1$, $1^+\to\frac1s$, $t\to\frac1{s^2}$, $e^{-\alpha t}\to\frac{1}{s+\alpha}$, $te^{-\alpha t}\to\frac{1}{(s+\alpha)^2}$, $\sin\omega t\to\frac{\omega}{s^2+\omega^2}$, $\cos\omega t\to\frac{s}{s^2+\omega^2}$, delay $e^{-s\tau_d}$
+
+\subsection*{PFE}
+\begin{itemize}
+\item Monic, pull out $K_{rlg}$; $Y=\sum\frac{C_i}{s-p_i}$ $\to$ $y=\sum C_ie^{p_it}$
+\item \textbf{Cover-up} $C_i = [(s-p_i)Y]_{p_i}$; \textbf{graphical} $C_i = K_{rlg}\frac{\prod|\text{zeros}\to p_i|}{\prod|\text{other poles}\to p_i|}$, angles add/subtract (atan2)
+\item Repeated: $\frac{C_1}{(s-p)^2}+\frac{C_2}{s-p}$ $\to$ $C_1te^{pt}+C_2e^{pt}$, $C_2 = \frac{d}{ds}[(s-p)^2Y]_p$
+\item Complex $-\alpha\pm j\omega$, $C=|C|\angle\phi$ (upper pole): $2|C|e^{-\alpha t}\cos(\omega t+\phi)$
+\item Checks: step pole at 0 has residue $K_{DC}$; $\sum C_i = K_{rlg}$ (rel.\ deg 1) or 0 ($\ge$2)
+\end{itemize}
+
+%==========================================================
+\newpage
+\section*{SHEET 1 BACK --- Poles $\leftrightarrow$ response}
+
+\subsection*{Notation}
+$p = -\alpha\pm j\omega$, $\omega_n = \sqrt{\alpha^2+\omega^2}$, $\rho = \alpha/\omega_n = \sin\theta$ ($\theta$ from $j\omega$ axis) $=\cos$(angle from $-$real axis); $\rho = 0.7$ $\to$ $44.4\dg$ / $45.6\dg$; $s^2+2\rho\omega_ns+\omega_n^2$
+\begin{itemize}
+\item Monic $s^2+a_1s+a_0$: $\omega_n=\sqrt{a_0}$, $\alpha = a_1/2$, $\rho = a_1/2\omega_n$; real pole: $\tau = 1/\alpha$
+\item S-plane units: real axis s$^{-1}$, imaginary axis rad/s
+\item Left $\to$ faster decay; up $\to$ faster oscillation, less damping; radial out $\to$ same shape, faster
+\item $\rho = 0$ undamped; 0--1 underdamped; 1 critical; $>1$ overdamped; $<0$ unstable
+\end{itemize}
+
+\subsection*{Stability}
+\begin{itemize}
+\item All poles strictly LHP. Simple $j\omega$ poles marginal; repeated $\to$ unstable. Any $a_i\le0$ $\to$ unstable
+\item Routh 3rd order $s^3+a_1s^2+a_2s+a_3$: stable $\Leftrightarrow$ all $a_i>0$ and $a_1a_2>a_3$; at equality crosses at $\omega=\sqrt{a_2}$
+\end{itemize}
+
+\subsection*{Dominant mode}
+\begin{itemize}
+\item Slowest pole with a large residue (near other poles incl.\ $s=0$, far from zeros)
+\item Near pole-zero cancellation $\to$ invisible; $\gtrsim$5--10$\times$ farther left $\to$ negligible
+\item Dominant-mode formulas: approximate but give design insight; simulated step: exact but one system only. $\rho$ (a pole property) and $e_{ss}$ (FVT) match; $t_r$, $t_s$, P.O.\ off $\sim$15--30\% with extra poles/zeros (HW 7 F, HW 8)
+\end{itemize}
+
+\subsection*{Specs (dominant mode)}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lll}
+\toprule
+ & 2nd order & 1st order \\
+\midrule
+$t_p$ & $\pi/\omega$ & --- \\
+P.O. & $100e^{-\pi\alpha/\omega} = 100e^{-\pi\rho/\sqrt{1-\rho^2}}$ & 0 \\
+$t_r$ (10--90) & $1.8/\omega_n$ & $2.2/\alpha$ \\
+$t_s$ (2\%) & $4/\alpha$ & $4/\alpha$ (1\%: 4.6) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{P.O.\ $\to$ $\rho$:} $\rho = \sqrt{\frac{\ln^2(PO/100)}{\pi^2+\ln^2(PO/100)}}$ (PO 10\% $\to$ $\rho = 0.59$)
+
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$\rho$ & 0.3 & 0.4 & 0.5 & 0.6 & 0.69 & 0.8 \\
+P.O.\ \% & 37 & 25 & 16 & 9.5 & 5 & 1.5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item Region: $t_s\le T$ $\to$ $\alpha\ge4/T$; $t_r\le T$ $\to$ $\omega_n\ge1.8/T$ (outside circle); P.O.\ $\to$ $\rho\ge\rho_{min}$ (wedge)
+\end{itemize}
+
+\subsection*{Extra pole / zero moving in toward dominant mode}
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & $t_r$ & $t_p$ & P.O. & $t_s$ \\
+\midrule
+LHP zero & faster & earlier & $\uparrow$ & --- \\
+LHP pole & slower & later & $\downarrow$ & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Far left $\to$ no effect. \textbf{RHP zero} $\to$ step starts the wrong way (undershoot)
+\end{itemize}
+
+\subsection*{Sketch step from P-Z map}
+1.\ Stable? 2.\ $y_{ss} = G(0)$ 3.\ Dominant: real $\to$ $1-e^{-t/\tau}$; complex $\to$ $\omega$, $t_p$, P.O., envelope $e^{-\alpha t}$, $t_s = 4/\alpha$ 4.\ Adjust for extra poles/zeros 5.\ Start: 0; flat start if rel.\ deg $\ge$ 2
+
+\subsection*{P-Z map from step (System ID)}
+\begin{enumerate}
+\item $K_{DC} = \Delta y/\Delta r$; delay $\tau_d$ = flat start
+\item Overshoot $\to$ $\rho$ from P.O.; none $\to$ 1st order, $\tau$ = time to 63\%
+\item $\alpha \approx 4/(t_s-\tau_d)$; $\omega_n = \alpha/\rho$; $\omega = \pi/t_p$ = $2\pi$/period
+\item $G = K_{DC}\frac{\omega_n^2}{s^2+2\alpha s+\omega_n^2}$; undershoot $\to$ RHP zero; only the dominant mode shows
+\end{enumerate}
+
+%==========================================================
+\newpage
+\begingroup\footnotesize
+\section*{SHEET 2 FRONT --- Root locus and design}
+
+\subsection*{Setup}
+$a(s)+K_{rlg}b(s)=0$, $G_L = b/a$, $n$ poles, $m$ zeros
+\begin{itemize}
+\item \textbf{ANGLE CONDITION} (which points are on the locus): $\angle G_L(s_0) = \sum\angle\text{zeros} - \sum\angle\text{poles} = 180\dg+360\dg(l-1)$
+\item \textbf{MAGNITUDE CONDITION} (gain at a locus point): $K_{rlg} = \frac{1}{|G_L(s_0)|} = \frac{\prod|\text{poles}\to s_0|}{\prod|\text{zeros}\to s_0|}$
+\item \textbf{Derivation}: $1 + K_{rlg}G_L(s) = 0$ $\to$ $G_L(s) = -1/K_{rlg}$; $-1 = 1\angle(180\dg+360\dg(l-1))$ $\to$ $|G_L(s)| = 1/K_{rlg}$ (magnitude) and $\angle G_L(s) = 180\dg+360\dg(l-1)$ (angle)
+\end{itemize}
+
+\subsection*{Rules}
+\begin{enumerate}
+\item $n$ branches start at the \textbf{open-loop} poles (poles of $G_L$, $K=0$); $m$ end at its zeros ($K\to\infty$). Closed-loop poles are points on the locus at the actual $K_{rlg}$ (not the start points)
+\item Real axis: left of an \textbf{odd} number of real poles + zeros; symmetric about real axis
+\item $n-m$ asymptotes: $\alpha_c = \frac{\sum p - \sum z}{n-m}$, $\phi = \frac{180\dg+360\dg(l-1)}{n-m}$
+\item Departure / arrival (below)
+\item $q$ branches meeting spaced $\frac{180\dg+360\dg(l-1)}{q}$; break in/out at $\pm90\dg$
+\end{enumerate}
+\begin{itemize}
+\item \textbf{Break in/out}: solve $\frac{d}{ds}\left[\frac{a(s)}{b(s)}\right] = 0$, keep roots on the real-axis locus
+\item \textbf{Circle}: 2 real poles + 1 real zero $\to$ circle centred on the zero, radius $\sqrt{|z-p_1||z-p_2|}$ = distance zero $\to$ break point (1.8: $\sqrt{5\cdot3.25} = 4.03$)
+\item $j\omega$ crossing: Routh or substitute $s=j\omega$
+\item \textbf{Conditional stability}: $\ge$3 poles at origin + LHP zeros (e.g.\ $K_c\frac{(s+3)(s+4)}{s^3}$) $\to$ unstable for small $K$, stable for large. Char.\ eq.\ $s^3+Ks^2+7Ks+12K$: Routh $7K^2>12K$ $\to$ stable for $K>12/7$, crosses at $\omega=\sqrt{12}$
+\end{itemize}
+
+\subsection*{Rule 4}
+\begin{itemize}
+\item \textbf{Departure}: $\phi_{dep} = \sum\psi_{zeros} - \sum\phi_{other\ poles} - 180\dg$
+\item \textbf{Arrival}: $\psi_{arr} = \sum\phi_{poles} - \sum\psi_{other\ zeros} + 180\dg$
+\item $q$-fold pole: $q\phi_{dep} = \sum\psi - \sum\phi_{other} - (180\dg+360\dg(l-1))$, branches $360\dg/q$ apart; $q$ = multiplicity of the pole you leave
+\item Zeros +, poles $-$, step direction counts as a pole
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Poles (depart $-1+j$) & Equation & $\phi_{dep}$ \\
+\midrule
+$0, -1\pm j$ & $-(135+90)-180$ & $-45\dg$ \\
+$0^2, -1\pm j$ & $135+135+90+x=180$ & $180\dg$ \\
+$0, (-1\pm j)^2$ & $90+90+135+2x=180$ & $-67.5\dg$, $112.5\dg$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Controllers}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{llll}
+\toprule
+ & $G_c$ & Adds & Use \\
+\midrule
+PD & $k_ds+k_p$ & zero & position, so-so accuracy \\
+PI & $\frac{k_ps+k_i}{s}$ & zero, pole at 0 & velocity, temp; SSE = 0 \\
+PID & $\frac{k_ds^2+k_ps+k_i}{s}$ & 2 zeros, pole at 0 & $\sim$80\% of loops \\
+Lead & $K_c\frac{s+z}{s+p}$, $|z|<|p|$ & like PD, less HF noise & \\
+Lag & $K_c\frac{s+z}{s+p}$, $|z|>|p|$ & like PI, no pole at 0 & \\
+Lead-lag & both & like PID & 5 params \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item \textbf{k's $\to$ $K_c$ + zeros} (Part 9 pp.\ 9-42, 44, 45): $K_c$ = leading coeff.\ of numerator; divide it out, read the zeros
+  \begin{itemize}
+  \item PD: $k_ds+k_p = K_c(s+\alpha)$ $\to$ $K_c = k_d$, zero $-\alpha = -k_p/k_d$; back: $k_p = K_c\alpha$. Time-constant form $K_c(\tau_cs+1)$: $k_p = K_c$, $k_d = K_c\tau_c$, zero $-1/\tau_c$ (HW 10)
+  \item PI: $\frac{k_ps+k_i}{s} = K_c\frac{s+\alpha}{s}$ $\to$ $K_c = k_p$, zero $-\alpha = -k_i/k_p$; back: $k_i = K_c\alpha$
+  \item PID: $K_c\frac{(s+a)(s+b)}{s}$ $\to$ $K_c = k_d$, $k_p = K_c(a+b)$, $k_i = K_c\,ab$ (zeros $-a, -b$)
+  \end{itemize}
+\item PID double zero at $-z$: $k_p = 2k_dz$, $k_i = k_dz^2$; $k_p^2 \gtrless 4k_dk_i$ $\to$ real / complex zeros
+\item Bare $(s+z)^2$ is improper $\to$ always comes with poles (PID: pole at 0)
+\end{itemize}
+
+\subsection*{Design}
+\begin{enumerate}
+\item Specs $\to$ region ($\alpha$, $\omega_n$, $\rho$) + SSE $\to$ type / $K_{Bode}$
+\item Root locus with P: can a gain reach the region? Note $K$ at instability
+\item Need SSE = 0 $\to$ PI/PID (lag if no pole at 0). Need faster / damped $\to$ zero (PD/lead) left of slow poles to ``bring in'' branches
+\item Gain from magnitude condition at chosen $s_0$
+\item Verify step response + SSE; controller zeros are CL zeros $\to$ more P.O.
+\end{enumerate}
+\begin{itemize}
+\item P gain $\uparrow$: faster, less SSE, less damping; unstable if $n-m\ge3$
+\item \textbf{Pole placement} (2nd-order CL): pick $s_0 = -\alpha\pm j\omega$ in region $\to$ target $s^2 + 2\alpha s + \omega_n^2$; match coefficients of $a(s) + K b(s)$ to solve for $k_p, k_d$ (HW 8 B, HW 10 4.29d)
+\item Sweep a gain: CL poles vs.\ $k$ from char.\ eq.; read $\rho$ at each, pick $k$ for target $\rho$ (HW 8 B.1, HW 9)
+\item Feedback +: less SSE, rejects disturbance, can stabilize. $-$: sensor cost, complexity, can destabilize (HW 7)
+\end{itemize}
+
+\endgroup
+%==========================================================
+\newpage
+\section*{SHEET 2 BACK --- Bode (HW 11)}
+
+\subsection*{Basics}
+\begin{itemize}
+\item $20\log_{10}$; $\times2$ = 6 dB, $\times3$ = 9.5, $\times10$ = 20, $\times50$ = 34, $\times100$ = 40; $1/\sqrt2$ = $-3$ dB; slope $-1$ = $-20$ dB/dec
+\item Bode form $K_{Bode}\frac{1}{s^{n_0}}\frac{(\tau_1s+1)\cdots}{(\tau_as+1)\cdots(\frac{s^2}{\omega_n^2}+\frac{2\rho s}{\omega_n}+1)}$; break at $1/\tau$
+\item e.g.\ $2\frac{s+5}{s}\frac{20}{s+20} = 10\frac1s\frac{s/5+1}{s/20+1}$
+\end{itemize}
+
+\subsection*{Sketch}
+\begin{itemize}
+\item Magnitude: through $K_{Bode}$ dB \textbf{at $\omega = 1$}, initial slope $-n_0$; at each break pole $-1$, zero $+1$, complex pair $-2$; HF slope $-(n-m)$
+\item Real pole: $-3$ dB, $-45\dg$ at break, phase spread $\omega_b/5$--$5\omega_b$; complex: peak $\approx \frac{1}{2\rho}$, $-90\dg$ at $\omega_n$
+\item Phase $\approx$ $90\dg$ $\times$ local slope; pole at origin $-90\dg$ flat; negative $K$ $\pm180\dg$
+\end{itemize}
+
+\subsection*{Reading $KG_L$}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ll}
+\toprule
+Type, $K_{Bode}$ & LF slope, LF height at $\omega = 1$ \\
+$\omega_c$ & $|KG_L| = 0$ dB \\
+PM & $180\dg + \angle KG_L(j\omega_c)$ \\
+GM & $-|KG_L|_{dB}$ at phase $-180\dg$; $\infty$ if never \\
+Tracking at $\omega_t$ & $|T_{re}| \approx 1/|KG_L|$ (2\% $\to$ $\ge$ 34 dB) \\
+Disturbance & $|T_{dy}| \approx 1/|K_cG_c|$ at low $\omega$ $\to$ big controller gain \\
+Sensor noise & $|T_{vy}| \approx |KG_L|$ at high $\omega$ $\to$ low HF gain \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Gain $\uparrow$ $\to$ magnitude up, phase same $\to$ $\omega_c$ right $\to$ PM $\downarrow$
+\end{itemize}
+
+\subsection*{PM, $\omega_c$ $\to$ time}
+$\rho\approx PM/100$; $\omega_b\approx\sqrt2\,\omega_c$; $\omega_n\approx\omega_c\sqrt{1+(PM/100)^2}$; $t_r\approx\sqrt2/\omega_c$; $t_p\approx\pi/\omega_c$; $t_s\approx\frac{4}{\omega_c\,PM/100}$
+\begin{itemize}
+\item Approximate: always check step (HW 11: lead-lag higher $\omega_c$ than P but slower $t_r$)
+\end{itemize}
+
+\subsection*{Regions and compensators}
+I (low $\omega$): accuracy, want high gain $\cdot$ II (near $\omega_c$): speed, PM $\cdot$ III (high $\omega$): noise, want low gain
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{llccc>{\raggedright\arraybackslash}p{2.4in}}
+\toprule
+ & Shape & I & II & III & Rule \\
+\midrule
+P $\uparrow$ & flat & $\uparrow$ & $\omega_c\uparrow$ PM$\downarrow$ & $\uparrow$ & --- \\
+Lead $\alpha<1$ & high-pass & $\downarrow$ & PM$\uparrow$ $\omega_c\uparrow$ & $\uparrow$ & $\omega_{max} = \frac{1}{\tau\sqrt\alpha}$ at $\omega_c$, $\phi_{max} = \sin^{-1}\frac{1-\alpha}{1+\alpha}$ \\
+Lag $\alpha>1$ & low-pass & $\uparrow$ & small PM loss & $\downarrow$ & $\ge$ decade below $\omega_c$ \\
+Lead-lag & band-stop & $\uparrow$ & PM$\uparrow$ & $\uparrow$ & lead at $\omega_c$, lag well below \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Gain ratio $1/\alpha$ (lead) or $\alpha$ (lag); $\alpha=0.05$ or 20 $\to$ 26 dB
+\item LF gain changes are easy to see on Bode, hard on root locus
+\end{itemize}
+
+\end{document}

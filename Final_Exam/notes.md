@@ -18,7 +18,7 @@ $T = \dfrac{\text{forward path}}{1+G_L}$, $G_L = K_cG_cG_pH_y$; all TFs share $1
 - Series $G_1G_2$; parallel $G_1\pm G_2$; feedback $\frac{G}{1+GH}$; $Y = T_{ry}R + T_{dy}D$
 - Summer moved downstream past $G$: side input ×$G$. Pick-off moved downstream: branch ×$1/G$
 - Stuck → name each summer output, one equation per summer, eliminate
-- Clear fractions: $T_{ry} = \frac{N_cN_pD_y}{D_cD_pD_y + K_cN_cN_pN_y}$ (poles of $H_y$ → zeros of $T_{ry}$)
+- Clear fractions: $T_{ry} = \frac{K_cN_cN_pD_y}{D_cD_pD_y + K_cN_cN_pN_y}$ (poles of $H_y$ → zeros of $T_{ry}$)
 
 ### TF → ODE
 $\frac{Y}{U} = \frac{b_1s+b_0}{s^2+a_1s+a_0} \Rightarrow \ddot y + a_1\dot y + a_0y = b_1\dot u + b_0u$; response: $Y=GU$ → PFE
