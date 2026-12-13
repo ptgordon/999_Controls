@@ -74,7 +74,7 @@ $p = -\alpha\pm j\omega$, $\omega_n = \sqrt{\alpha^2+\omega^2}$, $\rho = \alpha/
 | $t_r$ (10–90) | $1.8/\omega_n$ | $2.2/\alpha$ |
 | $t_s$ (2%) | $4/\alpha$ | $4/\alpha$ (1%: 4.6) |
 
-$\rho = \sqrt{\frac{\ln^2(PO/100)}{\pi^2+\ln^2(PO/100)}}$
+**P.O. → ρ:** $\rho = \sqrt{\frac{\ln^2(PO/100)}{\pi^2+\ln^2(PO/100)}}$ (PO 10% → ρ = 0.59)
 
 | ρ | 0.3 | 0.4 | 0.5 | 0.6 | 0.69 | 0.8 |
 |---|---|---|---|---|---|---|
