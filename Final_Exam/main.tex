@@ -831,7 +831,11 @@ the faster plant pole).}
 \prompt{With the design goals $T_s \le 1.0$ s, P.O.\ $\le 10\%$, and minimum
 steady-state error for a step input: which of the three control structures is
 best suited to meet the design goals?}
-\answer{}
+\answer{
+    PID is going to be the best design based on the goals. Only PID has an
+    integrator for zero step error and also lets the locus move far enough
+    left for $T_s \le 1$ s.
+}
 
 \problem{4.2(b)}{How the goals are met}
 \prompt{Using your root locus plot and additional information as needed,
@@ -841,6 +845,8 @@ chose in part (a).}
     \begin{align}
         T_s = \frac{4}{\alpha} \le 1.0\ \text{s} \;\Rightarrow\; \alpha \ge 4 \label{eq:4.2b-Ts}
     \end{align}
+    P.O.\ $\le 10\%$ means $\rho \ge 0.6$, which means an angle $\le 53^\circ$
+    from the negative real axis.
 }
 
 %==============================================================================
@@ -852,12 +858,47 @@ chose in part (a).}
 
 \problem{EC(a)}{Root locus}
 \prompt{Sketch the root locus for $K_c = 0 \ldots \infty$.}
-\answer{}
-\splane{K_c\,G_L(s)}
+\answer{
+    1 asymptote at $180^\circ$; no centroid needed.
+
+    One locus goes from the poles to the zero, while the other two break out
+    directly from the poles, circle to the left of the leftmost zero, and then
+    go toward the zero and the asymptote.
+}
+% G_L = (s+3)(s+4)/s^3. Triple pole departs at 60, 180, 300 deg. Break-in from
+% s^2 + 14s + 36 = 0 at -10.61 (-3.39 is off the locus). jw crossing (Routh):
+% K = 12/7, s = +/- j sqrt(12). Curve points are roots of
+% s^3 + K(s^2 + 7s + 12) for K = 0.002 ... 23.5. Wider plane than \splane gives.
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.75]
+    \draw[gray!30, thin] (-12,-7) grid (2,7);
+    \draw[->, thick] (-12.3,0) -- (2.4,0) node[right] {$\mathrm{Re}$};
+    \draw[->, thick] (0,-7.3) -- (0,7.4) node[above] {$\mathrm{Im}$};
+    \foreach \x in {-12,-10,...,-2,2}
+      \node[below, font=\scriptsize, fill=white, inner sep=1pt] at (\x,-0.05) {$\x$};
+    \foreach \y in {-6,-4,-2,2,4,6}
+      \node[left, font=\scriptsize, fill=white, inner sep=1pt] at (-0.05,\y) {$\y j$};
+    \draw[rl] (0,0) -- (-3,0);
+    \draw[rl] plot[smooth] coordinates {(0,0) (0.135,0.264) (0.22,0.468) (0.266,0.603) (0.386,1.107) (0.424,1.452) (0.407,2.098) (0.267,2.784) (0,3.464) (-0.548,4.314) (-1,4.796) (-1.933,5.478) (-3.369,6.034) (-4.339,6.166) (-5.315,6.128) (-6.294,5.918) (-7.769,5.234) (-8.755,4.445) (-9.743,3.176) (-10.237,2.12) (-10.485,1.227) (-10.606,0)};
+    \draw[rl] plot[smooth] coordinates {(0,0) (0.135,-0.264) (0.22,-0.468) (0.266,-0.603) (0.386,-1.107) (0.424,-1.452) (0.407,-2.098) (0.267,-2.784) (0,-3.464) (-0.548,-4.314) (-1,-4.796) (-1.933,-5.478) (-3.369,-6.034) (-4.339,-6.166) (-5.315,-6.128) (-6.294,-5.918) (-7.769,-5.234) (-8.755,-4.445) (-9.743,-3.176) (-10.237,-2.12) (-10.485,-1.227) (-10.606,0)};
+    \draw[rl] (-10.606,0) -- (-4.3,0);
+    \draw[rl] (-10.606,0) -- (-12.2,0);
+    \splpole{0}{0}
+    \node[blue, font=\small, fill=white, inner sep=1pt] at (0.6,-0.5) {$\times 3$};
+    \splzero{-3}{0}
+    \splzero{-4}{0}
+  \end{tikzpicture}
+  \caption{Pole-zero sketch of $K_c\,G_L(s)$.}
+\end{figure}
 
 \problem{EC(b)}{Stability (essay)}
 \prompt{Discuss the stability of the system as $K_c$ goes from 0 to a large
 value. Answer in complete sentences.}
-\answer{}
+\answer{
+    When $K_c$ is small the system is unstable, since the lines go through the
+    positive real region of the graph. As it increases further the system
+    becomes stable and remains stable as $K_c$ approaches infinity.
+}
 
 \end{document}
