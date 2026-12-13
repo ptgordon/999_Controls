@@ -800,8 +800,32 @@ plant pole).}
 \prompt{Sketch the root locus for the system with PID control, $G_c(s) =
 \frac{k_d s^2 + k_p s + k_i}{s}$ (co-locate the controller zeros to the left of
 the faster plant pole).}
-\answer{}
-\splane{G_c(s)G_p(s),\ \mathrm{PID}}
+\answer{
+    1 asymptote at $180^\circ$; no centroid needed.
+
+    The locus connects the two poles on the right ($0$ and $-3$), breaks out
+    in the middle, and circles to the left of the two zeros; one branch
+    follows the real axis to the zeros and the other goes off to the left.
+    The pole at $-4$ has a locus going straight to the zero.
+}
+{\renewcommand{\splanecontent}{%
+  % Break points from s^3 + 15s^2 + 58s + 60 = 0: out at -1.69, in at -9.62
+  % (-3.69 is off the locus). Curve points are roots of
+  % s(s+3)(s+4) + K(s+5)^2 for K = 0.5 ... 16.
+  \draw[rl] (0,0) -- (-1.69,0);
+  \draw[rl] (-3,0) -- (-1.69,0);
+  \draw[rl] plot[smooth] coordinates {(-1.69,0) (-1.704,0.389) (-1.925,1.523) (-2.153,2.075) (-2.386,2.476) (-2.859,3.056) (-3.339,3.462) (-4.31,3.958) (-5.288,4.153) (-6.272,4.095) (-7.259,3.773) (-8.247,3.109) (-9.238,1.753) (-9.619,0)};
+  \draw[rl] plot[smooth] coordinates {(-1.69,0) (-1.704,-0.389) (-1.925,-1.523) (-2.153,-2.075) (-2.386,-2.476) (-2.859,-3.056) (-3.339,-3.462) (-4.31,-3.958) (-5.288,-4.153) (-6.272,-4.095) (-7.259,-3.773) (-8.247,-3.109) (-9.238,-1.753) (-9.619,0)};
+  \draw[rl] (-9.619,0) -- (-5.3,0);
+  \draw[rl] (-9.619,0) -- (-10.2,0);
+  \draw[rl] (-4,0) -- (-4.7,0);
+  \splpole{-3}{0}
+  \splpole{-4}{0}
+  % Double zero at -5: two concentric rings.
+  \draw[very thick, red!70!black] (-5,0) circle (0.3);
+  \splzero{-5}{0}
+  \splpole{0}{0}
+}\splane{G_c(s)G_p(s),\ \mathrm{PID}}}
 
 \problem{4.2(a)}{Best structure}
 \prompt{With the design goals $T_s \le 1.0$ s, P.O.\ $\le 10\%$, and minimum
