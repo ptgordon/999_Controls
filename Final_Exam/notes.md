@@ -73,6 +73,7 @@ $p = -\alpha\pm j\omega$, $\omega_n = \sqrt{\alpha^2+\omega^2}$, $\rho = \alpha/
 | ρ | 0.3 | 0.4 | 0.5 | 0.6 | 0.69 | 0.8 |
 |---|---|---|---|---|---|---|
 | P.O. % | 37 | 25 | 16 | 9.5 | 5 | 1.5 |
+| θ from jω (°) | 17.5 | 23.6 | 30 | 36.9 | 43.6 | 53.1 |
 
 - Region: $t_s\le T$ → $\alpha\ge4/T$; $t_r\le T$ → $\omega_n\ge1.8/T$ (outside circle); P.O. → $\rho\ge\rho_{min}$ (wedge)
 
