@@ -187,7 +187,11 @@ $\rho\approx PM/100$; $\omega_b\approx\sqrt2\,\omega_c$; $\omega_n\approx\omega_
 - Approximate: always check step (HW 11: lead-lag higher $\omega_c$ than P but slower $t_r$)
 
 ### Regions and compensators
-I (low ω): accuracy, want high gain · II (near $\omega_c$): speed, PM · III (high ω): noise, want low gain
+| Region | Where | Controls | Want |
+|---|---|---|---|
+| I | low ω, well below $\omega_c$ | accuracy: SSE, tracking, disturbance rejection | high gain |
+| II | near $\omega_c$ | speed ($\omega_c$), damping / stability (PM) | enough $\omega_c$ and PM |
+| III | high ω, above $\omega_c$ | noise sensitivity | low gain (roll-off) |
 
 | | Shape | I | II | III | Rule |
 |---|---|---|---|---|---|

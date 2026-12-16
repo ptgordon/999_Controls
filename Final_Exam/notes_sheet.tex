@@ -295,7 +295,18 @@ $\rho\approx PM/100$; $\omega_b\approx\sqrt2\,\omega_c$; $\omega_n\approx\omega_
 \end{itemize}
 
 \subsection*{Regions and compensators}
-I (low $\omega$): accuracy, want high gain $\cdot$ II (near $\omega_c$): speed, PM $\cdot$ III (high $\omega$): noise, want low gain
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{llll}
+\toprule
+Region & Where & Controls & Want \\
+\midrule
+I & low $\omega$, well below $\omega_c$ & accuracy: SSE, tracking, disturbance rejection & high gain \\
+II & near $\omega_c$ & speed ($\omega_c$), damping / stability (PM) & enough $\omega_c$ and PM \\
+III & high $\omega$, above $\omega_c$ & noise sensitivity & low gain (roll-off) \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
