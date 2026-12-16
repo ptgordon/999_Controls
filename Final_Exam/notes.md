@@ -120,7 +120,7 @@ $a(s)+K_{rlg}b(s)=0$, $G_L = b/a$, $n$ poles, $m$ zeros
 - **Departure**: $\phi_{dep} = \sum\psi_{zeros} - \sum\phi_{other\ poles} - 180°$
 - **Arrival**: $\psi_{arr} = \sum\phi_{poles} - \sum\psi_{other\ zeros} + 180°$
 - $q$-fold pole: $q\phi_{dep} = \sum\psi - \sum\phi_{other} - (180°+360°(l-1))$, branches $360°/q$ apart; $q$ = multiplicity of the pole you leave
-- Zeros +, poles −, step direction counts as a pole
+- Zeros +, poles −; the step direction takes the sign of the pole or zero you're leaving or arriving at
 
 | Poles (depart $-1+j$) | Equation | $\phi_{dep}$ |
 |---|---|---|
