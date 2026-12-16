@@ -53,6 +53,19 @@ $p = -\alpha\pm j\omega$, $\omega_n = \sqrt{\alpha^2+\omega^2}$, $\rho = \alpha/
 ### Stability
 - All poles strictly LHP. Simple $j\omega$ poles marginal; repeated → unstable. Any $a_i\le0$ → unstable
 - Routh 3rd order $s^3+a_1s^2+a_2s+a_3$: stable ⇔ all $a_i>0$ and $a_1a_2>a_3$; at equality crosses at $\omega=\sqrt{a_2}$
+- **Definitions**: asymptotically stable = all poles strictly LHP, $y\to y_{ss}$ for any IC; neutral (marginal) = simple $j\omega$ poles, bounded but doesn't decay; BIBO = bounded input → bounded output (needn't converge)
+- **Routh array** for $a_0s^n+a_1s^{n-1}+\dots+a_n$:
+
+| | | | |
+|---|---|---|---|
+| $s^n$ | $a_0$ | $a_2$ | $a_4$ |
+| $s^{n-1}$ | $a_1$ | $a_3$ | $a_5$ |
+| $s^{n-2}$ | $b_1=\frac{a_1a_2-a_0a_3}{a_1}$ | $b_2=\frac{a_1a_4-a_0a_5}{a_1}$ | |
+| $s^{n-3}$ | $c_1=\frac{b_1a_3-a_1b_2}{b_1}$ | $c_2=\frac{b_1a_5-a_1b_3}{b_1}$ | |
+
+- Each new row: cross-multiply the two rows above, divide by the first entry of the row just above; missing entries = 0
+- # sign changes in 1st column = # RHP poles; stable ⇔ 1st column all $>0$
+- 1st-column 0 → replace with $\varepsilon$. Row of all zeros → $j\omega$ roots: auxiliary poly from the row above, its roots give the crossing; continue with its derivative
 
 ### Dominant mode
 - Slowest pole with a large residue (near other poles incl. $s=0$, far from zeros)
@@ -94,6 +107,7 @@ $p = -\alpha\pm j\omega$, $\omega_n = \sqrt{\alpha^2+\omega^2}$, $\rho = \alpha/
 2. Overshoot → ρ from P.O.; none → 1st order, $\tau$ = time to 63%
 3. $\alpha \approx 4/(t_s-\tau_d)$; $\omega_n = \alpha/\rho$; $\omega = \pi/t_p$ = $2\pi$/period
 4. $G = K_{DC}\frac{\omega_n^2}{s^2+2\alpha s+\omega_n^2}$; undershoot → RHP zero; only the dominant mode shows
+- **From frequency response** (HW 9, `invfreqs`): mag + phase at several ω → can find extra poles/zeros a step can't. You pick # poles/zeros; reject a fit with unstable poles (plant known stable) or poles/zeros faster than the fastest data point; then pick the lowest residual
 
 ---
 
@@ -142,6 +156,7 @@ $a(s)+K_{rlg}b(s)=0$, $G_L = b/a$, $n$ poles, $m$ zeros
 - **k's → $K_c$ + zeros** (Part 9 pp. 9-42, 44, 45): $K_c$ = leading coeff. of numerator; divide it out, read the zeros. PD time-constant form $K_c(\tau_cs+1)$: $k_p = K_c$, $k_d = K_c\tau_c$, zero $-1/\tau_c$ (HW 10)
 - PID double zero at $-z$: $k_p = 2k_dz$, $k_i = k_dz^2$; $k_p^2 \gtrless 4k_dk_i$ → real / complex zeros
 - Bare $(s+z)^2$ is improper → always comes with poles (PID: pole at 0)
+- Realizable PD/PID: add pole(s) well above $\omega_c$, e.g. $(0.01s+1)$; PD + fast pole = lead
 
 ### Design
 1. Specs → region ($\alpha$, $\omega_n$, ρ) + SSE → type / $K_{Bode}$
@@ -181,6 +196,7 @@ $a(s)+K_{rlg}b(s)=0$, $G_L = b/a$, $n$ poles, $m$ zeros
 | Sensor noise | $|T_{vy}| \approx |KG_L|$ at high ω → low HF gain |
 
 - Gain ↑ → magnitude up, phase same → $\omega_c$ right → PM ↓
+- Margins assume the usual pattern (stable for $K < K_{crit}$); they don't say whether raising or lowering $K$ destabilizes (e.g. conditionally stable systems) → check root locus
 
 ### PM, $\omega_c$ → time
 $\rho\approx PM/100$; $\omega_b\approx\sqrt2\,\omega_c$; $\omega_n\approx\omega_c\sqrt{1+(PM/100)^2}$; $t_r\approx\sqrt2/\omega_c$; $t_p\approx\pi/\omega_c$; $t_s\approx\frac{4}{\omega_c\,PM/100}$
