@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\pts}[1]{\hfill\textit{(#1 pts)}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries EE 474 --- Practice Final Exam}\\[4pt]
+Notes sheets (2, both sides) and a simple calculator allowed. 110 minutes. 100 points.\\
+Show your work. State any approximation you use (e.g.\ dominant poles, $\rho \approx PM/100$).
+\end{center}
+
+\hrule
+\bigskip
+
+%=====================================================================
+\textbf{Problem 1 --- Block diagram with a sensor} \pts{20}
+
+\begin{center}
+\begin{tikzpicture}[>=Latex, node distance=1.3cm, every node/.style={font=\small}]
+  \node (r) {$r$};
+  \node[draw, circle, inner sep=1.5pt, right=0.8cm of r] (s1) {};
+  \node[draw, minimum height=0.8cm, right=0.9cm of s1] (c) {$K$};
+  \node[draw, circle, inner sep=1.5pt, right=0.9cm of c] (s2) {};
+  \node[above=0.6cm of s2] (d) {$d$};
+  \node[draw, minimum height=0.8cm, right=0.9cm of s2] (p) {$\dfrac{4}{s+1}$};
+  \node[right=1.4cm of p] (y) {$y$};
+  \node[draw, minimum height=0.7cm, below=0.8cm of p] (h) {$0.5$};
+  \draw[->] (r) -- node[pos=0.85, above] {$+$} (s1);
+  \draw[->] (s1) -- node[above] {$e_a$} (c);
+  \draw[->] (c) -- node[pos=0.35, above] {$u$} node[pos=0.85, below] {$+$} (s2);
+  \draw[->] (d) -- node[pos=0.8, right] {$+$} (s2);
+  \draw[->] (s2) -- (p);
+  \draw[->] (p) -- coordinate[pos=0.5] (tap) (y);
+  \draw[->] (tap) |- (h);
+  \draw[->] (h) -| node[pos=0.95, left] {$-$} (s1);
+\end{tikzpicture}
+\end{center}
+
+The controller is a proportional gain $K$, the plant is $G_p = \frac{4}{s+1}$, the sensor is $H_y = 0.5$, and $d$ is a disturbance at the plant input.
+
+\begin{enumerate}[label=(\alph*)]
+  \item Find $T_{ry}(s)$ and $T_{dy}(s)$. Where is the closed-loop pole?
+  \item For what range of $K$ is the closed loop stable?
+  \item For a unit step in $r$ (and $d = 0$), find the steady-state \emph{tracking} error $r - y$ as a function of $K$. Is there a $K$ that makes it zero?
+  \item For the same input, find the steady-state value of the \emph{actuating} error $e_a$. Explain why it differs from (c).
+  \item Now let $r = 0$ and $d$ be a unit step. Find the steady-state $y$ with the P controller. Then replace the controller with a PI controller $K\frac{s+1}{s}$ and find the steady-state $y$ again.
+\end{enumerate}
+
+\bigskip
+%=====================================================================
+\textbf{Problem 2 --- Routh} \pts{15}
+
+A closed-loop system has characteristic equation
+\[
+s^4 + 2s^3 + 3s^2 + 4s + K = 0 .
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item Build the Routh array and find the range of $K$ for which the closed loop is asymptotically stable.
+  \item At the upper limit of $K$, the system oscillates. Find the frequency of oscillation.
+  \item For $K = 5$, how many closed-loop poles are in the right half plane?
+\end{enumerate}
+
+\newpage
+%=====================================================================
+\textbf{Problem 3 --- Root locus and lead design} \pts{30}
+
+A unity-feedback loop has controller $K$ and plant
+\[
+G_p(s) = \frac{1}{s(s+2)(s+4)} .
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item Sketch the root locus for $K > 0$. Find the asymptotes (centroid and angles), the breakaway point, and where the locus crosses the $j\omega$ axis (frequency and $K$).
+  \item Find $K$ so the dominant closed-loop poles have damping ratio $\rho = 0.5$. Where is the third pole? Is the dominant-pole approximation reasonable?
+  \item For the $K$ in (b), estimate the percent overshoot and the 2\% settling time, and find the velocity error constant $K_v$.
+  \item New specs: P.O.\ $\le 16\%$ and $t_s \le 2.5$\,s. Sketch the allowed region in the $s$-plane and explain why no proportional gain can meet both specs.
+  \item Design a lead compensator $G_c = K_c\frac{s+z}{s+p}$ that places dominant closed-loop poles at a point that meets both specs. Choose your zero location, use the angle condition to find $p$, and use the magnitude condition to find $K_c$.
+  \item Name two things you would check in simulation before trusting the design in (e).
+\end{enumerate}
+
+\bigskip
+%=====================================================================
+\textbf{Problem 4 --- Bode and lag design} \pts{25}
+
+A unity-feedback loop has open-loop transfer function
+\[
+G_L(s) = \frac{100}{s(s+10)} .
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item Write $G_L$ in Bode form and sketch the asymptotic magnitude and phase plots. Label $K_{Bode}$, the break frequency, and the slopes.
+  \item Find the crossover frequency $\omega_c$, the phase margin, and the gain margin.
+  \item Estimate the closed-loop damping ratio, percent overshoot, rise time and peak time from $\omega_c$ and PM.
+  \item What is the system type and $K_v$? What is the steady-state error to a unit ramp?
+  \item The ramp error must be $10\times$ smaller without changing $\omega_c$ much and while keeping PM $\ge 45^\circ$. Design a lag compensator $\frac{\tau s + 1}{\alpha\tau s + 1}$ (with the extra DC gain in front). Give $\alpha$, $\tau$, and justify where you put the corner frequencies.
+  \item Which frequency region (I, II, III) did the lag change, and what is its cost?
+\end{enumerate}
+
+\newpage
+%=====================================================================
+\textbf{Problem 5 --- Short answers} \pts{10}
+
+\begin{enumerate}[label=(\alph*)]
+  \item A system has $G(s) = \frac{1}{s}$. Is it asymptotically stable, neutrally stable, or unstable? Is it BIBO stable? Give an input that shows your answer.
+  \item Why is a pure PD controller $k_p + k_ds$ not realizable, and what is done in practice?
+  \item A lead compensator must provide $45^\circ$ of phase. Find $\alpha$ and the high-frequency gain ratio, in dB.
+  \item A closed-loop system has poles at $-1$ and $-10 \pm 5j$. Which pole dominates, and roughly what is $t_s$?
+  \item You add a PD controller and the overshoot is higher than the second-order formula predicts from the closed-loop poles. Why?
+\end{enumerate}
+
+\end{document}

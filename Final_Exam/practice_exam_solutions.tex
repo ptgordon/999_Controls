@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\prompt}[1]{\par{\itshape #1}\par}
+\newcommand{\ans}[1]{\par\fbox{\parbox{0.95\linewidth}{#1}}\par}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries EE 474 --- Practice Final Exam: Solutions}\\[4pt]
+Numbers checked in Octave. ``Est.'' = formula estimate, ``sim'' = simulated step response.
+\end{center}
+\hrule
+\bigskip
+
+%=====================================================================
+\section*{Problem 1 --- Block diagram with a sensor}
+
+\begin{center}
+\begin{tikzpicture}[>=Latex, node distance=1.3cm, every node/.style={font=\small}]
+  \node (r) {$r$};
+  \node[draw, circle, inner sep=1.5pt, right=0.8cm of r] (s1) {};
+  \node[draw, minimum height=0.8cm, right=0.9cm of s1] (c) {$K$};
+  \node[draw, circle, inner sep=1.5pt, right=0.9cm of c] (s2) {};
+  \node[above=0.6cm of s2] (d) {$d$};
+  \node[draw, minimum height=0.8cm, right=0.9cm of s2] (p) {$\dfrac{4}{s+1}$};
+  \node[right=1.4cm of p] (y) {$y$};
+  \node[draw, minimum height=0.7cm, below=0.8cm of p] (h) {$0.5$};
+  \draw[->] (r) -- node[pos=0.85, above] {$+$} (s1);
+  \draw[->] (s1) -- node[above] {$e_a$} (c);
+  \draw[->] (c) -- node[pos=0.35, above] {$u$} node[pos=0.85, below] {$+$} (s2);
+  \draw[->] (d) -- node[pos=0.8, right] {$+$} (s2);
+  \draw[->] (s2) -- (p);
+  \draw[->] (p) -- coordinate[pos=0.5] (tap) (y);
+  \draw[->] (tap) |- (h);
+  \draw[->] (h) -| node[pos=0.95, left] {$-$} (s1);
+\end{tikzpicture}
+\end{center}
+\prompt{The controller is a proportional gain $K$, the plant is $G_p = \frac{4}{s+1}$, the sensor is $H_y = 0.5$, and $d$ is a disturbance at the plant input.}
+
+Loop gain: $G_L = K \cdot \frac{4}{s+1} \cdot 0.5 = \dfrac{2K}{s+1}$.
+
+\textbf{(a)} \prompt{Find $T_{ry}(s)$ and $T_{dy}(s)$. Where is the closed-loop pole?} Forward path over $1 + G_L$, then multiply through by $(s+1)$:
+\[
+T_{ry} = \frac{\frac{4K}{s+1}}{1 + \frac{2K}{s+1}} = \frac{4K}{s + 1 + 2K},
+\qquad
+T_{dy} = \frac{\frac{4}{s+1}}{1 + \frac{2K}{s+1}} = \frac{4}{s + 1 + 2K}.
+\]
+\ans{Closed-loop pole at $s = -(1 + 2K)$. Same pole for both TFs (same $1 + G_L$).}
+
+\textbf{(b)} \prompt{For what range of $K$ is the closed loop stable?} Stable when the pole is in the LHP: $1 + 2K > 0$.
+\ans{$K > -\tfrac12$.}
+
+\textbf{(c)} \prompt{For a unit step in $r$ (and $d = 0$), find the steady-state \emph{tracking} error $r - y$ as a function of $K$. Is there a $K$ that makes it zero?} Tracking error $E = (1 - T_{ry})R$. FVT with $R = 1/s$:
+\[
+e_{ss} = 1 - T_{ry}(0) = 1 - \frac{4K}{1 + 2K} = \frac{1 - 2K}{1 + 2K}.
+\]
+\ans{$e_{ss} = \dfrac{1-2K}{1+2K}$. Zero at $K = \tfrac12$ (which is stable). For $K > \tfrac12$ the output \emph{overshoots} in steady state ($y_{ss} > 1$).}
+
+\textbf{(d)} \prompt{For the same input, find the steady-state value of the \emph{actuating} error $e_a$. Explain why it differs from (c).} Actuating error $e_a = r - 0.5y$. Its TF is the table's $T_{re} = \frac{1}{1+G_L}$:
+\[
+e_{a,ss} = \frac{1}{1 + G_L(0)} = \frac{1}{1 + 2K}.
+\]
+\ans{$e_{a,ss} = \dfrac{1}{1+2K}$, never zero. They differ because the controller only sees $0.5y$. At $K = \tfrac12$: $y_{ss} = 1$ (tracking error 0), but the controller sees $0.5$, so $e_a = 0.5$.\\
+This is why $\frac{1}{1+G_L}$ and the SSE table are unity-feedback only.}
+
+\textbf{(e)} \prompt{Now let $r = 0$ and $d$ be a unit step. Find the steady-state $y$ with the P controller. Then replace the controller with a PI controller $K\frac{s+1}{s}$ and find the steady-state $y$ again.} P controller, $D = 1/s$: $y_{ss} = T_{dy}(0) = \dfrac{4}{1 + 2K}$.
+
+PI controller $K\frac{s+1}{s}$: $G_L = K\frac{s+1}{s}\cdot\frac{4}{s+1}\cdot 0.5 = \frac{2K}{s}$, so
+\[
+T_{dy} = \frac{G_p}{1 + G_L} = \frac{\frac{4}{s+1}}{1 + \frac{2K}{s}} = \frac{4s}{(s+1)(s+2K)},
+\qquad T_{dy}(0) = 0.
+\]
+\ans{P: $y_{ss} = \dfrac{4}{1+2K}$. PI: $y_{ss} = 0$ (stable for $K > 0$; poles $-1$, $-2K$).\\
+The integrator is \emph{in the controller}, before $d$ enters, so it rejects the step disturbance.}
+
+%=====================================================================
+\section*{Problem 2 --- Routh}
+
+\prompt{A closed-loop system has characteristic equation $s^4 + 2s^3 + 3s^2 + 4s + K = 0$.}
+
+\textbf{(a)} \prompt{Build the Routh array and find the range of $K$ for which the closed loop is asymptotically stable.}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l|lll}
+$s^4$ & $1$ & $3$ & $K$ \\
+$s^3$ & $2$ & $4$ & $0$ \\
+$s^2$ & $b_1 = \frac{2\cdot3 - 1\cdot4}{2} = 1$ & $b_2 = \frac{2K - 0}{2} = K$ & \\
+$s^1$ & $c_1 = \frac{1\cdot4 - 2K}{1} = 4 - 2K$ & & \\
+$s^0$ & $K$ & &
+\end{tabular}
+\end{center}
+First column all positive: $4 - 2K > 0$ and $K > 0$.
+\ans{$0 < K < 2$.}
+
+\textbf{(b)} \prompt{At the upper limit of $K$, the system oscillates. Find the frequency of oscillation.} At $K = 2$ the $s^1$ row is all zeros. Auxiliary polynomial from the $s^2$ row:
+$s^2 + K = s^2 + 2 = 0$.
+\ans{$s = \pm j\sqrt2$, so it oscillates at $\omega = \sqrt2 \approx 1.41$ rad/s.}
+
+\textbf{(c)} \prompt{For $K = 5$, how many closed-loop poles are in the right half plane?} $K = 5$: first column $1,\ 2,\ 1,\ 4 - 10 = -6,\ 5$. Signs $+ + + - +$: two sign changes.
+\ans{2 RHP poles. (Check: roots $0.29 \pm 1.42j$, $-1.29 \pm 0.86j$.)}
+
+%=====================================================================
+\section*{Problem 3 --- Root locus and lead design}
+
+\prompt{A unity-feedback loop has controller $K$ and plant $G_p(s) = \frac{1}{s(s+2)(s+4)}$.}
+
+\textbf{(a)} \prompt{Sketch the root locus for $K > 0$. Find the asymptotes (centroid and angles), the breakaway point, and where the locus crosses the $j\omega$ axis (frequency and $K$).} $n = 3$ (poles $0, -2, -4$), $m = 0$.
+\begin{itemize}[nosep]
+  \item Real axis: $[-2, 0]$ and $(-\infty, -4]$.
+  \item Asymptotes: $\alpha_c = \frac{0 - 2 - 4}{3} = -2$, angles $60^\circ, 180^\circ, 300^\circ$.
+  \item Breakaway: $a(s) = s^3 + 6s^2 + 8s$, $\frac{da}{ds} = 3s^2 + 12s + 8 = 0 \Rightarrow s = -0.845$ or $-3.15$. Only $-0.845$ is on the locus ($K = 3.08$ there).
+  \item $j\omega$ crossing: char.\ eq.\ $s^3 + 6s^2 + 8s + K$. Routh $s^1$ row: $\frac{48 - K}{6}$, zero at $K = 48$. Aux.\ $6s^2 + 48 = 0 \Rightarrow \omega = \sqrt8 = 2.83$.
+\end{itemize}
+\ans{Breakaway $-0.845$; crosses $j\omega$ axis at $\pm j2.83$ with $K = 48$; stable for $0 < K < 48$.}
+
+\begin{center}
+\includegraphics[width=0.55\linewidth]{figures/pe_rlocus.pdf}\\
+{\small Red $\times$: open-loop poles. Dotted: asymptotes. Green dashed: $\rho = 0.5$ line. Magenta: breakaway and $j\omega$ crossings. Squares: CL poles at $K = 8.30$.}
+\end{center}
+
+\textbf{(b)} \prompt{Find $K$ so the dominant closed-loop poles have damping ratio $\rho = 0.5$. Where is the third pole? Is the dominant-pole approximation reasonable?} Coefficient matching with $\rho = 0.5$:
+\[
+(s^2 + \omega_n s + \omega_n^2)(s + c) = s^3 + (\omega_n + c)s^2 + (\omega_n^2 + \omega_n c)s + \omega_n^2 c
+\]
+\begin{itemize}[nosep]
+  \item $s^2$: $\omega_n + c = 6$ \quad (also the sum of the poles, fixed for $n - m \ge 2$)
+  \item $s^1$: $\omega_n^2 + \omega_n c = 8 \Rightarrow \omega_n(\omega_n + c) = 8 \Rightarrow 6\omega_n = 8 \Rightarrow \omega_n = \tfrac43$
+  \item $c = 6 - \tfrac43 = \tfrac{14}{3}$
+  \item $s^0$: $K = \omega_n^2 c = \tfrac{16}{9}\cdot\tfrac{14}{3} = \tfrac{224}{27}$
+\end{itemize}
+\ans{$K = 8.30$. Dominant poles $-\rho\omega_n \pm j\omega_n\sqrt{1-\rho^2} = -0.667 \pm j1.155$. Third pole $-4.67$, which is $7\times$ farther left than the dominant pair, so the dominant-pole approximation is fine.}
+
+\textbf{(c)} \prompt{For the $K$ in (b), estimate the percent overshoot and the 2\% settling time, and find the velocity error constant $K_v$.} With $\rho = 0.5$, $\alpha = 0.667$:
+\ans{P.O.\ $= e^{-\pi\rho/\sqrt{1-\rho^2}} = 16.3\%$ (sim 15.5\%). $t_s \approx 4/\alpha = 6.0$\,s (sim 6.2\,s).\\
+$K_v = \lim_{s\to0} s\,K G_p = \frac{K}{8} = 1.04$, so unit-ramp error $\approx 0.96$.}
+
+\textbf{(d)} \prompt{New specs: P.O.\ $\le 16\%$ and $t_s \le 2.5$\,s. Sketch the allowed region in the $s$-plane and explain why no proportional gain can meet both specs.} Region: P.O.\ $\le 16\%$ $\Rightarrow$ $\rho \ge 0.5$ (wedge within $\pm60^\circ$ of the negative real axis). $t_s \le 2.5$\,s $\Rightarrow$ $\alpha \ge 4/2.5 = 1.6$ (left of $\sigma = -1.6$).
+\ans{With P, the locus is inside the $\rho \ge 0.5$ wedge only for $K \le 8.30$, where the real part is at most $0.667$. That is far right of $-1.6$. (The complex branches can never get left of $-2$ anyway: they bend toward the asymptotes from the centroid.) So no gain meets both specs. We need a zero to pull the branches left.}
+
+\textbf{(e)} \prompt{Design a lead compensator $G_c = K_c\frac{s+z}{s+p}$ that places dominant closed-loop poles at a point that meets both specs. Choose your zero location, use the angle condition to find $p$, and use the magnitude condition to find $K_c$.} Target $s_0 = -2 \pm j3.46$ ($\rho = 0.5$, $\omega_n = 4$, $\alpha = 2$: some margin past $1.6$).
+
+Angles from the open-loop poles to $s_0$:
+\[
+\angle s_0 = 120^\circ,\quad \angle(s_0 + 2) = 90^\circ,\quad \angle(s_0 + 4) = 60^\circ \quad\Rightarrow\quad \text{poles contribute } -270^\circ.
+\]
+Choose the zero at $z = 1.5$ (just right of $s_0$, left of the pole at the origin): $\angle(s_0 + 1.5) = 180^\circ - \tan^{-1}\frac{3.46}{0.5} = 98.2^\circ$.
+
+Angle condition: $98.2^\circ - 270^\circ - \phi_p = -180^\circ \Rightarrow \phi_p = 8.2^\circ$.
+\[
+p = 2 + \frac{3.46}{\tan 8.2^\circ} = 2 + 24.0 = 26.
+\]
+Magnitude condition (distances from $s_0$):
+\[
+K_c = \frac{|s_0|\,|s_0+2|\,|s_0+4|\,|s_0+26|}{|s_0+1.5|} = \frac{4 \cdot 3.46 \cdot 4 \cdot 24.25}{3.50} = 384.
+\]
+\ans{$G_c = 384\,\dfrac{s + 1.5}{s + 26}$. CL poles: $-2 \pm j3.46$ (as placed), $-1.35$, $-26.6$.\\
+Sim: P.O.\ $10.4\%$, $t_s = 2.16$\,s. Both specs met. $K_v = \frac{384 \cdot 1.5}{26 \cdot 8} = 2.77$.}
+
+Other zero choices (same $s_0$) for comparison:
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$z$ & $p$ & $K_c$ & 3rd CL pole & P.O.\ (sim) & $t_s$ (sim) & Meets $t_s \le 2.5$? \\
+\midrule
+1.0 & 14 & 192 & $-0.79$ & 0\% & 3.21\,s & no \\
+1.25 & 18 & 256 & $-1.06$ & 5.7\% & 2.38\,s & barely \\
+1.5 & 26 & 384 & $-1.35$ & 10.4\% & 2.16\,s & yes \\
+1.75 & 50 & 768 & $-1.67$ & 13.9\% & 2.06\,s & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+Zero too far right: a slow third CL pole near it gives a slow tail. Zero too close to $-2$: $p$ shoots off and $K_c$ (and noise gain) explode. If the zero cancels the pole at $-2$, the angle already sums to $-180^\circ$, so $p \to \infty$ (pure PD).
+
+\textbf{(f)} \prompt{Name two things you would check in simulation before trusting the design in (e).}
+\ans{(1) The step response: P.O.\ and $t_s$ with the controller zero (a CL zero) and the third pole included. (2) The control effort $u$ and noise: $K_c/p$ at high frequency is large. Also check SSE/$K_v$ if there is a ramp spec.}
+
+%=====================================================================
+\section*{Problem 4 --- Bode and lag design}
+
+\prompt{A unity-feedback loop has open-loop transfer function $G_L(s) = \frac{100}{s(s+10)}$.}
+
+\textbf{(a)} \prompt{Write $G_L$ in Bode form and sketch the asymptotic magnitude and phase plots. Label $K_{Bode}$, the break frequency, and the slopes.}
+\ans{$G_L = \dfrac{100}{s(s+10)} = 10\cdot\dfrac{1}{s}\cdot\dfrac{1}{\frac{s}{10}+1}$. $K_{Bode} = 10$ (20 dB), break at $\omega = 10$.\\
+Magnitude: slope $-1$ through 20 dB at $\omega = 1$; slope $-2$ after 10.\\
+Phase: $-90^\circ$ at low $\omega$, $-135^\circ$ at $\omega = 10$, $\to -180^\circ$ at high $\omega$.}
+
+\textbf{(b)} \prompt{Find the crossover frequency $\omega_c$, the phase margin, and the gain margin.} The asymptote hits 0 dB at $\omega = 10$ (right at the break), so the true $\omega_c$ is a bit lower. Exact:
+\[
+\frac{100}{\omega\sqrt{\omega^2 + 100}} = 1 \Rightarrow \omega^4 + 100\omega^2 - 10^4 = 0 \Rightarrow \omega^2 = \frac{-100 + \sqrt{10^4 + 4\cdot10^4}}{2} = 61.8.
+\]
+\ans{$\omega_c = 7.86$ rad/s. PM $= 180^\circ - 90^\circ - \tan^{-1}(0.786) = 51.8^\circ$.\\
+GM $= \infty$: the phase never reaches $-180^\circ$.}
+
+\textbf{(c)} \prompt{Estimate the closed-loop damping ratio, percent overshoot, rise time and peak time from $\omega_c$ and PM.}
+\ans{$\rho \approx 0.52$, P.O.\ $\approx 15\%$, $t_r \approx \sqrt2/\omega_c = 0.18$\,s, $t_p \approx \pi/\omega_c = 0.40$\,s.\\
+Exact check: $T = \frac{100}{s^2 + 10s + 100}$, $\rho = 0.5$, $\omega_n = 10$: P.O.\ 16.3\%, $t_r = 0.16$\,s, $t_p = 0.36$\,s.}
+
+\textbf{(d)} \prompt{What is the system type and $K_v$? What is the steady-state error to a unit ramp?}
+\ans{Type 1 (one pole at the origin). $K_v = K_{Bode} = 10$. Unit-ramp error $= 1/K_v = 0.1$.}
+
+\textbf{(e)} \prompt{The ramp error must be $10\times$ smaller without changing $\omega_c$ much and while keeping PM $\ge 45^\circ$. Design a lag compensator $\frac{\tau s + 1}{\alpha\tau s + 1}$ (with the extra DC gain in front). Give $\alpha$, $\tau$, and justify where you put the corner frequencies.} Need $K_v = 100$: $10\times$ more low-frequency gain, the same gain near $\omega_c$.
+\[
+C(s) = K_c\,\frac{\tau s + 1}{\alpha\tau s + 1},\quad K_c = 10 \ (\text{DC gain } \times10),\quad \alpha = 10 \ (\text{HF gain } K_c/\alpha = 1).
+\]
+Put the lag zero a decade below $\omega_c$: $1/\tau = 0.786 \Rightarrow \tau = 1.27$; pole at $1/(\alpha\tau) = 0.0786$.
+
+PM loss at $\omega_c$: $\tan^{-1}(10) - \tan^{-1}(100) = 84.3^\circ - 89.4^\circ = -5.1^\circ$.
+\ans{$C(s) = 10\,\dfrac{1.27s + 1}{12.7s + 1}$. New $\omega_c = 7.89$, PM $= 46.6^\circ \ge 45^\circ$, $K_v = 100$, ramp error $0.01$.}
+
+\begin{center}
+\includegraphics[width=0.7\linewidth]{figures/pe_bode.pdf}\\
+{\small Blue: $G_L$. Red dashed: with lag. Gain is $\times10$ (20 dB) below $\sim0.08$\,rad/s, unchanged near $\omega_c$.}
+\end{center}
+
+\textbf{(f)} \prompt{Which frequency region (I, II, III) did the lag change, and what is its cost?}
+\ans{Region I (low $\omega$, accuracy). Cost: a few degrees of PM, and the slow pole-zero pair near $0.08$--$0.8$ rad/s leaves a slow tail. Sim: P.O.\ rises to 25\%, $t_s = 1.6$\,s.}
+
+%=====================================================================
+\section*{Problem 5 --- Short answers}
+
+\textbf{(a)} \prompt{A system has $G(s) = \frac{1}{s}$. Is it asymptotically stable, neutrally stable, or unstable? Is it BIBO stable? Give an input that shows your answer.}
+\ans{Neutrally (marginally) stable: a simple pole on the $j\omega$ axis (at 0). Not BIBO stable: a unit step (bounded) gives $y = t$ (unbounded).}
+
+\textbf{(b)} \prompt{Why is a pure PD controller $k_p + k_ds$ not realizable, and what is done in practice?}
+\ans{$k_p + k_ds$ is improper (more zeros than poles): its gain grows without bound with $\omega$, which amplifies noise and can't be built. In practice add a fast pole, e.g.\ $\frac{k_p + k_ds}{0.01s + 1}$. PD plus a fast pole is a lead compensator.}
+
+\textbf{(c)} \prompt{A lead compensator must provide $45^\circ$ of phase. Find $\alpha$ and the high-frequency gain ratio, in dB.}
+\[
+\sin 45^\circ = \frac{1 - \alpha}{1 + \alpha} \Rightarrow \alpha = \frac{1 - \sin45^\circ}{1 + \sin45^\circ} = \frac{1 - 0.707}{1 + 0.707} = 0.172.
+\]
+\ans{$\alpha = 0.172$; gain ratio $1/\alpha = 5.83$, which is $20\log_{10}5.83 = 15.3$ dB.}
+
+\textbf{(d)} \prompt{A closed-loop system has poles at $-1$ and $-10 \pm 5j$. Which pole dominates, and roughly what is $t_s$?}
+\ans{The pole at $-1$ dominates (slowest, closest to the $j\omega$ axis, decays as $e^{-t}$). $t_s \approx 4/1 = 4$\,s. The complex pair decays as $e^{-10t}$, $10\times$ faster.}
+
+\textbf{(e)} \prompt{You add a PD controller and the overshoot is higher than the second-order formula predicts from the closed-loop poles. Why?}
+\ans{The controller zero is also a closed-loop zero (it is in the numerator of $T_{ry}$). A zero adds a scaled derivative of the response, $y = y_0 + \frac1z\dot y_0$, which pushes the peak up. The 2nd-order formula only accounts for the poles.}
+
+\end{document}
