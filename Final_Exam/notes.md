@@ -36,7 +36,8 @@ $\frac{Y}{U} = \frac{b_1s+b_0}{s^2+a_1s+a_0} \Rightarrow \ddot y + a_1\dot y + a
 
 - Integrator in controller → +1 type, rejects step disturbance; ×amplitude for non-unit inputs
 - $K_{Bode}$ = $K_p$ (type 0, step), $K_v$ (I, ramp), $K_a$ (II); ramp slope $A$ → $e_{ss} = A/K_v$ (HW 7, 10)
-- Non-unity sensor ($e = r - y$): $E = (1 - T_{ry})R$, then FVT; don't use $\frac{1}{1+G_L}$ (HW 7 4.6)
+- **Non-unity sensor $H_y$**: TFs, CL poles, root locus, Bode margins still hold (keep $H_y$ in $G_L$). **Error formulas don't**: $\frac{1}{1+G_L}$ = actuating error $r - H_yy$ (the $T_{re}$ row), not tracking error $r - y$ → SSE table, disturbance $e=-y$, tracking $|T_{re}|$ are unity-only
+  - Tracking error: $E = (1 - T_{ry})R$, then FVT (HW 7 4.6). If $H_y(0) = 1$, step SSE same as unity; else $y \to r/H_y(0)$
 - **Disturbance** ($r = 0$, $e = -y$): $e_{ss} = -\lim_{s\to0}sT_{dy}D = -T_{dy}(0)\,d_0$; set by controller DC gain ($k_p$/$K_c$, not $k_d$); integrator **in controller** → 0 (HW 10 4.29)
 
 ---

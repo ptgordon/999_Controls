@@ -77,7 +77,10 @@ Accel $1/s^3$ & $\infty$ & $\infty$ & $\frac{1}{K_{Bode}}$ \\
 \begin{itemize}
 \item Integrator in controller $\to$ +1 type, rejects step disturbance; $\times$amplitude for non-unit inputs
 \item $K_{Bode}$ = $K_p$ (type 0, step), $K_v$ (I, ramp), $K_a$ (II); ramp slope $A$ $\to$ $e_{ss} = A/K_v$ (HW 7, 10)
-\item Non-unity sensor ($e = r - y$): $E = (1 - T_{ry})R$, then FVT; don't use $\frac{1}{1+G_L}$ (HW 7 4.6)
+\item \textbf{Non-unity sensor $H_y$}: TFs, CL poles, root locus, Bode margins still hold (keep $H_y$ in $G_L$). \textbf{Error formulas don't}: $\frac{1}{1+G_L}$ = actuating error $r - H_yy$ (the $T_{re}$ row), not tracking error $r - y$ $\to$ SSE table, disturbance $e=-y$, tracking $|T_{re}|$ are unity-only
+  \begin{itemize}
+  \item Tracking error: $E = (1 - T_{ry})R$, then FVT (HW 7 4.6). If $H_y(0) = 1$, step SSE same as unity; else $y \to r/H_y(0)$
+  \end{itemize}
 \item \textbf{Disturbance} ($r = 0$, $e = -y$): $e_{ss} = -\lim_{s\to0}sT_{dy}D = -T_{dy}(0)\,d_0$; set by controller DC gain ($k_p$/$K_c$, not $k_d$); integrator \textbf{in controller} $\to$ 0 (HW 10 4.29)
 \end{itemize}
 
