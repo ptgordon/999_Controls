@@ -350,20 +350,24 @@
 
 \clearpage
 \problem{1}{System Identification with \texttt{invfreqs()}}
+\prompt{Frequency response data (magnitude and phase at several frequencies) can identify multiple poles and zeros, which step response data usually cannot. Matlab's \texttt{invfreqs()} takes complex gain and frequencies and returns the best-fitting transfer function for a specified number of poles and zeros. Read and run \texttt{HW9\_InvfreqsExample.m} (and \texttt{help invfreqs}); it fits two transfer functions to simulated data: 2 poles, 0 zeros; and 3 poles, 1 zero.}
 
 \problem{1.A}{}
+\prompt{Considering the frequency response plots, which transfer function better fits the data? (The residual, the error left after fitting, appears in the plot title.)}
 \answerfigure{figures/hw_09_1A-fig1.pdf}{Frequency response data (+) and the 2-pole, 0-zero fit (o).}
 \answerfigure{figures/hw_09_1A-fig3.pdf}{Frequency response data (+) and the 3-pole, 1-zero fit (o).}
 \answer{The transfer function with 3 poles and 1 zero provides a better fit.}
 
 \clearpage
 \problem{1.B}{}
+\prompt{Considering the pole-zero constellations, is each transfer function stable?}
 \answerfigure[0.7\linewidth]{figures/hw_09_1A-fig2.pdf}{Pole-zero map of the 2-pole, 0-zero fit.}
 \answerfigure[0.7\linewidth]{figures/hw_09_1A-fig4.pdf}{Pole-zero map of the 3-pole, 1-zero fit.}
 \answer{The transfer function with two poles and no zeroes is stable, while the transfer function with three poles and one zero is unstable.}
 
 \clearpage
 \problem{1.C}{}
+\prompt{\texttt{invfreqs()} does not determine the number of poles and zeros; they are inputs \texttt{na} and \texttt{nb}. A typical procedure is to test several combinations and choose the one giving a physically feasible model and a good fit. Modify the data in \texttt{HW9\_InvfreqsExample.m} to the table below: the complex gain versus frequency for a system with transfer function $G_{uy}(s) = B_b(s)/A_b(s)$.}
 \begin{answertable}{|r|r|r|}{}
   \hline
   Freq [rad/s] & Mag & Phase [deg] \\ \hline\hline
@@ -379,6 +383,7 @@
 \answer{(See Appendix A for code and output.)}
 
 \problem{1.C.1}{}
+\prompt{Determine $G_{uy}(s)$ for the models (indicate the transfer function): Model 1: 2 poles, 0 zeros; Model 2: 3 poles, 1 zero.}
 
 \subpart{Model 1: 2 poles, 0 zeros}
 \answer{
@@ -396,6 +401,7 @@
 
 \clearpage
 \problem{1.C.2}{}
+\prompt{Determine the better model based on these criteria. Is the model physically realistic? We know $G_{uy}(s)$ is open-loop stable: does the model have unstable poles? Does it have poles or zeros substantially faster than the fastest data point, $\omega_{fastest} = 10\text{ Hz}\cdot 2\pi = 62.8$ rad/s? Is it not physically feasible in some other way? If so, reject it. Then: goodness of fit (does the model give a low residual?).}
 
 \subpart{Is the model physically realistic?}
 \answerfigure[0.7\linewidth]{figures/hw_09_1C-fig2.pdf}{Pole-zero map of the 2-pole, 0-zero fit, $G_{uy20}(s)$.}
@@ -412,6 +418,7 @@ The 2-pole, 0-zero model, $G_{uy20}(s)$, has a stable complex pole pair at $s = 
 
 \clearpage
 \problem{2}{Control Design}
+\prompt{For the system of Figure~\ref{fig:hw9-1} (P control $k_p$, plant $\frac{0.25s+8}{2s^2+14s+24}$, unity negative feedback), test values of $k_p$ on the range $0.01 \ldots 100$ and select the value that best meets the design goals below (``cut and try'' tuning with \texttt{feedback()}, \texttt{step()} and \texttt{stepinfo()}). Steady-state error for a step input is $e(t)$ after $y(t)$ reaches its steady value.}
 \answerfigure{figures/fig_hw9_1.png}{System with p-type control.\label{fig:hw9-1}}
 \begin{answertable}{|l|l|}{}
   \hline
@@ -438,18 +445,23 @@ The 2-pole, 0-zero model, $G_{uy20}(s)$, has a stable complex pole pair at $s = 
 \answerfigure{figures/hw_09_2A.pdf}{Step response of $T_{ry}(s)$.}
 
 \problem{2.A}{}
+\prompt{What is the suitable value of $k_p$?}
 \answer{$k_p = 8.43$}
 
 \problem{2.B}{}
+\prompt{As $k_p$ increases, does rise time increase or decrease?}
 \answer{Rise time decreases as $k_p$ increases.}
 
 \problem{2.C}{}
+\prompt{As $k_p$ increases, does settling time increase or decrease?}
 \answer{Settling time decreases as $k_p$ increases.}
 
 \problem{2.D}{}
+\prompt{As $k_p$ increases, does steady-state error increase or decrease?}
 \answer{Steady-state error decreases as $k_p$ increases.}
 
 \problem{2.E}{}
+\prompt{As $k_p$ increases, does overshoot increase or decrease?}
 \answer{Overshoot increases as $k_p$ increases.}
 
 

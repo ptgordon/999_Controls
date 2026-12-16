@@ -292,7 +292,7 @@
 
 \clearpage
 \problem{A.1}{Equations of Motion}
-\prompt{}
+\prompt{Text problem 2.20: A very typical problem of electromechanical position control is an electric motor driving a load that has one dominant vibration mode (Fig.~2.54). The motor has an electrical constant $K_e$, a torque constant $K_t$, an armature inductance $L_a$ and a resistance $R_a$. The rotor has an inertia $J_1$ and a viscous friction $B$ (not shown; $T_B(t) = B\dot\theta_1(t)$). The load has an inertia $J_2$. The two inertias are connected by a shaft with a spring constant $k$ and an equivalent viscous damping $b$. Write the equations of motion. The transfer function is not required at this stage. There will be 3 differential equations: one for $J_1$ velocity $\dot\theta_1$, one for $J_2$ velocity $\dot\theta_2$, and one for current $I_a$.}
 \answerfigure[0.6\linewidth]{figures/motor_two_inertia.png}{DC motor driving a load inertia $J_2$}
 \begin{figure}[H]
   \centering
@@ -378,7 +378,7 @@
 
 \clearpage
 \problem{A.2}{Electrical Circuit Model}
-\prompt{}
+\prompt{Form the analogous circuit model for the mechanical sub-system of text problem 2.20 (the two inertias, with motor torque as the input). Hint: the circuit will have two nodes, corresponding to the two velocities, and a current source, corresponding to the motor torque. Label each circuit element, and give the value of each element in terms of the component values in the original system (e.g.\ $C_1 = J_1$, $R_1 = 1/B$).}
 \begin{answertable}{|c|c|c|c|}{Firestone analogy: signal and unit correspondence.}
   \hline
   Mechanical & Units & Electrical & Units \\ \hline\hline
@@ -442,6 +442,7 @@
 \end{figure}
 
 \problem{B}{Units Balancing}
+\prompt{Show that units balance in equation (2.62): $J_m\ddot\theta_m + b\dot\theta_m = K_t i_a$.}
 
 \answer{
     \begin{align*}
@@ -455,10 +456,12 @@
 
 \clearpage
 \problem{C.1}{Matlab}
+\prompt{A model for fluid flow through a valve is $q(t) = 20\,\frac{e^{x(t)/15} - 1}{e^{x(t)/15} + 1}$, where $q(t)$ is the flow in m$^3$/s and $x(t)$ is the valve angle in degrees. Using Matlab, plot the input-output relationship for $0 \le x \le 90$. Add a grid, labels and title to your plot.}
 \matlabcode{hw_04_C1.m}
 \answerfigure[0.75\linewidth]{figures/hw_04_C1.pdf}{Plot of $q(t) = 20 \frac{e^{x(t)/15}-1}{e^{x(t)/15}+1}$}
 
 \problem{C.2}{Linearization}
+\prompt{Using the technique presented in Lab Part 1, ``Linearization of a nonlinear plant'', determine the linearized model for flow versus valve angle when the steady-state valve angle is (a) 20 deg, (b) 60 deg.}
 \answer{
     Equation given in problem:
     \begin{equation}
@@ -508,11 +511,13 @@
 
 \clearpage
 \problem{C.2.a}{20 degrees}
+\prompt{Linearized model at a steady-state valve angle of 20 deg.}
 \answer{
     \[q_{20}(t) = 11.656 + .4402 \cdot \delta x_{20}(t) \]
 }
 
 \problem{C.2.b}{60 degrees}
+\prompt{Linearized model at a steady-state valve angle of 60 deg.}
 \answer{
     \[q_{60}(t) = 19.281 + .0471 \cdot \delta x_{60}(t) \]
 }

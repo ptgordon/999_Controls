@@ -291,6 +291,7 @@
 
 \clearpage
 \problem{1}{Matlab}
+\prompt{In Control Tutorials for Matlab and Simulink, read and do the steps of the exercise ``Cruise Control / PID''. Include the plots for each controller (3 distinct plots): P-type, PI-type, PID-type. Indicate which of the systems has the greatest or least value for these characteristics: 10--90 rise time (fastest / slowest); overshoot (least / greatest); steady-state error (least / greatest).}
 \matlabcode{./hw_03_01.m}
 \answerfigure{figures/hw_03_01.pdf}{Step response of the cruise control system under P, PI, and PID control.}
 
@@ -306,6 +307,7 @@
 
 \clearpage
 \problem{2.A}{Realistic Op Amp}
+\prompt{Text problem 2.11: A first step toward a realistic model of an op amp is given by $V_{out} = \frac{10^7}{s+1}\left[V_+ - V_-\right]$, $i_+ = i_- = 0$ (Fig.~2.41). (a) Find the transfer function of the simple amplification circuit shown below using this model.}
 \answerfigure[0.7\linewidth]{figures/inverting_amp.pdf}{Inverting amplifier.}
 
 \answer{
@@ -370,6 +372,7 @@ Substitute:
 
 \clearpage
 \problem{2.B.a}{Passive lead circuit}
+\prompt{Text problem 2.15(a). Write the dynamic equations and find the transfer function for the circuit in Fig.~2.51 (below): (a) passive lead circuit.}
 \answerfigure[0.7\linewidth]{figures/lead_circuit.pdf}{Passive lead circuit.}
 
 \begin{symboltable}{Symbol}{Symbols of Problem 2.B.a}
@@ -443,6 +446,7 @@ Substitute:
 
 \clearpage
 \problem{2.B.b}{Active Lead Circuit}
+\prompt{Text problem 2.15(b). Write the dynamic equations and find the transfer function for the circuit in Fig.~2.51 (below): (b) active lead circuit. Note: the single-input amplifier is a regular op amp in virtual-ground configuration ($V^+$ input connected to ground, not shown).}
 \answerfigure[0.8\linewidth]{figures/active_lead.pdf}{Active lead circuit.}
 
 \begin{symboltable}{Symbol}{Symbols of Problem 2.B.b}
@@ -518,6 +522,7 @@ Substitute:
 }
 
 \problem{2.B.c}{Active lag circuit}
+\prompt{Text problem 2.15(c). Write the dynamic equations and find the transfer function for the circuit in Fig.~2.51 (below): (c) active lag circuit. Note: the single-input amplifier is a regular op amp in virtual-ground configuration ($V^+$ input connected to ground, not shown).}
 \answerfigure[0.8\linewidth]{figures/active_lag.pdf}{Active lag circuit.}
 
 \begin{symboltable}{Symbol}{Symbols of Problem 2.B.c}
@@ -605,6 +610,7 @@ Substitute:
 
 \clearpage
 \problem{3}{Read Head}
+\prompt{Derive the transfer function for the Rotational System with Flexibility of Text Example 2.4 (flexible read/write head, 7th ed.; flexible satellite attitude control, 8th ed.; figure below). $M_c$ is the command torque [N-m], $M_D$ the disturbance torque (e.g.\ friction), $I_1$ and $I_2$ rotational inertias [kg-m$^2$ = N-m-s$^2$/rad]. Derive $G_p(s) = \theta_2(s)/M_c(s)$, showing each of steps 1--5 from the lecture notes. Hint: for systems with multiple inputs, the transfer functions combine by superposition; while deriving $G_p(s)$, the second input ($M_D$) is considered zero. Challenge: can you show the equivalence of kg-m$^2$ and N-m-s$^2$/rad?}
 \answerfigure[0.8\linewidth]{figures/read_head.png}{Disk drive read head.}
 \begin{symboltable}{Symbol}{Symbols of Problem 3}
     \sym{\theta_1(t)}{$rad$}{Angular position of motor}

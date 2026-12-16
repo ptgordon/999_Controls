@@ -307,6 +307,7 @@
 
 \clearpage
 \problem{1.B}{Differential equation for mechanical system}
+\prompt{Using the five steps of the lecture notes, Part 2, Section 3.1, do text problem 2.2: Write the differential equation for the mechanical system shown in Fig.~2.42 (two-mass system, below). State whether you think the system will eventually decay so that it has no motion at all, given that there are nonzero initial conditions for both masses, and give a reason for your answer. Note: the differential equation is well defined with or without an input (think of the unforced response). To write the transfer function for step 4, consider the output to be $x_2(t)$, and input a force that acts on the left-hand mass (the mass with position measured by $x_1$). The input is positive when pushing to the right.}
 \answerfigure[0.8\linewidth]{figures/2_B_Schematic.pdf}{The two-mass system of Problem 1.B.}
 
 \begin{symboltable}{Signal}{Signals of Problem 1.B.}
@@ -412,6 +413,7 @@
 
 \clearpage
 \problem{1.C}{Modified cruise control}
+\prompt{Text problem 2.9: Modify the equation of motion for the cruise control in Example 2.1, Eq.~(2.4), $\dot v + \frac{b}{m}v = \frac{u}{m}$, so that it has a control law; that is, let $u = K(v_r - v)$, where $v_r$ = reference speed and $K$ = constant. This is a ``proportional'' control law in which the difference between $v_r$ and the actual speed is used as a signal to speed the engine up or slow it down. (1) Revise the equations of motion with $v_r$ as the input and $v$ as the output and find the transfer function. (2) Assume that $m = 1500$~kg and $b = 70$~N-sec/m, and find the response for a unit step in $v_r$ using Matlab. (3) Using trial and error, find a value of $K$ that you think would result in a control system in which the actual speed converges as quickly as possible to the reference speed with no objectionable behavior.}
 \answer{
     Equation 2.4 from Example 2.1 in the text book reads: 
     \[\dot{v} + \frac{b}{m}v = \frac{u}{m}\]
@@ -475,6 +477,7 @@
 \clearpage
 
 \problem{2}{Transfer function of a circuit}
+\prompt{Using the five steps of the lecture notes, Part 2, Section 3.1, determine the transfer function $G_{Ao}(s) = V_o(s)/V_A(s)$ of the circuit shown below.}
 \answerfigure[0.8\linewidth]{figures/2_Schematic.png}{The RL circuit of Problem 2, with input $v_A(t)$ and output $v_o(t)$.}
 
 \begin{symboltable}{Signal}{Signals of Problem 1.B.}
@@ -549,6 +552,7 @@
 
 \clearpage
 \problem{3}{Matlab}
+\prompt{Work through the modeling tutorial for the cruise control system in the Control Tutorials for Matlab and Simulink (``Modeling'' $\times$ ``Cruise Control''). Determine the step response for the system as given, and also with the friction parameter $b$ = 5, 50 (given in example) and 500 N-sec/m. Plot the step response for each of the 3 values of $b$. Turn in your plots and discuss the differences.}
 
 \matlabcode{hw_02_3A.m}
 \answerfigure[0.6\linewidth]{figures/hw_02_3A.pdf}{Unit step response of $G_{V(s)}$ for $b=5$, $b=50$, and $b=500$.}

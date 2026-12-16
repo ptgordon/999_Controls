@@ -321,6 +321,7 @@
 
 \clearpage
 \problem{1}{Review questions 4.1 and 4.2}
+\prompt{4.1 Give three advantages of feedback in control. 4.2 Give two disadvantages of feedback in control.}
 \subpart{4.1}
 \answer{
     Feedback can:
@@ -342,9 +343,11 @@
 
 \clearpage
 \problem{2}{Text problem 4.6}
+\prompt{Text problem 4.6: Consider the DC motor control system with rate (tachometer) feedback shown in Fig.~4.26(a) (below).}
 \answerfigure{figures/fig_4_26.png}{Text figure 4.26 (8th Ed.).}
 
 \problem{2.A}{}
+\prompt{Find values for $K'$ and $k_t'$ so that the system of Fig.~4.26(b) has the same transfer function as the system of Fig.~4.26(a).}
 \answer{
 \begin{figure}[H]
   \centering
@@ -404,6 +407,7 @@
 }
 
 \problem{2.B}{}
+\prompt{Determine the system type with respect to tracking $\theta_r$ and compute the system $K_v$ in terms of parameters $K'$ and $k_t'$.}
 \answer{
 \begin{align}
     E_{cl} &= \theta_r - \theta_b \\
@@ -434,6 +438,7 @@ The system is type 1.
 }
 
 \problem{2.C}{}
+\prompt{Does the addition of tachometer feedback with positive $k_t$ increase or decrease $K_v$?}
 \answer{
 From equation~\eqref{eq:Kprime} we have
 \begin{align}
@@ -455,9 +460,11 @@ $K_v$ decreases as positive $k_t$ grows in magnitude.
 
 \clearpage
 \problem{3}{Working with a control loop and poles and zeros}
+\prompt{For a system described by the block diagram below:}
 \answerfigure[0.8\linewidth]{figures/fig_hw7_1.png}{Block diagram of motor with control.\label{fig:hw7-1}}
 
 \problem{3.A}{}
+\prompt{Form the transfer function $T_{ry}(s)$.}
 \answer{
 \begin{align}
     G_1 &= \frac{k_p s + k_i}{s} \\
@@ -474,6 +481,7 @@ $K_v$ decreases as positive $k_t$ grows in magnitude.
 }
 
 \problem{3.B}{}
+\prompt{With parameters $k_p = 1.5$, $k_i = 0.4$, $k_t = 1.8$, $J = 15$, $b = 2.0$, determine the numerical values for the numerator and denominator of $T_{ry}(s)$.}
 \answer{
 \begin{align}
     T_{ry}(s) &= \frac{(1.8)\big((1.5)s + (0.4)\big)}{(15)s^2 + \big((2.0) + (1.8)(1.5)\big)s + (1.8)(0.4)} \\
@@ -484,6 +492,7 @@ $K_v$ decreases as positive $k_t$ grows in magnitude.
 
 \clearpage
 \problem{3.C}{}
+\prompt{What are the poles and zeros of $T_{ry}(s)$?}
 \answer{
 \matlabcode{hw_07_3C.m}
 \codeoutput{output/hw_07_3C.txt}
@@ -491,6 +500,7 @@ $K_v$ decreases as positive $k_t$ grows in magnitude.
 
 \clearpage
 \problem{3.D}{}
+\prompt{Based on the closed-loop poles, determine these four quantities. For each, write the expression used to calculate an approximate value from the pole locations: D.1) $T_r$, the rise time; D.2) $\rho$, the damping factor; D.3) P.O., the percent overshoot; D.4) $T_s$, the settling time.}
 \answer{
 \begin{align}
     p_{1,2} &= -\alpha \pm j\omega \\
@@ -533,6 +543,7 @@ $K_v$ decreases as positive $k_t$ grows in magnitude.
 
 \clearpage
 \problem{3.E}{}
+\prompt{In Matlab, set up the system object (\texttt{Gc = tf([kp, ki], [1 0]); Gp = tf(kt, [J b]); Try = feedback(Gc*Gp, 1)}), plot the step response, and directly measure the four quantities above (also try \texttt{stepinfo(Try)}).}
 \answer{
 \matlabcode{hw_07_3E.m}
 \codeoutput{output/hw_07_3E.txt}
@@ -540,6 +551,7 @@ $K_v$ decreases as positive $k_t$ grows in magnitude.
 }
 
 \problem{3.F}{}
+\prompt{In parts D and E you computed performance characteristics in two ways: (a) by location of the dominant poles, and (b) by computing and measuring the step response. These are characterized by (i) approximate, but provides equations that can be used for design; (ii) exact, but applies only to that specific system, and generally does not provide design insight. Match each of methods a and b to characterizations i and ii.}
 \answer{
 (a) is the approximate method (i), which does not take the zeros into account.
 
@@ -548,6 +560,7 @@ $K_v$ decreases as positive $k_t$ grows in magnitude.
 
 \clearpage
 \problem{3.G}{}
+\prompt{Now change parameters to $k_p = 5.0$ and $k_i = 1.2$. What are the new closed-loop pole locations? Make a plot of the s-plane showing the original closed-loop poles (from part C) and the new closed-loop poles.}
 \answer{
 \begin{align}
     T_{ry}(s) &= \frac{k_t(k_p s + k_i)}{Js^2 + (b + k_tk_p)s + k_tk_i} \tag{\ref{eq:Try}}
@@ -564,6 +577,7 @@ $K_v$ decreases as positive $k_t$ grows in magnitude.
 }
 
 \problem{3.H}{}
+\prompt{Without calculating any quantities, but looking at how the poles moved and considering the analysis equations (in part D): H.1) Do you expect the rise time to be faster or slower? H.2) The damping factor greater or less? H.3) The percent overshoot greater or less? H.4) The settling time greater or less?}
 
 \subpart{H.1}
 \answer{
@@ -597,6 +611,7 @@ I would expect the settling time to be lower, since the magnitude of the real pa
 }
 
 \problem{3.I}{}
+\prompt{In Matlab, set up the new $G_c(s)$ and $T_{ry}(s)$ as in part E, and run \texttt{stepinfo(Try)}. How did the values of $T_r$, $\rho$, PO, $T_s$ change relative to part E? Did the changes agree with your expectations?}
 \answer{
 \matlabcode{hw_07_3I.m}
 \clearpage
@@ -606,6 +621,7 @@ The new values align with the expectations from part H.
 
 \clearpage
 \problem{4}{Text problem 4.7}
+\prompt{Text problem 4.7: A block diagram of a control system is shown in Fig.~4.27 (below).}
 \answerfigure{figures/fig_4_27.png}{Text figure 4.27 (8th Ed.).}
 \answer{
 \begin{figure}[H]
@@ -673,6 +689,7 @@ The new values align with the expectations from part H.
 }
 
 \problem{4.A}{}
+\prompt{If $r$ is a step function and the system is closed-loop stable, what is the steady-state tracking error?}
 \answer{
 \begin{align}
     E &= R - Y \\
@@ -692,6 +709,7 @@ The steady-state tracking error is 0.
 
 \clearpage
 \problem{4.B}{}
+\prompt{What is the system type?}
 \answer{
 \begin{align}
     e_{ss} &= \lim_{s\to0} s\,\frac{1}{s^2}\,\frac{s(s+10)(s + 10 + K_2)}{s(s+10)(s + 10 + K_2) + 0.5K_1(s+3)} \\
@@ -702,6 +720,7 @@ The system is type 1.
 }
 
 \problem{4.C}{}
+\prompt{What is the steady-state error to a ramp of velocity 5.0 if $K_2 = 2$ and $K_1$ is adjusted to give a system step overshoot of 17\%?}
 \answer{
 \begin{align}
     \frac{Y}{R} &= \frac{0.5K_1(s+3)}{s(s+10)(s + 10 + K_2) + 0.5K_1(s+3)} \tag{\ref{eq:4YR}} \\

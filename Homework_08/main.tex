@@ -347,13 +347,14 @@
 
 \clearpage
 \problem{A}{PI and PD Control}
+\prompt{System of Figure~\ref{fig:hw8-1}: unity negative feedback through a sensor, $e = r - y_s$, controller $G_c(s)$ produces $u(t)$, disturbance $d(t)$ adds to $u$, plant $\frac{1/3}{s^2+8s+24}$.}
 \answerfigure{figures/fig_hw8_1.png}{A system with PI-type control.\label{fig:hw8-1}}
 
 \problem{A.1}{PI Control}
 \prompt{Use $G_c(s) = \dfrac{k_p s + k_i}{s}$ with $k_p = 10$, $k_i = 200$.}
 
 \problem{A.1.a}{}
-\prompt{Determine the transfer functions:}
+\prompt{Determine the transfer functions: (i) $T_{ry}(s)$, the input-output transfer function; (ii) $T_{re}(s)$, the error transfer function; (iii) $T_{dy}(s)$, the disturbance transfer function.}
 
 \subpart{i) $T_{ry}(s)$, the input-output transfer function}
 \answer{
@@ -425,7 +426,7 @@ The dominant poles are at $s = -1.3952 \pm 3.2940j$.
 
 \clearpage
 \problem{A.2}{}
-\prompt{Based on the dominant mode pole locations, determine}
+\prompt{Based on the dominant mode pole locations, determine: (i) $t_p$, the peak time; (ii) $\rho$, the damping; (iii) $M_p$, the percent overshoot; (iv) $t_r$, the rise time; (v) $t_s$, the settling time.}
 \begin{align}
   p_{1,2} &= -\alpha \pm j\omega \label{eq:A-p12} \\
           &= -1.3952 \pm 3.2940j \label{eq:A-p12-val} \\[\baselineskip]
@@ -494,7 +495,7 @@ The dominant poles are at $s = -1.3952 \pm 3.2940j$.
 
 \clearpage
 \problem{A.4}{}
-\prompt{Setup $T_{ry}(s)$ in Matlab, run and plot the (true) step response. Determine these values for the complete system}
+\prompt{Setup $T_{ry}(s)$ in Matlab, run and plot the (true) step response. Determine these values for the complete system: (i) $t_p$, the peak time; (ii) $\rho$, the damping; (iii) $M_p$, the percent overshoot; (iv) $t_r$, the rise time; (v) $t_s$, the settling time; (vi) $e_{ss}$, the steady-state error.}
 \begin{align*}
   T_{ry}(s) &= \frac{10s + 200}{3s^3 + 24s^2 + 82s + 200} \tag{\ref{eq:A-Try}}
 \end{align*}
@@ -584,6 +585,7 @@ The dominant poles are at $s = -1.3952 \pm 3.2940j$.
   PD control $G_c(s) = k_d s + k_p$ in place of PI.}}
 
 \problem{B.1}{Experiment with $k_d$}
+\prompt{Experiment with $k_d$ (parts a--c). Using your value of $k_d$ chosen to give $\rho = 0.4$, answer B.2--B.6.}
 
 \problem{B.1.a}{}
 \prompt{Derive $T_{ry}(s)$, the closed loop transfer function with PD control, and with $k_p$ and $k_d$ as variables. Set $k_p = 300$ and determine the pole locations for several values of $k_d$ on the range from 0.5 to 10.}
@@ -640,7 +642,7 @@ The dominant poles are at $s = -1.3952 \pm 3.2940j$.
 }
 
 \problem{B.3}{}
-\prompt{Analyze your system (analytically, based on the dominant mode) to determine:}
+\prompt{Analyze your system (analytically, based on the dominant mode) to determine: (i) $t_p$, the peak time; (ii) $\rho$, the damping; (iii) $M_p$, the percent overshoot; (iv) $t_r$, the rise time; (v) $t_s$, the settling time.}
 \begin{align}
   p_{1,2} &= -4.4500 \pm 10.2077j \tag{\ref{eq:B-p12-val}} \\[\baselineskip]
   \omega_n &= \sqrt{\alpha^2 + \omega^2} \label{eq:B-wn} \\
@@ -723,7 +725,7 @@ The dominant poles are at $s = -1.3952 \pm 3.2940j$.
 
 \clearpage
 \problem{B.5}{}
-\prompt{Analyze the step response of your system (step response, full system, you can use the \texttt{step} and \texttt{stepinfo} commands) to determine:}
+\prompt{Analyze the step response of your system (step response, full system, you can use the \texttt{step} and \texttt{stepinfo} commands) to determine: (i) $t_p$, the peak time; (ii) $\rho$, the damping; (iii) $M_p$, the percent overshoot; (iv) $t_r$, the rise time; (v) $t_s$, the settling time; (vi) $e_{ss}$, the steady-state error (not indicated by \texttt{stepinfo()}).}
 \noindent From equation~\eqref{eq:B-Try}:
 \begin{align}
   T_{ry}(s) = \frac{Y(s)}{R(s)} &= \frac{k_d s + k_p}

@@ -316,6 +316,8 @@
 
 \clearpage
 \problem{1.A}{Transfer function}
+\prompt{For a system described by the block diagram below, find the transfer function $G_{ry1}(s) = Y(s)/R(s)$.}
+\answerfigure[0.6\linewidth]{figures/prompt_fig1.pdf}{Block diagram (Homework 5, Figure 1).}
 \answer{
     \begin{gather}
         U(s) = k_p R(s) \\
@@ -329,6 +331,8 @@
 }
 
 \problem{1.B}{Transfer function}
+\prompt{For a system described by the block diagram below, find the transfer function $G_{ry2}(s) = Y(s)/R(s)$.}
+\answerfigure[0.6\linewidth]{figures/prompt_fig2.pdf}{Block diagram (Homework 5, Figure 2).}
 \answer{
     \begin{gather}
         Y(s) = \frac{b_1}{s+a_1} U(s) \\
@@ -342,6 +346,8 @@
 }
 
 \problem {1.C.1}{Transfer function}
+\prompt{For a system described by the block diagram below, find the transfer function $T_{ry3}(s) = Y(s)/R(s)$.}
+\answerfigure[0.6\linewidth]{figures/prompt_fig3.pdf}{Block diagram (Homework 5, Figure 3).}
 \answer{
     \begin{gather}
         Y(s) = \frac{b_1}{s+a_1} U(s) \\
@@ -363,7 +369,7 @@
 }
 
 \problem{1.C.2}{Assign Values}
-\prompt{$b_1 = 3$, $a_1 = 2$, $k_p = 1$, $k_i = 5$}
+\prompt{Determine $T_{ry3}(s)$ for $b_1 = 3$, $a_1 = 2$, $k_p = 1$, $k_i = 5$.}
 \answer{
     \begin{align}
         T_{ry3}(s) &= \frac{(3)(1)s + (3)(5)}{s^2 + ((2) + (3)(1))s + (3)(5)} \\
@@ -372,6 +378,7 @@
 }
 
 \problem{1.C.3}{Pole and zero locations}
+\prompt{What are the pole and zero locations for these parameters?}
 \answer{
     \begin{gather}
         p_{1,2} = -2.5 \pm 2.958j \\
@@ -380,17 +387,20 @@
 }
 
 \problem{1.C.4}{Step response}
+\prompt{Plot the step response of the system of Figure 3 for the parameters given.}
 \matlabcode{hw_05_1_C_4.m}
 \codeoutput{output/hw_05_1_C_4.txt}
 \answerfigure{figures/hw_05_1_C_4.pdf}{Step response of $T_{ry3}(s)$ with $k_p = 1$, $k_i = 5$.}
 
 \problem{1.C.5}{Overshoot}
+\prompt{From the plot, how great is the overshoot? (Overshoot is usually expressed as a percentage of the steady-state value.)}
 \answer{
     from above code, overshoot is $11.34\%$
 }
 
 \clearpage
 \problem{1.C.6}{Adjusted $k_p$}
+\prompt{The controls engineer needs to limit the P.O. to 5\%, and changes $k_p$ (a controller parameter) to $k_p = 1.6$. Is the overshoot less than 5\%? (One way to find the peak: \texttt{[yy, tt] = step(Try3); max(yy)}.)}
 \matlabcode{hw_05_1_C_6.m}
 \codeoutput{output/hw_05_1_C_6.txt}
 \answerfigure{figures/hw_05_1_C_6.pdf}{Step response of $T_{ry3}(s)$ with $k_p = 1.6$, $k_i = 5$.}
@@ -400,12 +410,14 @@
 
 \clearpage
 \problem{2}{Pole and zero locations}
+\prompt{For transfer functions $G_1(s)$ to $G_5(s)$, do or determine A, B and C: $G_1 = \frac{s+2}{s^2+10s+8}$, $G_2 = \frac{5s+15}{s^2+2s+10}$, $G_3 = \frac{s+3}{s^2-4s+8}$, $G_4 = \frac{5s+15}{s^3+2s^2+6s+10}$, $G_5 = \frac{2s+9}{s^3+2s^2+6s+30}$}
 \matlabcode{hw_05_2.m}
 
 \clearpage
 \codeoutput{output/hw_05_2.txt}
 
 \problem{2.A}{Stability}
+\prompt{Determine if the system is stable.}
 \answer{
     \begin{gather}
         G_1(s): \text{stable} \\
@@ -418,6 +430,7 @@
 
 \clearpage
 \problem{2.B}{Pole-zero sketches}
+\prompt{Hand sketch a plot of the pole constellation (suggestion: use Matlab to determine the pole and zero values).}
 \splane{G_1(s)}
 \splane[5]{G_2(s)}
 \splane[5]{G_3(s)}
@@ -426,6 +439,7 @@
 
 \clearpage
 \problem{2.C}{Damping factor}
+\prompt{If the system is stable and has a complex pole pair, determine the damping factor. Note: if pole location $p_1 = -\alpha + j\omega$, then the damping factor is $\rho = \alpha/\omega_n$ with $\omega_n^2 = \alpha^2 + \omega^2$.}
 \answer{
     \begin{gather}
         \alpha_2 = 1 \\
@@ -447,6 +461,7 @@
 
 \clearpage
 \problem{3.a}{Methods of Partial Fraction Expansion}
+\prompt{Text problem 3.7, by any 2 of these methods: plug in and solve; cover-up; graphical. Find the time function corresponding to the Laplace transform using partial-fraction expansion: (a) $F(s) = \frac{1}{s(s+1)}$}
 \answer{
     By plug \& chug: 
 
@@ -483,6 +498,7 @@
 
 \clearpage
 \problem{3.c}{Methods of Partial Fraction Expansion}
+\prompt{Text problem 3.7, by any 2 of these methods: plug in and solve; cover-up; graphical. Find the time function corresponding to the Laplace transform using partial-fraction expansion: (c) $F(s) = \frac{3s+2}{s^2+2s+10}$}
 \answer{
     \begin{align}
         F(s) &= \frac{3s+2}{s^2 + 2s + 10} \\

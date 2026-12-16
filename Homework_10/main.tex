@@ -354,6 +354,7 @@
 
 \clearpage
 \problem{1}{PD and PI Motor Control}
+\prompt{Block diagram of Figure~\ref{fig:hw10-1} (unity negative feedback, controller $G_c(s)$, plant $G_p(s)$), with the four controller/plant combinations A--D below.}
 \answerfigure{figures/fig_hw10_1.png}{Block diagram with controller and plant.\label{fig:hw10-1}}
 \begin{answertable}{|c|c|c|}{Controller and plant combinations.\label{tab:hw10-cases}}
   \hline
@@ -365,6 +366,7 @@
 \end{answertable}
 
 \problem{1.A}{System Type}
+\prompt{Determine the system type for each combination of $G_c(s)$ and $G_p(s)$, A to D. The Bode standard form is $G(s) = K_{Bode}\frac{1}{s^{n_0}}\frac{b_ms^m + \cdots + b_1s + 1}{a_ns^n + \cdots + a_1s + 1}$, where $n_0$ is the number of poles at the origin (the system type).}
 \subpart{A}
 \answer{
 \begin{align}
@@ -399,6 +401,7 @@ Since $n_0 = 2$, the system is Type 2.
 }
 
 \problem{1.B}{Loop Gain in Bode Standard Form}
+\prompt{Write the loop gain in Bode standard form for each combination of $G_c(s)$ and $G_p(s)$, A to D. Recall that $G_{Loop} = G_cG_p$ for Figure~\ref{fig:hw10-1}.}
 \subpart{A}
 \answer{
 \noindent From:
@@ -436,6 +439,7 @@ Since $n_0 = 2$, the system is Type 2.
 \problem{1.C}{Steady-State Error}
 
 \problem{1.C.1}{}
+\prompt{For each of the transfer functions A--D, write an expression for the steady-state error for a step input, $e_{ss}(\text{step})$: either 0, or an expression in terms of the parameters of $G_c$ and $G_p$.}
 \subpart{A}
 \answer{
 \begin{align}
@@ -467,6 +471,7 @@ Since the system is Type 2, there is no steady-state error to a step input:
 }
 
 \problem{1.C.2}{}
+\prompt{For each of the transfer functions A--D, write an expression for the steady-state error for a ramp input, $e_{ss}(\text{ramp})$: either 0, infinity, or an expression in terms of the parameters of $G_c$ and $G_p$.}
 \subpart{A}
 \answer{
 \noindent Since the system is Type 0:
@@ -540,32 +545,39 @@ Since the system is Type 2, there is no steady-state error to a step input:
 
 \Needspace{4.7in}
 \problem{1.D}{Pole-Zero Maps}
+\prompt{Working with parameters $k_t = 2$, $J = 3$, $b = 5$, $k_p = 10$, $k_d = 1$, $k_i = 100$, form the closed-loop transfer functions $T_{ry}(s)$ in Matlab for each of cases A--D.}
 
 \problem{1.D.1}{}
+\prompt{Plot the pole-zero map for each of the four configurations (A--D). Include your plots.}
 \answerfigure[0.7\linewidth]{figures/hw_10_1D-fig1.pdf}{Pole-zero map of $T_{ry,A}(s)$.}
 \answerfigure[0.7\linewidth]{figures/hw_10_1D-fig2.pdf}{Pole-zero map of $T_{ry,B}(s)$.}
 \answerfigure[0.7\linewidth]{figures/hw_10_1D-fig3.pdf}{Pole-zero map of $T_{ry,C}(s)$.}
 \answerfigure[0.7\linewidth]{figures/hw_10_1D-fig4.pdf}{Pole-zero map of $T_{ry,D}(s)$.}
 
 \problem{1.D.2}{}
+\prompt{Which of the four are stable? Which are unstable?}
 \answer{Cases A--C are stable, and Case D is unstable.}
 
 \clearpage
 \problem{1.E}{Step Response}
 
 \problem{1.E.1}{}
+\prompt{Plot the step response for each of the four configurations. Include your plots.}
 \answerfigure[0.7\linewidth]{figures/hw_10_1D-fig5.pdf}{Step response of $T_{ry,A}(s)$.}
 \answerfigure[0.7\linewidth]{figures/hw_10_1D-fig6.pdf}{Step response of $T_{ry,B}(s)$.}
 \answerfigure[0.7\linewidth]{figures/hw_10_1D-fig7.pdf}{Step response of $T_{ry,C}(s)$.}
 \answerfigure[0.7\linewidth]{figures/hw_10_1D-fig8.pdf}{Step response of $T_{ry,D}(s)$.}
 
 \problem{1.E.2}{}
+\prompt{Based on your step plots, do your conclusions about the stability of the four cases align with your determinations in part D.2?}
 \answer{Yes, the step responses align with the conclusions from 1.D.2.}
 
 \problem{1.E.3}{}
+\prompt{Which case has steady-state error for a step response?}
 \answer{Case A has a steady-state error for a step input.}
 
 \problem{1.E.4}{}
+\prompt{Plug the parameters into the expressions you derived above for steady-state error to a step input. Do your expressions agree with the plotted steady-state errors?}
 \answer{
 \begin{align}
   e_{ss,A}(\text{step}) &= \frac{b}{b + k_p k_t} \tag{\ref{eq:1C1-A-ess-simp}} \\
@@ -579,6 +591,7 @@ This value agrees with the plot.
 \problem{1.F}{Error Transfer Function $T_{re}(s)$}
 
 \problem{1.F.1}{}
+\prompt{Working in Matlab, form the closed-loop transfer functions $T_{re}(s)$ for each of the stable cases.}
 \answer{
 \noindent From Part 3 notes:
 \begin{align}
@@ -609,11 +622,13 @@ This value agrees with the plot.
 
 \Needspace{4.3in}
 \problem{1.F.2}{}
+\prompt{Plot the frequency response: \texttt{Tre = feedback(1, Gc*Gp); bode(Tre)}.}
 \answerfigure[0.7\linewidth]{figures/hw_10_1D-fig9.pdf}{Frequency response of $T_{re,A}(s)$.}
 \answerfigure[0.7\linewidth]{figures/hw_10_1D-fig10.pdf}{Frequency response of $T_{re,B}(s)$.}
 \answerfigure[0.7\linewidth]{figures/hw_10_1D-fig11.pdf}{Frequency response of $T_{re,C}(s)$.}
 
 \problem{1.F.3}{}
+\prompt{Reading your frequency response plot, for each system, what is the magnitude of the tracking error, tracking a signal $r(t) = 1.0\cos(\omega t)$ with $\omega = 1.0$ rad/s?}
 \answer{
 \noindent Case A:
 \begin{align}
@@ -631,11 +646,14 @@ This value agrees with the plot.
 
 \clearpage
 \problem{2}{Text Problem 4.29 --- Tape-Drive Speed Control}
+\prompt{Text problem 4.29 (7th ed.): The transfer functions of speed control for a magnetic tape-drive system are shown in Fig.~4.42. The speed sensor is fast enough that its dynamics can be neglected and the diagram shows the equivalent unity feedback system. Work items (a)--(e), including the sub-parts below.}
 \answerfigure[0.8\linewidth]{figures/fig_4_42.png}{Tape-drive speed control (Franklin et al., Fig.~4.42).\label{fig:hw10-4-42}}
 
 \problem{4.29(a)}{Disturbance Steady-State Error}
+\prompt{Assuming the reference is zero, what is the steady-state error due to a step disturbance torque of 1 N$\cdot$m? What must the amplifier gain $K$ be in order to make the steady-state error $e_{ss} \le 0.01$ rad/s? (Disturbance-induced errors are given by $T_{de}$, related to but not identical to $T_{re}$.)}
 
 \subpart{4.29(a).i}
+\prompt{Form $T_{dy}(s)$.}
 \answer{
 \begin{align}
   G_c(s) &= K \label{eq:429ai-Gc} \\
@@ -654,6 +672,7 @@ The system is Type 0.
 
 \Needspace{5.5in}
 \subpart{4.29(a).ii}
+\prompt{Following the steps of Part 3, section 2, apply the final value theorem to $Y(s)$ to find $y_{ss}$ due to a steady disturbance $d(t) = 1^+(t)$. With $r(t) = 0$ (superposition), $e(t) = r(t) - y(t) = -y(t)$; use this when applying the final value theorem.}
 \answer{
 \begin{align}
   y_{ss} &= \lim_{s \to 0} s\,Y(s) \label{eq:429aii-fvt} \\
@@ -677,11 +696,13 @@ The system is Type 0.
 
 \clearpage
 \problem{4.29(b)}{Closed-Loop Roots and Step Response}
+\prompt{Plot the roots of the closed-loop system in the complex plane and accurately sketch the time response of the output for a step reference input using the gain $K$ computed in part (a).}
 \answerfigure[0.7\linewidth]{figures/hw_10_2-fig1.pdf}{Closed-loop poles of $T_{ry}(s)$ with $K = 9.9$.}
 \answerfigure[0.7\linewidth]{figures/hw_10_2-fig2.pdf}{Step response of $T_{ry}(s)$ with $K = 9.9$.}
 
 \clearpage
 \problem{4.29(c)}{Acceptable Pole Region}
+\prompt{Plot (hand sketch) the region in the complex plane of acceptable closed-loop poles corresponding to the specifications of a 1\% settling time of $t_s \le 0.1$ s and an overshoot $M_p \le 5\%$.}
 \begin{align}
   \alpha &\ge \frac{4.6}{t_s} \label{eq:429c-alpha} \\
   \alpha &\ge \frac{4.6}{(0.1)} \label{eq:429c-alpha-sub} \\
@@ -721,8 +742,10 @@ The system is Type 0.
 
 \clearpage
 \problem{4.29(d)}{PD Controller}
+\prompt{Give values for $k_p$ and $k_d$ for a PD controller which will meet the specifications. Replace the amplifier gain $K$ with $u(t) = k_d\dot e(t) + k_pe(t)$, conveniently written for hand tuning as $G_c(s) = K_c(\tau_cs + 1)$, where $k_d = K_c\tau_c$, $k_p = K_c$ ($\tau_c$ is the time constant of the compensator zero).}
 
 \subpart{4.29(d).i}
+\prompt{Keep in mind the steady-state error requirement. Symbolically form $T_{de}(s)$; the steady-state error due to a unit step at $d(t)$ is the DC gain of $T_{de}(s)$. What is the expression for the disturbance SSE? What are the requirements on $K_c$ and $\tau_c$ to meet the disturbance-SSE requirement?}
 \answer{
 \begin{align}
   G_c(s) &= K_c(\tau_c s + 1) \label{eq:429di-Gc} \\
@@ -749,6 +772,7 @@ $\tau_c$ does not factor into the disturbance-SSE requirement, and therefore is 
 }
 
 \subpart{4.29(d).ii}
+\prompt{Using root locus plotting in Matlab, explore the root locus for various values of $\tau_c$. Identify values of $\tau_c$ that cause the branches to pass into the region from 4.29(c). Determine an initial $K_c$ that puts the closed-loop poles in the region ($K_c$ must also be at least the minimum for the disturbance-SSE requirement); adjust the desired pole locations if necessary. Determine initial values for $K_c$ and $\tau_c$.}
 \matlabcode{hw_10_2D.m}
 \codeoutput{output/hw_10_2D.txt}
 \answerfigure[0.7\linewidth]{figures/hw_10_2D-fig1.pdf}{Root locus of $G_c G_{p1} G_{p2}$ as $K_c$ varies, $\tau_c = 0.005$.}
@@ -756,10 +780,12 @@ $\tau_c$ does not factor into the disturbance-SSE requirement, and therefore is 
 
 \Needspace{4in}
 \subpart{4.29(d).iii}
+\prompt{In Matlab, form $T_{ry}(s)$ and examine the step response. Iteratively adjust the design (mainly $\tau_c$) to meet all the requirements: SSE $\le 0.01$ rad/s, $t_s \le 0.1$ s, $M_p \le 10\%$ (relaxed from 5\%: the added zero makes overshoot greater, and no PD compensator meets the original $t_s$ and $M_p$ together).}
 \answerfigure[0.7\linewidth]{figures/hw_10_2D-fig3.pdf}{Step response of $T_{ry}(s)$, $K_c = 2000$, $\tau_c = 0.005$.}
 
 \Needspace{2.5in}
 \subpart{4.29(d).iv}
+\prompt{Verify your design by examining $T_{de}$, to verify that the steady-state error requirement is met, and the step response of $T_{ry}$, to verify that the settling time and percent overshoot requirements are met (include your plot).}
 \begin{answertable}{|l|c|c|}{Verification of the PD design, $K_c = 2000$, $\tau_c = 0.005$.}
   \hline
   Requirement & Target & Output \\ \hline\hline
@@ -770,12 +796,14 @@ $\tau_c$ does not factor into the disturbance-SSE requirement, and therefore is 
 
 \clearpage
 \problem{4.29(e)}{Eliminating the Disturbance Error}
+\prompt{How would the disturbance-induced steady-state error change with the new control scheme in part (d)? How could the steady-state error to a disturbance torque be eliminated entirely? Plot the step response of $T_{de}(s)$ (include your plot), comment on whether your PD controller meets the requirement, and comment on possible controller structures to make SSE zero.}
 \answerfigure[0.7\linewidth]{figures/hw_10_2D-fig4.pdf}{Step response of $T_{de}(s)$, $K_c = 2000$, $\tau_c = 0.005$.}
 \answer{The PD controller does not change the form of the steady-state error, which depends only on the proportional gain $K_c$. For the same gain, the steady-state error is the same as with the amplifier $K$; the derivative term changes only the dynamic response.
 
 Introducing a controller structure that makes the system Type 1, by adding an integrator to the controller (PI or PID control), would bring the disturbance steady-state error to zero.}
 
 \problem{Extra Credit}{}
+\prompt{Extra credit (20 points): Engineer a controller to meet the $t_s$ and $M_p$ requirements, with SSE(disturbance) = 0.}
 \answer{
 \begin{align}
   G_c(s) &= K_c\,\frac{(s - z_1)(s - z_2)}{s} \label{eq:EC-Gc} \\
