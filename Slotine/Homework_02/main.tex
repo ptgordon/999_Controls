@@ -432,7 +432,9 @@ The only equilibrium point is at the origin.
 
 \problem{2.3}{Limit cycles}
 \prompt{Identify any limit cycles. State the stability of each limit cycle identified.}
-\answer{}
+\answer{
+There is a stable limit cycle.
+}
 
 \problem{2.4a}{Phase portraits}
 \prompt{Using an ODE solver, draw one or several phase portraits of $z(t)$ vs.\ $\dot{z}(t)$ showing the limit cycle, with at least one initial condition inside and one outside.}
@@ -450,7 +452,19 @@ The only equilibrium point is at the origin.
   \dot{z}(t) = -\frac{k\,z(t)}{2c\left(z(t)^2 - 1\right)}, \qquad z \neq \pm 1. \label{eq:2-locus}
 \end{align}
 Aside from $z = 0$, $\dot{z} = 0$, is any point described by Eqn~\eqref{eq:2-locus} an equilibrium point? Why or why not?}
-\answer{}
+\answer{
+Substituting $c = 1$, $k = 1$ into Eqn~\eqref{eq:2-locus} and expanding the right-hand side:
+\begin{align}
+  \dot{z} &= -\frac{(1)\,z}{2(1)\left(z^2 - 1\right)} \label{eq:2.5a-sub} \\
+  \dot{z} &= -\frac{z}{2z^2 - 2} \label{eq:2.5a-expand}
+\end{align}
+We set $\dot{z} = 0$, since an equilibrium point's state does not change:
+\begin{align}
+  (0) &= -\frac{z}{2z^2 - 2} \label{eq:2.5a-zero-sub} \\
+  z &= 0 \label{eq:2.5a-z0}
+\end{align}
+The only place where Eqn~\eqref{eq:2.5a-zero-sub} holds is at $z = 0$, so no other point described by Eqn~\eqref{eq:2-locus} is an equilibrium point.
+}
 
 %==============================================================================
 \clearpage
