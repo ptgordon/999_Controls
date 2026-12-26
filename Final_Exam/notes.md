@@ -12,8 +12,15 @@ $T = \dfrac{\text{forward path}}{1+G_L}$, $G_L = K_cG_cG_pH_y$; all TFs share $1
 | TF | Num. | | TF | Num. |
 |---|---|---|---|---|
 | $T_{ry}$ | $K_cG_cG_p$ | | $T_{dy}$ | $G_p$ |
-| $T_{re}$ | $1$ | | $T_{de}$ | $-G_pH_y$ |
+| $T_{re}$\* | $1$ | | $T_{de}$\* | $-G_pH_y$ |
 | $T_{ru}$ | $K_cG_c$ | | $T_{du}$ | $-K_cG_cG_pH_y$ |
+
+\* $e$ = actuating error $r - H_yy$; tracking error $r - y$ only if $H_y = 1$ (see Non-unity sensor below)
+
+| Num. over $1+G_L$ | Tracking $e = r - y$ | Actuating $e = r - H_yy$ (table) |
+|---|---|---|
+| From $r$ | $1 + G_L - K_cG_cG_p$ ($=1-T_{ry}$) | $1$ |
+| From $d$ | $-G_p$ ($=-T_{dy}$) | $-G_pH_y$ |
 
 - Series $G_1G_2$; parallel $G_1\pm G_2$; feedback $\frac{G}{1+GH}$; $Y = T_{ry}R + T_{dy}D$
 - Summer moved downstream past $G$: side input ×$G$. Pick-off moved downstream: branch ×$1/G$
