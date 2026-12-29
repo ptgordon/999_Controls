@@ -1,6 +1,6 @@
 [x, y] = meshgrid(linspace(-30, 30, 25));
-dxdt = -y + x.*(1 - x.^2 - y.^1);
-dydt = x + x.*(1 - x.^2 - y.^1);
+dxdt = -y + x.*(1 - x.^2 - y.^2);
+dydt = x + y.*(1 - x.^2 - y.^2);
 s = hypot(dxdt, dydt);
 s(s == 0) = 1;
 
@@ -13,8 +13,8 @@ xlabel('x'); ylabel('y')
 title("Direction field from -30 to 30")
 
 [x, y] = meshgrid(linspace(-3, 3, 25));
-dxdt = -y + x.*(1 - x.^2 - y.^1);
-dydt = x + x.*(1 - x.^2 - y.^1);
+dxdt = -y + x.*(1 - x.^2 - y.^2);
+dydt = x + y.*(1 - x.^2 - y.^2);
 
 s = hypot(dxdt, dydt);
 s(s == 0) = 1;
