@@ -5,11 +5,11 @@ F = @(t,X) [X(2);
             -2*(X(1)^2 - 1)*X(2) - X(1)];
 
 % Tighter tolerance than the default, so the plotted curves are smooth
-opts = odeset('RelTol', 1e-6);
+% opts = odeset('RelTol', 1e-6);
 
 % One initial condition inside the limit cycle, one outside
-[t, X]   = ode23(F, [0 30], [0.1; 0], opts);
-[t2, X2] = ode23(F, [0 30], [3; 3], opts);
+[t, X]   = ode23(F, [0 30], [0.1; 0]);
+[t2, X2] = ode23(F, [0 30], [3; 3]);
 
 % Peak values once each trajectory has settled (t > 15)
 z_max_inside     = max(X(t > 15, 1))

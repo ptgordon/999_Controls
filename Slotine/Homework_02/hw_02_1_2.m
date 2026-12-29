@@ -1,30 +1,28 @@
-% Problem 1.2: direction field of
-%   xdot = -y + x(1 - x^2 - y^2)
-%   ydot =  x + y(1 - x^2 - y^2)
-f = @(x,y) -y + x.*(1 - x.^2 - y.^2);
-g = @(x,y)  x + y.*(1 - x.^2 - y.^2);
+[x, y] = meshgrid(linspace(-30, 30, 25));
+dxdt = -y + x.*(1 - x.^2 - y.^1);
+dydt = x + x.*(1 - x.^2 - y.^1);
+s = hypot(dxdt, dydt);
+s(s == 0) = 1;
 
-lims = [30 3];   % (a) +/-30, (b) +/-3
-N = 25;          % arrows per axis
+figure(1)
+quiver(x, y, dxdt./s, dydt./s);
+axis equal
+xlim([-30 30]); ylim([-30 30])
+grid on
+xlabel('x'); ylabel('y')
+title("Direction field from -30 to 30")
 
-for n = 1:2
-    L = lims(n);
-    [x, y] = meshgrid(linspace(-L, L, N));
-    u = f(x,y);
-    v = g(x,y);
+[x, y] = meshgrid(linspace(-3, 3, 25));
+dxdt = -y + x.*(1 - x.^2 - y.^1);
+dydt = x + x.*(1 - x.^2 - y.^1);
 
-    % Unit-length arrows: show direction only, since speed grows like r^3
-    s = hypot(u,v);
-    s(s == 0) = 1;   % equilibrium point, avoid 0/0
+s = hypot(dxdt, dydt);
+s(s == 0) = 1;
 
-    figure(n)
-    quiver(x, y, u./s, v./s, 0.6)
-    hold on
-    plot(0, 0, 'ro', 'MarkerFaceColor', 'r')
-    hold off
-    axis equal
-    xlim([-L L]); ylim([-L L])
-    grid on
-    xlabel('x'); ylabel('y')
-    title(sprintf('Direction field, x and y from %d to %d', -L, L))
-end
+figure(2)
+quiver(x, y, dxdt./s, dydt./s);
+axis equal
+xlim([-3 3]); ylim([-3 3])
+grid on
+xlabel('x'); ylabel('y')
+title("Direction field from -3 to 3")
